@@ -2,12 +2,12 @@
   "artifacts": {
     "libero": {
       "btr_checkpoint": {
-        "path": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+        "path": "results/workshop_btr/libero_training/coherent_source_episode/seed_37/btr.pt",
         "sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
         "size": 189125
       },
       "btr_result_summary": {
-        "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/comparison_summary.json",
+        "path": "results/workshop_btr/libero_evaluation/derived/comparison_summary.json",
         "sha256": "1030b91bb5e5f29d9dc1c9c6f1b864bdde156f59527db08896d789ed91313783",
         "size": 40703
       },
@@ -17,7 +17,7 @@
         "size": 40939
       },
       "development_dataset": {
-        "path": "results/workshop_btr/task_heldout_dataset_v1/development_tasks_6_7_v3d.csv",
+        "path": "results/workshop_btr/libero_dataset/development_tasks_6_7.csv",
         "sha256": "14798e20cf7676b20bb9ac54216f2559cec06001d5fbe6cb875d188265ccaba8",
         "size": 814864
       },
@@ -29,19 +29,19 @@
         "size": 12041735140
       },
       "three_way_result_summary": {
-        "path": "results/workshop_btr/task_heldout_naive_addendum_v1/derived/comparison_summary.json",
+        "path": "results/workshop_btr/libero_naive_evaluation/derived/comparison_summary.json",
         "sha256": "c8ed2ee6a290172d52c935c689b92bd07b9a6b3aa9232f2705af888fbcfa6272",
         "size": 60076
       },
       "train_dataset": {
-        "path": "results/workshop_btr/task_heldout_dataset_v1/train_tasks_0_5_v3d.csv",
+        "path": "results/workshop_btr/libero_dataset/train_tasks_0_5.csv",
         "sha256": "6e2133c3e055e161fe7e454bd153ac077ec1fc501670bc495aec6b75dd37471c",
         "size": 2417949
       }
     },
     "robotwin": {
       "btr_checkpoint": {
-        "path": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+        "path": "results/workshop_btr/robotwin_training/training/task_episode_balanced/seed_23/btr.pt",
         "sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862",
         "size": 172309
       },
@@ -51,12 +51,12 @@
         "size": 88715
       },
       "deployment_selection": {
-        "path": "results/workshop_btr/robotwin_domain_v2/training/deployment_selection.json",
+        "path": "results/workshop_btr/robotwin_evaluation/training/deployment_selection.json",
         "sha256": "497390a86ceaf37af6c9ae4300c71b4a6059be3c91756709895e129606dfe29a",
         "size": 3879
       },
       "development_dataset": {
-        "path": "results/workshop_btr/robotwin_domain_v1/dataset/development.csv",
+        "path": "results/workshop_btr/robotwin_training/dataset/development.csv",
         "sha256": "e334796bb5e40dba61f65298739a76889054c54dd5be108dd2ba4a50e9b86487",
         "size": 436435
       },
@@ -68,12 +68,12 @@
         "size": 12041813092
       },
       "result_summary": {
-        "path": "results/workshop_btr/robotwin_domain_v2/evaluation/analysis/analysis_summary.json",
+        "path": "results/workshop_btr/robotwin_evaluation/evaluation/analysis/analysis_summary.json",
         "sha256": "ea60fdc52cbec5578d7ae82dcff443c312b7771a5911f80d264c2e4c5e3b8c04",
         "size": 1638
       },
       "train_dataset": {
-        "path": "results/workshop_btr/robotwin_domain_v1/dataset/train.csv",
+        "path": "results/workshop_btr/robotwin_training/dataset/train.csv",
         "sha256": "e6aafbaff17d9c11a9aa3b4cedbb59cabbe936afde872cc5d270ed3034c34259",
         "size": 833630
       }
@@ -87,7 +87,7 @@
     }
   },
   "created_on": "2026-07-27",
-  "format": "fastwam.geometry-btr-task-heldout-release.v1",
+  "format": "fastwam.geometry-btr-task-heldout-release",
   "integrity": {
     "verifier": "tools/verify_release.py"
   },

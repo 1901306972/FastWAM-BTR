@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # This script runs LIBERO evaluation tasks in parallel.
-# v3: dynamic GPU load management.
+# Dynamic GPU load management.
 
 run_libero_eval() {
     local task_list_file=$1
@@ -32,7 +32,7 @@ run_libero_eval() {
     export RUN_ID
     OUTPUT_DIR=${OUTPUT_DIR:-"$ROOT_DIR/evaluate_results/$RUN_ID"}
     export OUTPUT_DIR  # Use run_id as the output subdirectory
-    SESSION_NAME="libero_test_v3"
+    SESSION_NAME="libero_test"
     EXP_NAME=${EXP_NAME:-""}
     export EXP_NAME
 

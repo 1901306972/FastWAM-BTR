@@ -19,8 +19,8 @@ and observation jitter 8.
 The labels are weak outcome-derived labels, not manually verified causal
 boundary ground truth. Every boundary in a failed Fast-WAM episode is initially
 labeled harmful, and every intentional label is initialized to zero. The fixed
-v3d geometric repair rules are then applied once. This dataset uses the v3d
-labeling policy but is not an official released v3d dataset.
+geometric repair rules are then applied once. These rules change labels only;
+they do not resample or remove boundary rows.
 
 Training uses source-episode-balanced sampling. A source is selected uniformly,
 then an episode within that source, and finally a boundary within that episode.

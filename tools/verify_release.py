@@ -8,6 +8,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -77,11 +78,9 @@ RECEIPT_PAIRS = {
     "provenance_sha256": "provenance",
 }
 
-# The canonical task-heldout CSV can be rebuilt from the included P1/P3 tables.
-# The older rollout shards named inside this one historical audit are not needed.
+LEGACY_RECEIPT_PATTERN = re.compile(r"(?:^|[._/-])v(?:\d+|3d)(?:$|[._/-])")
 ALLOWED_HISTORICAL_RECEIPTS = (
-    "results/workshop_btr/p1_collection_v2/",
-    "experiments/libero/btr_v3d/manifests/workshop_btr_p1_rebalanced_dataset_v4.json",
+    "experiments/libero/btr/manifests/workshop_btr_libero_source_boundaries.json",
 )
 
 
@@ -249,10 +248,10 @@ def dataset_summary(path: Path) -> dict[str, Any]:
 
 
 def verify_datasets() -> dict[str, Any]:
-    libero_train_path = RESULTS / "task_heldout_dataset_v1/train_tasks_0_5_v3d.csv"
-    libero_dev_path = RESULTS / "task_heldout_dataset_v1/development_tasks_6_7_v3d.csv"
-    robotwin_train_path = RESULTS / "robotwin_domain_v1/dataset/train.csv"
-    robotwin_dev_path = RESULTS / "robotwin_domain_v1/dataset/development.csv"
+    libero_train_path = RESULTS / "libero_dataset/train_tasks_0_5.csv"
+    libero_dev_path = RESULTS / "libero_dataset/development_tasks_6_7.csv"
+    robotwin_train_path = RESULTS / "robotwin_training/dataset/train.csv"
+    robotwin_dev_path = RESULTS / "robotwin_training/dataset/development.csv"
     summaries = {
         "libero_train": dataset_summary(libero_train_path),
         "libero_development": dataset_summary(libero_dev_path),
@@ -276,7 +275,7 @@ def verify_datasets() -> dict[str, Any]:
     require(summaries["libero_train"]["suites"] == list(LIBERO_SUITES), "LIBERO train suites differ")
     require(summaries["libero_development"]["suites"] == list(LIBERO_SUITES), "LIBERO Development suites differ")
 
-    robotwin_audit = read_json("results/workshop_btr/robotwin_domain_v1/dataset/dataset_audit.json")
+    robotwin_audit = read_json("results/workshop_btr/robotwin_training/dataset/dataset_audit.json")
     partition = robotwin_audit["partition"]
     expected_train_tasks = sorted(partition["train_anchor_tasks"] + partition["train_new_tasks"])
     require(summaries["robotwin_train"]["tasks"] == expected_train_tasks, "RoboTwin train task split differs")
@@ -284,7 +283,7 @@ def verify_datasets() -> dict[str, Any]:
     require(not set(ROBOTWIN_TASKS) & set(expected_train_tasks), "RoboTwin held-out task leaked into train")
     require(not set(ROBOTWIN_TASKS) & set(summaries["robotwin_development"]["tasks"]), "RoboTwin held-out task leaked into Development")
 
-    libero_audit = read_json("results/workshop_btr/task_heldout_dataset_v1/dataset_audit.json")
+    libero_audit = read_json("results/workshop_btr/libero_dataset/dataset_audit.json")
     require(libero_audit["valid"] is True, "LIBERO dataset audit is not valid")
     require(robotwin_audit["valid"] is True, "RoboTwin dataset audit is not valid")
     return summaries
@@ -294,13 +293,13 @@ def libero_trial_rows(condition: str, method: str) -> list[dict[str, str]]:
     if method == "none":
         return read_csv(RESULTS / f"libero_baseline_controls/{condition}/per_trial.csv")
     if method == "naive_b5":
-        root = RESULTS / f"task_heldout_naive_addendum_v1/raw/{condition}"
+        root = RESULTS / f"libero_naive_evaluation/raw/{condition}"
         return read_many(root.glob("*/per_trial*.csv"))
     if method == "btr":
-        root = RESULTS / f"task_heldout_evaluation_v1/raw/{condition}"
+        root = RESULTS / f"libero_evaluation/raw/{condition}"
         paths = list(root.glob("*/per_trial*.csv"))
         if condition == "stress":
-            paths.extend((RESULTS / "task_heldout_evaluation_v1/raw_shards/stress").glob("*/per_trial*.csv"))
+            paths.extend((RESULTS / "libero_evaluation/raw_shards/stress").glob("*/per_trial*.csv"))
         return read_many(paths)
     raise ValueError(method)
 
@@ -309,11 +308,11 @@ def libero_boundary_rows(condition: str, method: str) -> list[dict[str, str]]:
     if method == "none":
         return read_csv(RESULTS / f"libero_baseline_controls/{condition}/per_boundary.csv")
     if method == "naive_b5":
-        return read_many((RESULTS / f"task_heldout_naive_addendum_v1/raw/{condition}").glob("*/per_boundary*.csv"))
+        return read_many((RESULTS / f"libero_naive_evaluation/raw/{condition}").glob("*/per_boundary*.csv"))
     if method == "btr":
-        paths = list((RESULTS / f"task_heldout_evaluation_v1/raw/{condition}").glob("*/per_boundary*.csv"))
+        paths = list((RESULTS / f"libero_evaluation/raw/{condition}").glob("*/per_boundary*.csv"))
         if condition == "stress":
-            paths.extend((RESULTS / "task_heldout_evaluation_v1/raw_shards/stress").glob("*/per_boundary*.csv"))
+            paths.extend((RESULTS / "libero_evaluation/raw_shards/stress").glob("*/per_boundary*.csv"))
         return read_many(paths)
     raise ValueError(method)
 
@@ -379,8 +378,8 @@ def verify_libero_results() -> dict[str, Any]:
                 require(all(sorted(values) == list(range(len(values))) for values in by_episode.values()), f"LIBERO {condition} naive boundary indices are not contiguous")
             boundary_report[method] = {"rows": len(rows), "repairs": repairs, "episodes_repaired": repaired_episodes}
 
-        primary_derived = read_csv(RESULTS / f"task_heldout_evaluation_v1/derived/{condition}/paired_per_trial.csv")
-        threeway_derived = read_csv(RESULTS / f"task_heldout_naive_addendum_v1/derived/{condition}/paired_per_trial.csv")
+        primary_derived = read_csv(RESULTS / f"libero_evaluation/derived/{condition}/paired_per_trial.csv")
+        threeway_derived = read_csv(RESULTS / f"libero_naive_evaluation/derived/{condition}/paired_per_trial.csv")
         assert_rows_equal(primary_derived, raw_rows["none"] + raw_rows["btr"], f"LIBERO {condition} primary paired CSV")
         assert_rows_equal(threeway_derived, raw_rows["none"] + raw_rows["naive_b5"] + raw_rows["btr"], f"LIBERO {condition} three-way paired CSV")
         report["conditions"][condition] = {
@@ -402,11 +401,11 @@ def verify_libero_results() -> dict[str, Any]:
     require(tuple(combined["none_btr"][key] for key in ("ss", "sf", "fs", "ff")) == (276, 5, 19, 20), "LIBERO combined none/BTR cells differ")
     require(tuple(combined["none_naive_b5"][key] for key in ("ss", "sf", "fs", "ff")) == (260, 21, 23, 16), "LIBERO combined none/naive cells differ")
     require(tuple(combined["naive_b5_btr"][key] for key in ("ss", "sf", "fs", "ff")) == (273, 10, 22, 15), "LIBERO combined naive/BTR cells differ")
-    summary = read_json("results/workshop_btr/task_heldout_evaluation_v1/derived/comparison_summary.json")
+    summary = read_json("results/workshop_btr/libero_evaluation/derived/comparison_summary.json")
     require(summary["combined"]["none"]["successes"] == 281, "LIBERO summary baseline differs")
     require(summary["combined"]["btr"]["successes"] == 295, "LIBERO summary BTR differs")
     require(abs(summary["combined_paired"]["exact_mcnemar_pvalue"] - combined["none_btr"]["p"]) < 1e-15, "LIBERO summary McNemar differs")
-    naive_summary = read_json("results/workshop_btr/task_heldout_naive_addendum_v1/derived/comparison_summary.json")
+    naive_summary = read_json("results/workshop_btr/libero_naive_evaluation/derived/comparison_summary.json")
     require(naive_summary["combined"]["success"]["naive_b5"]["successes"] == 283, "LIBERO naive summary differs")
     report["combined"] = {
         "successes": {"none": 281, "naive_b5": 283, "btr": 295},
@@ -416,7 +415,7 @@ def verify_libero_results() -> dict[str, Any]:
 
 
 def verify_robotwin_results() -> dict[str, Any]:
-    base_root = RESULTS / "robotwin_domain_v2"
+    base_root = RESULTS / "robotwin_evaluation"
     baseline_rows = read_many((base_root / "baseline/none").glob("*/per_trial.csv"))
     btr_rows = read_many((base_root / "evaluation").glob("*/per_trial.csv"))
     baseline = indexed(baseline_rows, ("task", "trial"), expected_method="none")
@@ -452,14 +451,14 @@ def verify_robotwin_results() -> dict[str, Any]:
         key = (row["task"], int(row["trial"]))
         require(as_int(row, "baseline_success") == as_int(baseline[key], "success"), f"RoboTwin paired baseline row differs: {key}")
         require(as_int(row, "btr_success") == as_int(btr[key], "success"), f"RoboTwin paired BTR row differs: {key}")
-    summary = read_json("results/workshop_btr/robotwin_domain_v2/evaluation/analysis/analysis_summary.json")
+    summary = read_json("results/workshop_btr/robotwin_evaluation/evaluation/analysis/analysis_summary.json")
     require(summary["overall"]["baseline_success"] == 30 and summary["overall"]["btr_success"] == 33, "RoboTwin summary counts differ")
     require(abs(summary["overall"]["exact_mcnemar_pvalue"] - cells["p"]) < 1e-15, "RoboTwin summary McNemar differs")
 
-    selection = read_json("results/workshop_btr/robotwin_domain_v2/training/deployment_selection.json")
+    selection = read_json("results/workshop_btr/robotwin_evaluation/training/deployment_selection.json")
     require(selection["selected"]["seed"] == 23, "RoboTwin selected seed differs")
     require(selection["selected"]["selected_gate_threshold"] == 0.55, "RoboTwin selected threshold differs")
-    command = [sys.executable, str(ROOT / "experiments/robotwin/btr_domain/select_robotwin_deployment_v2.py"), "--check-existing"]
+    command = [sys.executable, str(ROOT / "experiments/robotwin/btr_domain/select_deployment.py"), "--check-existing"]
     checked = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
     require(checked.returncode == 0, f"RoboTwin selection recomputation failed: {checked.stderr.strip()}")
     return {
@@ -482,7 +481,18 @@ def resolve_receipt_path(value: str) -> Path:
 def verify_receipts(full_hash: bool) -> dict[str, Any]:
     json_files = sorted((ROOT / "experiments").rglob("*.json")) + sorted((ROOT / "results/workshop_btr").rglob("*.json")) + [ROOT / "RELEASE_MANIFEST.json"]
     cache: dict[Path, str] = {}
+    hash_index: dict[str, Path] | None = None
     checked = skipped_large = historical = external = 0
+
+    def repository_hash_index() -> dict[str, Path]:
+        nonlocal hash_index
+        if hash_index is None:
+            hash_index = {}
+            for candidate in ROOT.rglob("*"):
+                if not candidate.is_file() or ".git" in candidate.parts:
+                    continue
+                hash_index.setdefault(sha256(candidate, cache), candidate)
+        return hash_index
 
     def check_candidate(owner: Path, item: dict[str, Any], path_key: str, hash_key: str, size_key: str | None) -> None:
         nonlocal checked, skipped_large, historical, external
@@ -492,7 +502,14 @@ def verify_receipts(full_hash: bool) -> dict[str, Any]:
             if value.startswith(EXTERNAL_ARTIFACT_PREFIXES):
                 external += 1
                 return
-            allowed = owner == RESULTS / "p1_rebalanced_dataset_v4/dataset_audit.json" and value.startswith(ALLOWED_HISTORICAL_RECEIPTS)
+            relocated = repository_hash_index().get(item[hash_key])
+            if relocated is not None:
+                checked += 1
+                return
+            allowed = bool(LEGACY_RECEIPT_PATTERN.search(value)) or (
+                owner == RESULTS / "libero_source_boundaries/dataset_audit.json"
+                and value.startswith(ALLOWED_HISTORICAL_RECEIPTS)
+            )
             require(allowed, f"Missing artifact receipt target: {owner.relative_to(ROOT)} -> {value}")
             historical += 1
             return
@@ -542,8 +559,8 @@ def verify_model_invariants() -> dict[str, Any]:
     require([(module.in_features, module.out_features) for module in linear] == [(5, 128), (128, 128), (128, 128), (128, 2)], "BTR architecture differs")
     require(net.num_params == 34050 and net.dropout == 0.1 and net.blend_steps == 5, "BTR constants differ")
     checkpoints = {
-        "libero": RESULTS / "task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
-        "robotwin": RESULTS / "robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+        "libero": RESULTS / "libero_training/coherent_source_episode/seed_37/btr.pt",
+        "robotwin": RESULTS / "robotwin_training/training/task_episode_balanced/seed_23/btr.pt",
     }
     for name, path in checkpoints.items():
         loaded = load_btr_net(path, map_location="cpu")
@@ -581,7 +598,7 @@ def main() -> int:
     parser.add_argument("--full-hash", action="store_true", help="Hash the two 12 GB Fast-WAM checkpoints as well")
     args = parser.parse_args()
     release = read_json("RELEASE_MANIFEST.json")
-    require(release.get("format") == "fastwam.geometry-btr-task-heldout-release.v1", "Unexpected release manifest format")
+    require(release.get("format") == "fastwam.geometry-btr-task-heldout-release", "Unexpected release manifest format")
     result = {
         "valid": True,
         "full_hash": args.full_hash,

@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 ROBOTWIN_ROOT = PROJECT_ROOT / "third_party" / "RoboTwin"
 POLICY_CONFIG = Path("policy/fastwam_policy/deploy_policy.yml")
 PYTHON = Path(sys.executable)
-DEFAULT_PROTOCOL = Path(__file__).with_name("protocol_v1.json")
+DEFAULT_PROTOCOL = Path(__file__).with_name("training_protocol.json")
 
 
 def _sha256(path: Path) -> str:
@@ -144,7 +144,7 @@ def main() -> int:
 
     protocol_path = args.protocol.resolve()
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
-    if protocol.get("protocol_id") != "robotwin_btr_domain_v1":
+    if protocol.get("protocol_id") != "robotwin_btr_training":
         raise ValueError("Unexpected protocol ID")
     if protocol.get("status") != "frozen_before_collection":
         raise ValueError("Protocol is not frozen before collection")
