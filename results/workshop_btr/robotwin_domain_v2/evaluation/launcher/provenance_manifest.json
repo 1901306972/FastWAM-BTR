@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "accepted_seed_manifests": {
+      "hanging_mug": {
+        "path": "results/workshop_btr/robotwin_domain_v2/accepted_seed_manifests/hanging_mug.json",
+        "sha256": "3caad0a610db0cb26179636c79e5da9811298b98e7d1c5525be098414ad8ce3d"
+      },
+      "open_microwave": {
+        "path": "results/workshop_btr/robotwin_domain_v2/accepted_seed_manifests/open_microwave.json",
+        "sha256": "02ad93cce0dc5f15b0797ddd46c0ebf944e062aa786b1f30a7bad7972faecb38"
+      },
+      "turn_switch": {
+        "path": "results/workshop_btr/robotwin_domain_v2/accepted_seed_manifests/turn_switch.json",
+        "sha256": "91dc6ceb473f1dd3a12e8e5884de413ff248a6c9b58038aafba4f8d5213867d6"
+      }
+    },
+    "btr": {
+      "path": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+      "sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862"
+    },
+    "dataset_stats": {
+      "path": "checkpoints/fastwam_release/robotwin_uncond_3cam_384_dataset_stats.json",
+      "sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095"
+    },
+    "deployment_selection": {
+      "path": "results/workshop_btr/robotwin_domain_v2/training/deployment_selection.json",
+      "sha256": "497390a86ceaf37af6c9ae4300c71b4a6059be3c91756709895e129606dfe29a"
+    },
+    "fastwam": {
+      "path": "checkpoints/fastwam_release/robotwin_uncond_3cam_384.pt",
+      "sha256": "776475b22566a791854ecf31cf3b50f25e7d8d94c343132ec16eb94994aa9e63"
+    },
+    "held_out_baselines": {
+      "hanging_mug": {
+        "path": "results/workshop_btr/robotwin_domain_v2/baseline/none/hanging_mug/per_trial.csv",
+        "sha256": "c38423baac715da597e3bb448cc1d622c0238e582ff67c8e8b1418ad30d91f62"
+      },
+      "open_microwave": {
+        "path": "results/workshop_btr/robotwin_domain_v2/baseline/none/open_microwave/per_trial.csv",
+        "sha256": "98b6b5e97b2e31d460982fecb4456a5a04e359e6be89c80485de77917f13ef85"
+      },
+      "turn_switch": {
+        "path": "results/workshop_btr/robotwin_domain_v2/baseline/none/turn_switch/per_trial.csv",
+        "sha256": "93122b161d10fe4371a1587d1dbf395a64e368a3ccd164e45d529b35cb60c6d9"
+      }
+    }
+  },
+  "created_at": "2026-07-26T19:01:30+08:00",
+  "episodes_per_task": 20,
+  "evaluation_root": "results/workshop_btr/robotwin_domain_v2/evaluation",
+  "feature_space": "aloha_tcp_libero",
+  "gate_threshold": 0.55,
+  "gpu_ids": [
+    0,
+    1,
+    3
+  ],
+  "gripper_safety_threshold": 0.3,
+  "method": "btr",
+  "paired_by": [
+    "task",
+    "trial",
+    "accepted_env_seed",
+    "canonical_initial_observation_sha256",
+    "instruction_sha256"
+  ],
+  "protocol": "experiments/robotwin/btr_domain/protocol_v2.json",
+  "protocol_sha256": "6034adb38fc3fa3610e1e552c195c2d3360cdf95fb4c0a76e4ebdcaffc15cadc",
+  "replan_steps": 24,
+  "schema_version": 1,
+  "task_config": "demo_randomized",
+  "tasks": [
+    "open_microwave",
+    "hanging_mug",
+    "turn_switch"
+  ],
+  "trigger_mode": "level"
+}

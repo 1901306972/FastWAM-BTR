@@ -1,0 +1,918 @@
+--- a/script/eval_policy.py
++++ b/script/eval_policy.py
+@@ -1,6 +1,10 @@
+ import sys
+ import os
+ import subprocess
++import csv
++import hashlib
++import json
++import random
+ 
+ sys.path.append("./")
+ sys.path.append(f"./policy")
+@@ -23,6 +27,416 @@
+ 
+ current_file_path = os.path.abspath(__file__)
+ parent_directory = os.path.dirname(current_file_path)
++PROJECT_ROOT = Path(__file__).resolve().parents[3]
++
++
++def _portable_path(value):
++    if value is None:
++        return None
++    resolved = Path(value).expanduser().resolve()
++    try:
++        return resolved.relative_to(PROJECT_ROOT).as_posix()
++    except ValueError:
++        return str(resolved)
++
++
++TRIAL_FIELDS = [
++    "task",
++    "trial",
++    "method",
++    "success",
++    "episode_length",
++    "step_limit",
++    "accepted_env_seed",
++    "evaluator_base_seed",
++    "task_config",
++    "instruction_type",
++    "instruction",
++    "instruction_sha256",
++    "episode_info_sha256",
++    "initial_observation_sha256",
++    "replan_steps",
++    "btr_gate_threshold",
++    "btr_gripper_safety_threshold",
++    "btr_feature_space",
++    "btr_trigger_mode",
++    "fastwam_checkpoint",
++    "btr_checkpoint",
++    "accepted_seed_manifest",
++    "accepted_seed_manifest_sha256",
++    "canonical_initial_observation_sha256",
++    "observation_jitter_pixels",
++    "observation_jitter_seed",
++    "observation_jitter_plan_count",
++    "observation_jitter_trace_sha256",
++    "observation_jitter_trace_json",
++]
++
++BOUNDARY_FIELDS = [
++    "task",
++    "trial",
++    "accepted_env_seed",
++    "method",
++    "success",
++    "episode_length",
++    "task_config",
++    "instruction",
++    "replan_steps",
++    "plan_index",
++    "boundary_index",
++    "arm",
++    "feature_space",
++    "feature_position_scale_m",
++    "feature_rotation_scale_rad",
++    "feature_gripper_mapping",
++    "jump",
++    "raw_jump",
++    "jerk",
++    "dirconf",
++    "gtrans",
++    "ijerk",
++    "p_harmful",
++    "p_intentional",
++    "gate",
++    "gate_threshold",
++    "trigger_mode",
++    "gate_above_threshold",
++    "gate_was_above_threshold",
++    "preserved_by_trigger_mode",
++    "gripper_safety_threshold",
++    "repair_strength",
++    "repaired",
++    "preserved_by_gripper_safety",
++    "adapted_jump",
++    "qpos_raw_jump",
++    "qpos_adapted_jump",
++    "gripper_unchanged",
++    "prev_action_hash",
++    "prev_prev_action_hash",
++    "raw_chunk_hash",
++    "adapted_chunk_hash",
++    "prev_arm_action_hash",
++    "prev_prev_arm_action_hash",
++    "raw_arm_chunk_hash",
++    "adapted_arm_chunk_hash",
++    "aligned_prev_arm_action_hash",
++    "aligned_raw_arm_chunk_hash",
++    "observation_jitter_pixels",
++    "observation_jitter_seed",
++    "head_camera_dx",
++    "head_camera_dy",
++    "left_camera_dx",
++    "left_camera_dy",
++    "right_camera_dx",
++    "right_camera_dy",
++]
++
++
++class IncrementalCsvWriter:
++    def __init__(self, path, fieldnames):
++        self.path = Path(path)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        if self.path.exists():
++            raise FileExistsError(
++                f"Refusing to overwrite an existing raw evaluation file: {self.path}"
++            )
++        self._file = self.path.open("x", encoding="utf-8", newline="")
++        self._writer = csv.DictWriter(self._file, fieldnames=fieldnames, extrasaction="raise")
++        self._writer.writeheader()
++        self._file.flush()
++
++    def write(self, row):
++        self._writer.writerow(row)
++        self._file.flush()
++
++    def close(self):
++        self._file.close()
++
++
++def _sha256_text(value):
++    return hashlib.sha256(str(value).encode("utf-8")).hexdigest()
++
++
++def _sha256_json(value):
++    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, default=str)
++    return _sha256_text(payload)
++
++
++def _sha256_file(path):
++    digest = hashlib.sha256()
++    with Path(path).open("rb") as handle:
++        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def _paired_instruction_identity(
++    *,
++    task_name,
++    task_config,
++    instruction_type,
++    accepted_env_seed,
++):
++    return "\0".join(
++        (
++            str(task_name),
++            str(task_config),
++            str(instruction_type),
++            str(int(accepted_env_seed)),
++        )
++    )
++
++
++def _generate_paired_episode_descriptions(
++    *,
++    task_name,
++    episodes,
++    max_descriptions,
++    task_config,
++    instruction_type,
++    accepted_env_seed,
++):
++    """Generate paraphrases from a trial-local Python RNG stream.
++
++    RoboTwin's instruction generator uses the process-global ``random`` module
++    for template shuffling and object descriptions.  Save and restore that
++    state so paired language generation is reproducible without perturbing the
++    environment's own random stream.
++    """
++
++    identity = _paired_instruction_identity(
++        task_name=task_name,
++        task_config=task_config,
++        instruction_type=instruction_type,
++        accepted_env_seed=accepted_env_seed,
++    )
++    local_seed = int.from_bytes(hashlib.sha256(identity.encode("utf-8")).digest(), "big")
++    previous_state = random.getstate()
++    try:
++        random.seed(local_seed)
++        return generate_episode_descriptions(task_name, episodes, max_descriptions)
++    finally:
++        random.setstate(previous_state)
++
++
++def _select_paired_instruction(
++    candidates,
++    *,
++    task_name,
++    task_config,
++    instruction_type,
++    accepted_env_seed,
++):
++    """Choose a candidate without depending on process-global RNG state."""
++
++    options = list(candidates)
++    if not options:
++        raise ValueError(
++            f"No {instruction_type!r} instructions generated for task {task_name!r}."
++        )
++    identity = _paired_instruction_identity(
++        task_name=task_name,
++        task_config=task_config,
++        instruction_type=instruction_type,
++        accepted_env_seed=accepted_env_seed,
++    )
++    index = int.from_bytes(hashlib.sha256(identity.encode("utf-8")).digest()[:8], "big")
++    return str(options[index % len(options)])
++
++
++def _update_array_digest(digest, value):
++    array = np.ascontiguousarray(np.asarray(value))
++    digest.update(str(array.dtype).encode("utf-8"))
++    digest.update(str(tuple(array.shape)).encode("utf-8"))
++    digest.update(array.tobytes(order="C"))
++
++
++def _policy_observation_sha256(observation):
++    """Hash exactly the RGB and proprio inputs consumed by Fast-WAM."""
++    digest = hashlib.sha256()
++    obs = observation["observation"]
++    for camera_name in ("head_camera", "left_camera", "right_camera"):
++        digest.update(camera_name.encode("utf-8"))
++        _update_array_digest(digest, obs[camera_name]["rgb"])
++    digest.update(b"joint_action/vector")
++    _update_array_digest(digest, observation["joint_action"]["vector"])
++    return digest.hexdigest()
++
++
++def _load_accepted_seed_manifest(
++    path,
++    *,
++    task_name,
++    task_config,
++    instruction_type,
++    expected_trials,
++):
++    manifest_path = Path(path).expanduser().resolve()
++    if not manifest_path.is_file():
++        raise FileNotFoundError(f"Accepted-seed manifest not found: {manifest_path}")
++    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
++    if payload.get("task") != str(task_name):
++        raise ValueError(f"Seed manifest task mismatch: {payload.get('task')} != {task_name}")
++    if payload.get("task_config") != str(task_config):
++        raise ValueError(
++            f"Seed manifest task_config mismatch: {payload.get('task_config')} != {task_config}"
++        )
++    if payload.get("instruction_type") != str(instruction_type):
++        raise ValueError(
++            "Seed manifest instruction_type mismatch: "
++            f"{payload.get('instruction_type')} != {instruction_type}"
++        )
++    trials = payload.get("trials")
++    if not isinstance(trials, list) or len(trials) != int(expected_trials):
++        raise ValueError(
++            f"Seed manifest must contain {expected_trials} trials, got "
++            f"{len(trials) if isinstance(trials, list) else type(trials).__name__}"
++        )
++    seeds = []
++    for index, trial in enumerate(trials):
++        if not isinstance(trial, dict) or int(trial.get("trial", -1)) != index:
++            raise ValueError(f"Invalid seed manifest trial at index {index}: {trial!r}")
++        seed = int(trial["accepted_env_seed"])
++        seeds.append(seed)
++        for key in (
++            "episode_info",
++            "episode_info_sha256",
++            "initial_observation_sha256",
++            "instruction",
++            "instruction_sha256",
++        ):
++            if key not in trial:
++                raise ValueError(f"Seed manifest trial {index} missing {key}")
++        if _sha256_json(trial["episode_info"]) != trial["episode_info_sha256"]:
++            raise ValueError(f"Seed manifest trial {index} episode_info hash mismatch")
++        if _sha256_text(trial["instruction"]) != trial["instruction_sha256"]:
++            raise ValueError(f"Seed manifest trial {index} instruction hash mismatch")
++    if len(seeds) != len(set(seeds)):
++        raise ValueError("Seed manifest contains duplicate accepted_env_seed values")
++    return manifest_path, _sha256_file(manifest_path), trials
++
++
++def _collect_accepted_seed_manifest(
++    *,
++    task_name,
++    task_env,
++    args,
++    start_seed,
++    trial_count,
++    instruction_type,
++    output_path,
++    evaluator_base_seed,
++):
++    """Freeze one canonical expert-approved cohort for paired policy runs."""
++
++    destination = Path(output_path).expanduser().resolve()
++    if destination.exists():
++        raise FileExistsError(f"Refusing to overwrite seed manifest: {destination}")
++    destination.parent.mkdir(parents=True, exist_ok=True)
++
++    task_env.suc = 0
++    task_env.test_num = 0
++    args["eval_mode"] = True
++    now_seed = int(start_seed)
++    trials = []
++    rejected_seeds = []
++    while len(trials) < int(trial_count):
++        trial_index = len(trials)
++        render_freq = args["render_freq"]
++        args["render_freq"] = 0
++        try:
++            task_env.setup_demo(
++                now_ep_num=trial_index,
++                seed=now_seed,
++                is_test=True,
++                **args,
++            )
++            episode_info = task_env.play_once()
++            task_env.close_env()
++            expert_ok = bool(task_env.plan_success and task_env.check_success())
++        except Exception as exc:
++            try:
++                task_env.close_env()
++            except Exception:
++                pass
++            rejected_seeds.append({"seed": now_seed, "reason": repr(exc)})
++            args["render_freq"] = render_freq
++            now_seed += 1
++            continue
++        args["render_freq"] = render_freq
++        if not expert_ok:
++            rejected_seeds.append({"seed": now_seed, "reason": "expert_check_failed"})
++            now_seed += 1
++            continue
++
++        try:
++            task_env.setup_demo(
++                now_ep_num=trial_index,
++                seed=now_seed,
++                is_test=True,
++                **args,
++            )
++            initial_observation_sha256 = _policy_observation_sha256(task_env.get_obs())
++            task_env.close_env()
++        except Exception as exc:
++            try:
++                task_env.close_env()
++            except Exception:
++                pass
++            rejected_seeds.append({"seed": now_seed, "reason": f"rollout_init: {exc!r}"})
++            now_seed += 1
++            continue
++
++        episode_payload = episode_info["info"]
++        descriptions = _generate_paired_episode_descriptions(
++            task_name=task_name,
++            episodes=[episode_payload],
++            max_descriptions=trial_count,
++            task_config=args["task_config"],
++            instruction_type=instruction_type,
++            accepted_env_seed=now_seed,
++        )
++        instruction = _select_paired_instruction(
++            descriptions[0][instruction_type],
++            task_name=task_name,
++            task_config=args["task_config"],
++            instruction_type=instruction_type,
++            accepted_env_seed=now_seed,
++        )
++        trials.append(
++            {
++                "trial": trial_index,
++                "accepted_env_seed": now_seed,
++                "episode_info": episode_payload,
++                "episode_info_sha256": _sha256_json(episode_payload),
++                "initial_observation_sha256": initial_observation_sha256,
++                "instruction": instruction,
++                "instruction_sha256": _sha256_text(instruction),
++            }
++        )
++        print(
++            f"Seed manifest progress: {len(trials)}/{trial_count}, accepted seed: {now_seed}",
++            flush=True,
++        )
++        now_seed += 1
++
++    payload = {
++        "schema_version": 1,
++        "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
++        "task": str(task_name),
++        "task_config": str(args["task_config"]),
++        "instruction_type": str(instruction_type),
++        "evaluator_base_seed": int(evaluator_base_seed),
++        "accepted_seed_start": int(start_seed),
++        "trial_count": int(trial_count),
++        "trials": trials,
++        "rejected_candidates": rejected_seeds,
++    }
++    with destination.open("x", encoding="utf-8") as handle:
++        json.dump(payload, handle, ensure_ascii=False, indent=2)
++    print(f"Accepted-seed manifest saved to {destination}", flush=True)
++    print(f"Accepted-seed manifest SHA256: {_sha256_file(destination)}", flush=True)
++    return destination
+ 
+ 
+ def class_decorator(task_name):
+@@ -61,14 +475,66 @@
+     return embodiment_args
+ 
+ 
++def get_eval_video_size(args):
++    head_camera_cfg = get_camera_config(args["camera"]["head_camera_type"])
++    video_w = int(head_camera_cfg["w"])
++    video_h = int(head_camera_cfg["h"])
++
++    if args["camera"].get("collect_wrist_camera", False):
++        wrist_camera_cfg = get_camera_config(args["camera"]["wrist_camera_type"])
++        wrist_w = int(wrist_camera_cfg["w"])
++        wrist_h = int(wrist_camera_cfg["h"])
++        video_w = max(video_w, wrist_w * 2)
++        video_h = video_h + wrist_h
++
++    return f"{video_w}x{video_h}"
++
++
++def parse_bool(value):
++    if isinstance(value, bool):
++        return value
++    if isinstance(value, str):
++        lowered = value.strip().lower()
++        if lowered in {"1", "true", "yes", "y"}:
++            return True
++        if lowered in {"0", "false", "no", "n"}:
++            return False
++    return bool(value)
++
++
++def _result_suffix_from_task_config(task_config):
++    if task_config == "demo_clean":
++        return "clean"
++    if task_config == "demo_randomized":
++        return "random"
++    raise ValueError(
++        f"Unsupported `task_config` for fixed result naming: {task_config}. "
++        "Expected one of: ['demo_clean', 'demo_randomized']."
++    )
++
++
+ def main(usr_args):
+-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
++    eval_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+     task_name = usr_args["task_name"]
+     task_config = usr_args["task_config"]
+     ckpt_setting = usr_args["ckpt_setting"]
+     # checkpoint_num = usr_args['checkpoint_num']
+     policy_name = usr_args["policy_name"]
+     instruction_type = usr_args["instruction_type"]
++    boundary_method = str(usr_args.get("boundary_method", "none")).strip().lower()
++    if boundary_method not in {"none", "btr"}:
++        raise ValueError(f"Unsupported boundary_method: {boundary_method!r}")
++    skip_get_obs_within_replan = parse_bool(usr_args.get("skip_get_obs_within_replan", False))
++    eval_num_episodes = int(usr_args.get("eval_num_episodes", 100))
++    if eval_num_episodes <= 0:
++        raise ValueError(f"`eval_num_episodes` must be > 0, got: {eval_num_episodes}")
++    observation_jitter_pixels = int(usr_args.get("observation_jitter_pixels", 0))
++    if observation_jitter_pixels < 0:
++        raise ValueError(
++            "observation_jitter_pixels must be non-negative, got "
++            f"{observation_jitter_pixels}"
++        )
++    eval_output_dir = usr_args.get("eval_output_dir")
+     save_dir = None
+     video_save_dir = None
+     video_size = None
+@@ -78,6 +544,13 @@
+     with open(f"./task_config/{task_config}.yml", "r", encoding="utf-8") as f:
+         args = yaml.load(f.read(), Loader=yaml.FullLoader)
+ 
++    # Keep the task-config default for interactive use, but allow the FastWAM
++    # evaluation wrapper to turn off per-episode MP4 recording for large runs.
++    # Video generation is observational only and does not affect rollouts or
++    # RoboTwin's success-rate calculation.
++    if "eval_video_log" in usr_args:
++        args["eval_video_log"] = parse_bool(usr_args["eval_video_log"])
++
+     args['task_name'] = task_name
+     args["task_config"] = task_config
+     args["ckpt_setting"] = ckpt_setting
+@@ -121,13 +594,19 @@
+     else:
+         embodiment_name = str(embodiment_type[0]) + "+" + str(embodiment_type[1])
+ 
+-    save_dir = Path(f"eval_result/{task_name}/{policy_name}/{task_config}/{ckpt_setting}/{current_time}")
++    if eval_output_dir is not None and str(eval_output_dir).strip() != "":
++        save_dir = Path(str(eval_output_dir))
++    else:
++        save_dir = Path(f"eval_result/{task_name}/{policy_name}/{task_config}/{ckpt_setting}/{eval_ts}")
+     save_dir.mkdir(parents=True, exist_ok=True)
++    raw_trial_csv = Path(str(usr_args.get("raw_trial_csv") or (save_dir / "per_trial.csv")))
++    raw_boundary_csv = Path(
++        str(usr_args.get("raw_boundary_csv") or (save_dir / "per_boundary.csv"))
++    )
+ 
+     if args["eval_video_log"]:
+         video_save_dir = save_dir
+-        camera_config = get_camera_config(args["camera"]["head_camera_type"])
+-        video_size = str(camera_config["w"]) + "x" + str(camera_config["h"])
++        video_size = get_eval_video_size(args)
+         video_save_dir.mkdir(parents=True, exist_ok=True)
+         args["eval_video_save_dir"] = video_save_dir
+ 
+@@ -155,13 +634,48 @@
+     usr_args["left_arm_dim"] = len(args["left_embodiment_config"]["arm_joints_name"][0])
+     usr_args["right_arm_dim"] = len(args["right_embodiment_config"]["arm_joints_name"][1])
+ 
+-    seed = usr_args["seed"]
++    seed = int(usr_args["seed"])
+ 
+     st_seed = 100000 * (1 + seed)
+     suc_nums = []
+-    test_num = 100
++    test_num = eval_num_episodes
+     topk = 1
+ 
++    accepted_seed_manifest_input = usr_args.get("accepted_seed_manifest_path")
++    accepted_seed_manifest_output = usr_args.get("accepted_seed_manifest_output")
++    if accepted_seed_manifest_input and accepted_seed_manifest_output:
++        raise ValueError(
++            "accepted_seed_manifest_path and accepted_seed_manifest_output are mutually exclusive"
++        )
++    if accepted_seed_manifest_output:
++        _collect_accepted_seed_manifest(
++            task_name=task_name,
++            task_env=TASK_ENV,
++            args=args,
++            start_seed=st_seed,
++            trial_count=test_num,
++            instruction_type=instruction_type,
++            output_path=accepted_seed_manifest_output,
++            evaluator_base_seed=seed,
++        )
++        return
++
++    accepted_seed_manifest_path = None
++    accepted_seed_manifest_sha256 = None
++    accepted_seed_trials = None
++    if accepted_seed_manifest_input:
++        (
++            accepted_seed_manifest_path,
++            accepted_seed_manifest_sha256,
++            accepted_seed_trials,
++        ) = _load_accepted_seed_manifest(
++            accepted_seed_manifest_input,
++            task_name=task_name,
++            task_config=task_config,
++            instruction_type=instruction_type,
++            expected_trials=test_num,
++        )
++
+     model = get_model(usr_args)
+     st_seed, suc_num = eval_policy(task_name,
+                                    TASK_ENV,
+@@ -170,19 +684,40 @@
+                                    st_seed,
+                                    test_num=test_num,
+                                    video_size=video_size,
+-                                   instruction_type=instruction_type)
++                                   instruction_type=instruction_type,
++                                   skip_get_obs_within_replan=skip_get_obs_within_replan,
++                                   trial_csv_path=raw_trial_csv,
++                                   boundary_csv_path=raw_boundary_csv,
++                                   evaluator_base_seed=seed,
++                                   boundary_method=boundary_method,
++                                   replan_steps=int(usr_args.get("replan_steps", 0)),
++                                   btr_gate_threshold=usr_args.get("btr_gate_thresh"),
++                                   btr_gripper_safety_threshold=usr_args.get(
++                                       "btr_gripper_safety_thresh"
++                                   ),
++                                   btr_feature_space=usr_args.get("btr_feature_space"),
++                                   btr_trigger_mode=usr_args.get("btr_trigger_mode"),
++                                   fastwam_checkpoint=ckpt_setting,
++                                   btr_checkpoint=usr_args.get("btr_checkpoint_path"),
++                                   accepted_seed_trials=accepted_seed_trials,
++                                   accepted_seed_manifest_path=accepted_seed_manifest_path,
++                                   accepted_seed_manifest_sha256=accepted_seed_manifest_sha256,
++                                   observation_jitter_pixels=observation_jitter_pixels)
+     suc_nums.append(suc_num)
+ 
+     topk_success_rate = sorted(suc_nums, reverse=True)[:topk]
+ 
+-    file_path = os.path.join(save_dir, f"_result.txt")
++    result_suffix = _result_suffix_from_task_config(task_config)
++    file_path = os.path.join(save_dir, f"_result_{result_suffix}.txt")
+     with open(file_path, "w") as file:
+-        file.write(f"Timestamp: {current_time}\n\n")
++        file.write(f"Timestamp: {eval_ts}\n\n")
+         file.write(f"Instruction Type: {instruction_type}\n\n")
+         # file.write(str(task_reward) + '\n')
+         file.write("\n".join(map(str, np.array(suc_nums) / test_num)))
+ 
+     print(f"Data has been saved to {file_path}")
++    print(f"Raw per-trial data saved to {raw_trial_csv}")
++    print(f"Raw per-boundary data saved to {raw_boundary_csv}")
+     # return task_reward
+ 
+ 
+@@ -193,11 +728,33 @@
+                 st_seed,
+                 test_num=100,
+                 video_size=None,
+-                instruction_type=None):
++                instruction_type=None,
++                skip_get_obs_within_replan=False,
++                trial_csv_path=None,
++                boundary_csv_path=None,
++                evaluator_base_seed=0,
++                boundary_method="none",
++                replan_steps=0,
++                btr_gate_threshold=None,
++                btr_gripper_safety_threshold=None,
++                btr_feature_space=None,
++                btr_trigger_mode=None,
++                fastwam_checkpoint=None,
++                btr_checkpoint=None,
++                accepted_seed_trials=None,
++                accepted_seed_manifest_path=None,
++                accepted_seed_manifest_sha256=None,
++                observation_jitter_pixels=0):
+     print(f"\033[34mTask Name: {args['task_name']}\033[0m")
+     print(f"\033[34mPolicy Name: {args['policy_name']}\033[0m")
++    print(f"\033[34mBoundary Method: {boundary_method}\033[0m")
++
++    if trial_csv_path is None or boundary_csv_path is None:
++        raise ValueError("Raw per-trial and per-boundary CSV paths are required.")
++    trial_writer = IncrementalCsvWriter(trial_csv_path, TRIAL_FIELDS)
++    boundary_writer = IncrementalCsvWriter(boundary_csv_path, BOUNDARY_FIELDS)
+ 
+-    expert_check = True
++    expert_check = accepted_seed_trials is None
+     TASK_ENV.suc = 0
+     TASK_ENV.test_num = 0
+ 
+@@ -216,6 +773,11 @@
+     args["eval_mode"] = True
+ 
+     while succ_seed < test_num:
++        canonical_trial = None
++        if accepted_seed_trials is not None:
++            canonical_trial = accepted_seed_trials[succ_seed]
++            now_seed = int(canonical_trial["accepted_env_seed"])
++            episode_info = {"info": canonical_trial["episode_info"]}
+         render_freq = args["render_freq"]
+         args["render_freq"] = 0
+ 
+@@ -233,10 +795,10 @@
+                 args["render_freq"] = render_freq
+                 continue
+             except Exception as e:
+-                # stack_trace = traceback.format_exc()
+-                # print(" -------------")
+-                # print("Error: ", e)
+-                # print(" -------------")
++                print(" -------------")
++                print("Error: ", e)
++                print("Stack Trace: ", traceback.format_exc())
++                print(" -------------")
+                 TASK_ENV.close_env()
+                 now_seed += 1
+                 args["render_freq"] = render_freq
+@@ -253,13 +815,62 @@
+ 
+         args["render_freq"] = render_freq
+ 
+-        TASK_ENV.setup_demo(now_ep_num=now_id, seed=now_seed, is_test=True, **args)
+-        episode_info_list = [episode_info["info"]]
+-        results = generate_episode_descriptions(args["task_name"], episode_info_list, test_num)
+-        instruction = np.random.choice(results[0][instruction_type])
++        try:
++            TASK_ENV.setup_demo(now_ep_num=now_id, seed=now_seed, is_test=True, **args)
++        except UnStableError as e:
++            if canonical_trial is not None:
++                raise RuntimeError(
++                    f"Canonical accepted seed {now_seed} became unstable during rollout init"
++                ) from e
++            # This seed passed expert_check but failed during rollout env init.
++            # Roll back the accepted-seed counter and skip to next seed.
++            succ_seed -= 1
++            if len(suc_test_seed_list) > 0 and suc_test_seed_list[-1] == now_seed:
++                suc_test_seed_list.pop()
++            TASK_ENV.close_env()
++            now_seed += 1
++            continue
++        except Exception as e:
++            if canonical_trial is not None:
++                raise RuntimeError(
++                    f"Canonical accepted seed {now_seed} failed during rollout init"
++                ) from e
++            succ_seed -= 1
++            if len(suc_test_seed_list) > 0 and suc_test_seed_list[-1] == now_seed:
++                suc_test_seed_list.pop()
++            print(" -------------")
++            print("Error: ", e)
++            print("Stack Trace: ", traceback.format_exc())
++            print(" -------------")
++            TASK_ENV.close_env()
++            now_seed += 1
++            print("error occurs !")
++            continue
++        if canonical_trial is not None:
++            instruction = str(canonical_trial["instruction"])
++        else:
++            episode_info_list = [episode_info["info"]]
++            results = _generate_paired_episode_descriptions(
++                task_name=args["task_name"],
++                episodes=episode_info_list,
++                max_descriptions=test_num,
++                task_config=args["task_config"],
++                instruction_type=instruction_type,
++                accepted_env_seed=now_seed,
++            )
++            instruction = _select_paired_instruction(
++                results[0][instruction_type],
++                task_name=task_name,
++                task_config=args["task_config"],
++                instruction_type=instruction_type,
++                accepted_env_seed=now_seed,
++            )
+         TASK_ENV.set_instruction(instruction=instruction)  # set language instruction
+ 
++        current_video_path = None
+         if TASK_ENV.eval_video_path is not None:
++            episode_idx = TASK_ENV.test_num
++            current_video_path = Path(TASK_ENV.eval_video_path) / f"episode{episode_idx}.mp4"
+             ffmpeg = subprocess.Popen(
+                 [
+                     "ffmpeg",
+@@ -282,7 +893,7 @@
+                     "libx264",
+                     "-crf",
+                     "23",
+-                    f"{TASK_ENV.eval_video_path}/episode{TASK_ENV.test_num}.mp4",
++                    str(current_video_path),
+                 ],
+                 stdin=subprocess.PIPE,
+             )
+@@ -290,8 +901,36 @@
+ 
+         succ = False
+         reset_func(model)
++        configure_jitter = getattr(model, "configure_episode_observation_jitter", None)
++        if configure_jitter is None:
++            raise AttributeError(
++                "Policy does not expose configure_episode_observation_jitter()."
++            )
++        jitter_seed = 10000 + int(now_seed)
++        configure_jitter(jitter_seed)
++        initial_observation_sha256 = None
+         while TASK_ENV.take_action_cnt < TASK_ENV.step_lim:
+-            observation = TASK_ENV.get_obs()
++            need_obs = True
++            if skip_get_obs_within_replan and hasattr(model, "should_request_observation"):
++                need_obs = bool(model.should_request_observation())
++
++            observation = None
++            if need_obs:
++                observation = TASK_ENV.get_obs()
++                if initial_observation_sha256 is None:
++                    initial_observation_sha256 = _policy_observation_sha256(observation)
++                    if canonical_trial is not None:
++                        expected_observation_sha256 = str(
++                            canonical_trial["initial_observation_sha256"]
++                        )
++                        if initial_observation_sha256 != expected_observation_sha256:
++                            TASK_ENV.close_env()
++                            raise RuntimeError(
++                                "Canonical initial observation mismatch for "
++                                f"task={task_name} trial={now_id} seed={now_seed}: "
++                                f"{initial_observation_sha256} != "
++                                f"{expected_observation_sha256}"
++                            )
+             eval_func(TASK_ENV, model, observation)
+             if TASK_ENV.eval_success:
+                 succ = True
+@@ -299,6 +938,14 @@
+         # task_total_reward += TASK_ENV.episode_score
+         if TASK_ENV.eval_video_path is not None:
+             TASK_ENV._del_eval_video_ffmpeg()
++            if current_video_path is None or not current_video_path.exists():
++                raise FileNotFoundError(f"Expected eval video file not found: {current_video_path}")
++            is_randomized = "randomized" in str(args["task_config"]).lower()
++            renamed_video_path = (
++                Path(TASK_ENV.eval_video_path)
++                / f"episode{episode_idx}_randomized-{str(is_randomized).lower()}_success-{str(succ).lower()}.mp4"
++            )
++            current_video_path.rename(renamed_video_path)
+ 
+         if succ:
+             TASK_ENV.suc += 1
+@@ -306,6 +953,86 @@
+         else:
+             print("\033[91mFail!\033[0m")
+ 
++        episode_length = int(TASK_ENV.take_action_cnt)
++        get_jitter_metadata = getattr(
++            model, "get_episode_observation_jitter_metadata", None
++        )
++        if get_jitter_metadata is None:
++            raise AttributeError(
++                "Policy does not expose get_episode_observation_jitter_metadata()."
++            )
++        jitter_metadata = get_jitter_metadata()
++        if int(jitter_metadata["observation_jitter_pixels"]) != int(
++            observation_jitter_pixels
++        ):
++            raise RuntimeError("Policy/evaluator observation-jitter configuration mismatch")
++        if int(jitter_metadata["observation_jitter_seed"]) != jitter_seed:
++            raise RuntimeError("Policy/evaluator observation-jitter seed mismatch")
++        trial_metadata = {
++            "task": str(task_name),
++            "trial": int(now_id),
++            "method": str(boundary_method),
++            "success": int(succ),
++            "episode_length": episode_length,
++            "step_limit": int(TASK_ENV.step_lim),
++            "accepted_env_seed": int(now_seed),
++            "evaluator_base_seed": int(evaluator_base_seed),
++            "task_config": str(args["task_config"]),
++            "instruction_type": str(instruction_type),
++            "instruction": instruction,
++            "instruction_sha256": _sha256_text(instruction),
++            "episode_info_sha256": _sha256_json(episode_info["info"]),
++            "initial_observation_sha256": initial_observation_sha256,
++            "replan_steps": int(replan_steps),
++            "btr_gate_threshold": (
++                float(btr_gate_threshold) if btr_gate_threshold is not None else None
++            ),
++            "btr_gripper_safety_threshold": (
++                float(btr_gripper_safety_threshold)
++                if btr_gripper_safety_threshold is not None
++                else None
++            ),
++            "btr_feature_space": (
++                str(btr_feature_space) if btr_feature_space is not None else None
++            ),
++            "btr_trigger_mode": (
++                str(btr_trigger_mode) if btr_trigger_mode is not None else None
++            ),
++            "fastwam_checkpoint": _portable_path(fastwam_checkpoint),
++            "btr_checkpoint": _portable_path(btr_checkpoint),
++            "accepted_seed_manifest": (
++                _portable_path(accepted_seed_manifest_path)
++                if accepted_seed_manifest_path is not None
++                else None
++            ),
++            "accepted_seed_manifest_sha256": accepted_seed_manifest_sha256,
++            "canonical_initial_observation_sha256": (
++                canonical_trial["initial_observation_sha256"]
++                if canonical_trial is not None
++                else None
++            ),
++            **jitter_metadata,
++        }
++        trial_writer.write({field: trial_metadata.get(field) for field in TRIAL_FIELDS})
++
++        get_boundary_records = getattr(model, "get_episode_boundary_records", None)
++        if get_boundary_records is None:
++            raise AttributeError("Policy does not expose get_episode_boundary_records().")
++        for boundary_record in get_boundary_records():
++            combined = {
++                **boundary_record,
++                "task": str(task_name),
++                "trial": int(now_id),
++                "accepted_env_seed": int(now_seed),
++                "method": str(boundary_method),
++                "success": int(succ),
++                "episode_length": episode_length,
++                "task_config": str(args["task_config"]),
++                "instruction": instruction,
++                "replan_steps": int(replan_steps),
++            }
++            boundary_writer.write({field: combined.get(field) for field in BOUNDARY_FIELDS})
++
+         now_id += 1
+         TASK_ENV.close_env(clear_cache=((succ_seed + 1) % clear_cache_freq == 0))
+ 
+@@ -321,6 +1048,8 @@
+         # TASK_ENV._take_picture()
+         now_seed += 1
+ 
++    trial_writer.close()
++    boundary_writer.close()
+     return now_seed, TASK_ENV.suc
+ 
+ 

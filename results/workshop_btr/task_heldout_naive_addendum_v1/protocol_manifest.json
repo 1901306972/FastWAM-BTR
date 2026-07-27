@@ -1,0 +1,167 @@
+{
+  "artifacts": {
+    "btr_operator": {
+      "path": "src/fastwam/btr_net.py",
+      "sha256": "02c0a6b72d389145272eb1f3e0619c215fd22643abf82bc50922523f3d52ea9d"
+    },
+    "dataset_stats": {
+      "path": "checkpoints/fastwam_release/libero_uncond_2cam224_dataset_stats.json",
+      "sha256": "30f81ad7d5076e97323e3328bce003e01a04cb21327b5bacd21bb72846768638"
+    },
+    "policy_checkpoint": {
+      "path": "checkpoints/fastwam_release/libero_uncond_2cam224.pt",
+      "sha256": "1000437cfcf55c000094f79a2600634c502bcb5b492476b94bf8509883a49579"
+    },
+    "stress_eval": {
+      "path": "experiments/libero/btr_v3d/stress_eval.py",
+      "sha256": "1deff1e25f12125b456652065c6fd28472096561bb515f53ae2f2634af0822b7"
+    }
+  },
+  "base_seed": 20280101,
+  "conditions": {
+    "clean": {
+      "observation_jitter": 0,
+      "replan": 10
+    },
+    "stress": {
+      "observation_jitter": 8,
+      "replan": 5
+    }
+  },
+  "created_on": "2026-07-26",
+  "environment": {
+    "fresh_instance_per_method_trial": true,
+    "offscreen_samples": 2,
+    "renderer": "egl",
+    "same_environment_and_flow_seed_as_parent": true,
+    "same_fixed_initial_state_index_as_parent": true,
+    "same_observation_jitter_stream_as_parent": true
+  },
+  "episode_seeds": [
+    20280101,
+    20280102,
+    20280103,
+    20280104,
+    20280105,
+    20280106,
+    20280107,
+    20280108,
+    20280109,
+    20280110,
+    20280111,
+    20280112,
+    20280113,
+    20280114,
+    20280115,
+    20280116,
+    20280117,
+    20280118,
+    20280119,
+    20280120
+  ],
+  "execution_shards": [
+    {
+      "condition": "clean",
+      "expected_rollouts": 80,
+      "gpu_slot": 0,
+      "output_directory": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/libero10_object",
+      "shard_id": "clean:libero10_object",
+      "suites": [
+        "libero_10",
+        "libero_object"
+      ]
+    },
+    {
+      "condition": "clean",
+      "expected_rollouts": 80,
+      "gpu_slot": 1,
+      "output_directory": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/goal_spatial",
+      "shard_id": "clean:goal_spatial",
+      "suites": [
+        "libero_goal",
+        "libero_spatial"
+      ]
+    },
+    {
+      "condition": "stress",
+      "expected_rollouts": 80,
+      "gpu_slot": 0,
+      "output_directory": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/libero10_object",
+      "shard_id": "stress:libero10_object",
+      "suites": [
+        "libero_10",
+        "libero_object"
+      ]
+    },
+    {
+      "condition": "stress",
+      "expected_rollouts": 80,
+      "gpu_slot": 1,
+      "output_directory": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/goal_spatial",
+      "shard_id": "stress:goal_spatial",
+      "suites": [
+        "libero_goal",
+        "libero_spatial"
+      ]
+    }
+  ],
+  "expected_new_rollouts": 320,
+  "format": "fastwam.task-heldout-naive-addendum.v1",
+  "methods_run": [
+    "naive_b5"
+  ],
+  "methods_to_compare": [
+    "none",
+    "naive_b5",
+    "btr"
+  ],
+  "operator": {
+    "apply_at_every_noninitial_boundary": true,
+    "blend_steps": 5,
+    "gripper_dimension_blended": false,
+    "implementation": "fastwam.btr_net.naive_blend",
+    "name": "unconditional_naive_blend_5",
+    "uses_btr_checkpoint": false,
+    "uses_gate_threshold": false
+  },
+  "overwrite_existing_results": false,
+  "parent_protocol": {
+    "path": "results/workshop_btr/task_heldout_evaluation_v1/protocol_manifest.json",
+    "sha256": "b264aea29f9c3331e1a4220ab7935567481da437a3d268001cc889897b3e1651"
+  },
+  "purpose": "Add an unconditional blend-5 control to the frozen task-held-out LIBERO evaluation without rerunning or modifying Fast-WAM or BTR results.",
+  "selection_uses_parent_or_addendum_outcomes": false,
+  "status": "locked_before_rollouts",
+  "suites": [
+    "libero_10",
+    "libero_goal",
+    "libero_object",
+    "libero_spatial"
+  ],
+  "test_task_ids": [
+    8,
+    9
+  ],
+  "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
+}

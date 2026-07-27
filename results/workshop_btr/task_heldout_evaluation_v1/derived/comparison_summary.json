@@ -1,0 +1,1278 @@
+{
+  "combined": {
+    "btr": {
+      "episodes": 320,
+      "success_rate": 0.921875,
+      "successes": 295
+    },
+    "none": {
+      "episodes": 320,
+      "success_rate": 0.878125,
+      "successes": 281
+    }
+  },
+  "combined_paired": {
+    "destroyed": 5,
+    "exact_mcnemar_pvalue": 0.006610751152038574,
+    "four_cells": {
+      "baseline_failure_btr_failure": 20,
+      "baseline_failure_btr_success": 19,
+      "baseline_success_btr_failure": 5,
+      "baseline_success_btr_success": 276
+    },
+    "net_gain": 14,
+    "rescued": 19
+  },
+  "conditions": {
+    "clean": {
+      "boundary_rows": 5500,
+      "boundary_summary": {
+        "btr": {
+          "boundaries": 2678,
+          "gate_max": 0.9623792171478271,
+          "gate_mean": 0.31275093137128684,
+          "gripper_safety_preserves": 77,
+          "repair_rate": 0.1299477221807319,
+          "repairs": 348
+        },
+        "none": {
+          "boundaries": 2822,
+          "gate_max": null,
+          "gate_mean": null,
+          "gripper_safety_preserves": 0,
+          "repair_rate": 0.0,
+          "repairs": 0
+        }
+      },
+      "first_divergence_audit": {
+        "first_repairs_audited": 97,
+        "predivergence_boundaries_verified": 1439,
+        "valid": true
+      },
+      "paired": {
+        "control": "none",
+        "control_failure_treatment_failure": 4,
+        "control_failure_treatment_success": 6,
+        "control_success_treatment_failure": 1,
+        "control_success_treatment_success": 149,
+        "destroyed": 1,
+        "destroyed_trials": [
+          [
+            "libero_goal",
+            9,
+            16
+          ]
+        ],
+        "exact_mcnemar_pvalue": 0.125,
+        "four_cells": {
+          "baseline_failure_btr_failure": 4,
+          "baseline_failure_btr_success": 6,
+          "baseline_success_btr_failure": 1,
+          "baseline_success_btr_success": 149
+        },
+        "net_gain": 5,
+        "pairs": 160,
+        "rescued": 6,
+        "rescued_trials": [
+          [
+            "libero_10",
+            8,
+            13
+          ],
+          [
+            "libero_10",
+            9,
+            16
+          ],
+          [
+            "libero_goal",
+            9,
+            3
+          ],
+          [
+            "libero_spatial",
+            8,
+            17
+          ],
+          [
+            "libero_spatial",
+            9,
+            2
+          ],
+          [
+            "libero_spatial",
+            9,
+            9
+          ]
+        ],
+        "treatment": "btr"
+      },
+      "pairing_audit": {
+        "equal_fields": [
+          "seed",
+          "env_seed",
+          "renderer_offscreen_samples",
+          "initial_state_hash",
+          "initial_obs_hash",
+          "plan0_raw_obs_hash",
+          "plan0_model_obs_hash",
+          "plan0_policy_image_hash",
+          "plan0_policy_proprio_hash",
+          "plan0_model_input_hash",
+          "plan0_raw_chunk_hash",
+          "replan",
+          "obs_jitter"
+        ],
+        "methods": [
+          "none",
+          "btr"
+        ],
+        "paired_trial_keys": 160,
+        "valid": true
+      },
+      "shards": [
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10/per_boundary_r10_a0.0_o0_i0.0.csv",
+            "sha256": "a76e519db117dfbc8c3f08aee75f8417f7091d7cb907abb1c178160554d31557",
+            "size": 748264
+          },
+          "boundary_rows": 1228,
+          "episodes_with_repair": 37,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10/provenance.json",
+            "sha256": "32e13ab444fc025e8bd869098c1b956a457649e127a42b625851046c27b5bc51",
+            "size": 11406
+          },
+          "repairs": 177,
+          "shard_id": "clean:libero_10:tasks8-9:btr",
+          "successes": 39,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10/per_trial_r10_a0.0_o0_i0.0.csv",
+            "sha256": "ab908c27974edad84e8ea55c4cf5482400164c7bba44f0cdecc239efa0f00557",
+            "size": 25708
+          },
+          "trial_rows": 40
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal/per_boundary_r10_a0.0_o0_i0.0.csv",
+            "sha256": "780bf6d6b8c773c3366f4a9362509621633b2d045c5d11a82b09397e6b7f3e15",
+            "size": 283512
+          },
+          "boundary_rows": 465,
+          "episodes_with_repair": 19,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal/provenance.json",
+            "sha256": "f4a79e1f5f9abacf17086af3ecec9b6d5d6331341441de9bc05f067f865790d9",
+            "size": 11410
+          },
+          "repairs": 83,
+          "shard_id": "clean:libero_goal:tasks8-9:btr",
+          "successes": 38,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal/per_trial_r10_a0.0_o0_i0.0.csv",
+            "sha256": "be4565b6cb4d504f5f951d65811ce380d51498487f7b068c8bdf207e64115efd",
+            "size": 25787
+          },
+          "trial_rows": 40
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object/per_boundary_r10_a0.0_o0_i0.0.csv",
+            "sha256": "597fa46732d3aa18e9d136e862d0f813828a0ec8adfba44d079f7012c4bab195",
+            "size": 300906
+          },
+          "boundary_rows": 492,
+          "episodes_with_repair": 12,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object/provenance.json",
+            "sha256": "40ae29accb17fed575fad58a5d43e9d34adc1ed7f6be90e786c04afee2908382",
+            "size": 11414
+          },
+          "repairs": 13,
+          "shard_id": "clean:libero_object:tasks8-9:btr",
+          "successes": 40,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object/per_trial_r10_a0.0_o0_i0.0.csv",
+            "sha256": "3ae458c3bcd1ceff20937311af63c1513a37a09e4c0e16acdc5f77f0a0f59e60",
+            "size": 25868
+          },
+          "trial_rows": 40
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial/per_boundary_r10_a0.0_o0_i0.0.csv",
+            "sha256": "da245d2bc871e203ddd468326037d307c7fd245c4186098f838140dc93ee9574",
+            "size": 299858
+          },
+          "boundary_rows": 493,
+          "episodes_with_repair": 29,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial/provenance.json",
+            "sha256": "2896a0b66582f99d6da52cc98add810a3d50142d033daed441a2923098a2175e",
+            "size": 11416
+          },
+          "repairs": 75,
+          "shard_id": "clean:libero_spatial:tasks8-9:btr",
+          "successes": 38,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial/per_trial_r10_a0.0_o0_i0.0.csv",
+            "sha256": "4e678ef9ac8aad2ed127a1aa3c4771b20b476c6abf1c34012335c82fc9951aba",
+            "size": 25908
+          },
+          "trial_rows": 40
+        }
+      ],
+      "success": {
+        "overall": {
+          "btr": {
+            "episodes": 160,
+            "success_rate": 0.96875,
+            "successes": 155
+          },
+          "none": {
+            "episodes": 160,
+            "success_rate": 0.9375,
+            "successes": 150
+          }
+        },
+        "per_suite": {
+          "libero_10": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.975,
+              "successes": 39
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.925,
+              "successes": 37
+            }
+          },
+          "libero_goal": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            }
+          },
+          "libero_object": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            }
+          },
+          "libero_spatial": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.875,
+              "successes": 35
+            }
+          }
+        },
+        "per_task": {
+          "libero_10:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            }
+          },
+          "libero_10:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            }
+          },
+          "libero_goal:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_goal:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            }
+          },
+          "libero_object:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_object:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_spatial:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            }
+          },
+          "libero_spatial:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.8,
+              "successes": 16
+            }
+          }
+        }
+      },
+      "trial_rows": 320
+    },
+    "stress": {
+      "boundary_rows": 14233,
+      "boundary_summary": {
+        "btr": {
+          "boundaries": 6853,
+          "gate_max": 0.9637262225151062,
+          "gate_mean": 0.4501372514018663,
+          "gripper_safety_preserves": 630,
+          "repair_rate": 0.3877134101853203,
+          "repairs": 2657
+        },
+        "none": {
+          "boundaries": 7380,
+          "gate_max": null,
+          "gate_mean": null,
+          "gripper_safety_preserves": 0,
+          "repair_rate": 0.0,
+          "repairs": 0
+        }
+      },
+      "first_divergence_audit": {
+        "first_repairs_audited": 160,
+        "predivergence_boundaries_verified": 340,
+        "valid": true
+      },
+      "paired": {
+        "control": "none",
+        "control_failure_treatment_failure": 16,
+        "control_failure_treatment_success": 13,
+        "control_success_treatment_failure": 4,
+        "control_success_treatment_success": 127,
+        "destroyed": 4,
+        "destroyed_trials": [
+          [
+            "libero_10",
+            8,
+            6
+          ],
+          [
+            "libero_10",
+            9,
+            0
+          ],
+          [
+            "libero_object",
+            9,
+            8
+          ],
+          [
+            "libero_spatial",
+            9,
+            14
+          ]
+        ],
+        "exact_mcnemar_pvalue": 0.049041748046875,
+        "four_cells": {
+          "baseline_failure_btr_failure": 16,
+          "baseline_failure_btr_success": 13,
+          "baseline_success_btr_failure": 4,
+          "baseline_success_btr_success": 127
+        },
+        "net_gain": 9,
+        "pairs": 160,
+        "rescued": 13,
+        "rescued_trials": [
+          [
+            "libero_10",
+            8,
+            2
+          ],
+          [
+            "libero_10",
+            8,
+            4
+          ],
+          [
+            "libero_10",
+            8,
+            8
+          ],
+          [
+            "libero_10",
+            8,
+            19
+          ],
+          [
+            "libero_10",
+            9,
+            6
+          ],
+          [
+            "libero_10",
+            9,
+            7
+          ],
+          [
+            "libero_10",
+            9,
+            8
+          ],
+          [
+            "libero_10",
+            9,
+            16
+          ],
+          [
+            "libero_goal",
+            9,
+            1
+          ],
+          [
+            "libero_goal",
+            9,
+            5
+          ],
+          [
+            "libero_goal",
+            9,
+            10
+          ],
+          [
+            "libero_goal",
+            9,
+            14
+          ],
+          [
+            "libero_spatial",
+            8,
+            15
+          ]
+        ],
+        "treatment": "btr"
+      },
+      "pairing_audit": {
+        "equal_fields": [
+          "seed",
+          "env_seed",
+          "renderer_offscreen_samples",
+          "initial_state_hash",
+          "initial_obs_hash",
+          "plan0_raw_obs_hash",
+          "plan0_model_obs_hash",
+          "plan0_policy_image_hash",
+          "plan0_policy_proprio_hash",
+          "plan0_model_input_hash",
+          "plan0_raw_chunk_hash",
+          "replan",
+          "obs_jitter"
+        ],
+        "methods": [
+          "none",
+          "btr"
+        ],
+        "paired_trial_keys": 160,
+        "valid": true
+      },
+      "shards": [
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "d6be6ac166b212db931a3a424a0c670ee7a8bc18b70c6dc1d6fa734bba40b90b",
+            "size": 538679
+          },
+          "boundary_rows": 884,
+          "episodes_with_repair": 40,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal/provenance.json",
+            "sha256": "4084af6d741c5e2099d6381cca86e2e7deb8be67456b82041418f792d6ace5f9",
+            "size": 11409
+          },
+          "repairs": 252,
+          "shard_id": "stress:libero_goal:tasks8-9:btr",
+          "successes": 39,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "87f4de0456ab3041b56205eed7f612db8ee3892681f95c9d9215f2eee83d01a1",
+            "size": 25747
+          },
+          "trial_rows": 40
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "ea8ea181bf21d2970ce134520d2dd406ca40d77c2ca1e09d532c980a24bf4d0b",
+            "size": 694757
+          },
+          "boundary_rows": 1138,
+          "episodes_with_repair": 40,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object/provenance.json",
+            "sha256": "1961a74278d85cfb30dd441853ead0d6acc0a3f1b517a6c3f4252c69fe963317",
+            "size": 11413
+          },
+          "repairs": 316,
+          "shard_id": "stress:libero_object:tasks8-9:btr",
+          "successes": 39,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "917c3cd20a911906249ab1d185271e025779362b4a370bd5be1c86fb31a599f8",
+            "size": 25828
+          },
+          "trial_rows": 40
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "b677089f4c0c3c2da76a85bf7ca8f299f8fb5c783db605b196d073d389183f6b",
+            "size": 620734
+          },
+          "boundary_rows": 1015,
+          "episodes_with_repair": 40,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial/provenance.json",
+            "sha256": "0046b74d61170d6d71578724993d2d1b6265f5a9aec6b0bf1790b4fd4bb8b91a",
+            "size": 11415
+          },
+          "repairs": 350,
+          "shard_id": "stress:libero_spatial:tasks8-9:btr",
+          "successes": 38,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "641be26e2c7096d6f88bfdd7df110434140316559720c6af005422ebc1d1dae7",
+            "size": 25868
+          },
+          "trial_rows": 40
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "61490548f669977152645aa1efc9ced74e978eb5cb653764e80b4094d885fc56",
+            "size": 357790
+          },
+          "boundary_rows": 587,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10/provenance.json",
+            "sha256": "e90e0aaa946aec2f8336b2c6cb5beae8dc6f81b81ad0eabea2757355436db10a",
+            "size": 11405
+          },
+          "shard_id": "task8_trials0_4_existing_main",
+          "successes": 3,
+          "task": 8,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "20c868e2a45880a0a365c6bad1695d2ddcfd0bf5361b03edae5308e6678eb82d",
+            "size": 3458
+          },
+          "trial_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "trial_rows": 5
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "b32cf0eb29548fc07561121daeb3ce974386852f370c8c8bb9b524a594c6019c",
+            "size": 637086
+          },
+          "boundary_rows": 1049,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12/provenance.json",
+            "sha256": "baa0a6def5ab20cf46cb0531f348d890b80dda5d18430f238efbf5455af9164e",
+            "size": 11265
+          },
+          "shard_id": "task8_trials5_12",
+          "successes": 1,
+          "task": 8,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "d1a2989c90a6b72444b3301d784197abd3ab9fa3a536e7b486bb89646b2782d6",
+            "size": 5363
+          },
+          "trial_ids": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "trial_rows": 8
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "a162c286ee8cec07e2b0ebd0abfebb1a4d342797590946bcd8c7aa338d1cf077",
+            "size": 517739
+          },
+          "boundary_rows": 853,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19/provenance.json",
+            "sha256": "6198d1c57c00be948b13d452575e6ee3cf6666924dbbcde591282662bf560b96",
+            "size": 11260
+          },
+          "shard_id": "task8_trials13_19",
+          "successes": 2,
+          "task": 8,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "993176ec137aba0118ee9d673cf21f0ed90e7f5ece19246e8c892608e6023422",
+            "size": 4733
+          },
+          "trial_ids": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "trial_rows": 7
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "08f2a5d3b8afd46946e838971d632b7c4c55145ca4e83740539cfde958fd0663",
+            "size": 810807
+          },
+          "boundary_rows": 1327,
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19/provenance.json",
+            "sha256": "a37b2f0357521ad12aff241a7518ebf03c368b6221f0eb20517fd2a2d98c4ee9",
+            "size": 11380
+          },
+          "shard_id": "task9_trials0_19",
+          "successes": 18,
+          "task": 9,
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "85c3dbd0da5e3903cfb486926cf94d38816b6b1e0e9f5606b041634d0d132bad",
+            "size": 12978
+          },
+          "trial_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "trial_rows": 20
+        }
+      ],
+      "success": {
+        "overall": {
+          "btr": {
+            "episodes": 160,
+            "success_rate": 0.875,
+            "successes": 140
+          },
+          "none": {
+            "episodes": 160,
+            "success_rate": 0.81875,
+            "successes": 131
+          }
+        },
+        "per_suite": {
+          "libero_10": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.6,
+              "successes": 24
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.45,
+              "successes": 18
+            }
+          },
+          "libero_goal": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.975,
+              "successes": 39
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.875,
+              "successes": 35
+            }
+          },
+          "libero_object": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.975,
+              "successes": 39
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            }
+          },
+          "libero_spatial": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            }
+          }
+        },
+        "per_task": {
+          "libero_10:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.3,
+              "successes": 6
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.15,
+              "successes": 3
+            }
+          },
+          "libero_10:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.75,
+              "successes": 15
+            }
+          },
+          "libero_goal:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_goal:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.75,
+              "successes": 15
+            }
+          },
+          "libero_object:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_object:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_spatial:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            }
+          },
+          "libero_spatial:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          }
+        }
+      },
+      "trial_rows": 320
+    }
+  },
+  "created_at_unix": 1784990073.9762983,
+  "deployment": {
+    "blend_steps": 5,
+    "btr_checkpoint": {
+      "path": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+      "sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+      "size": 189125
+    },
+    "gate_threshold": 0.55,
+    "gripper_safety_threshold": 0.3,
+    "single_checkpoint_and_threshold": true,
+    "task_caps": null
+  },
+  "execution_split_addendum": {
+    "path": "results/workshop_btr/task_heldout_evaluation_v1/stress_libero10_execution_split_manifest.json",
+    "sha256": "e682cb183c868ac9dd9a9a8b6c7c9554f921f0780be631b46fa5210ca74d5251",
+    "size": 2959
+  },
+  "finalizer": {
+    "path": "experiments/libero/btr_v3d/finalize_task_heldout_split_v1.py",
+    "sha256": "c180767553c5f546863287f4faa01a05b11fd6fd4c3ac8e044284e0abb65377e",
+    "size": 18454
+  },
+  "format": "fastwam.task-heldout-btr-closed-loop-summary.v1",
+  "manifest_sha256": "e6213e5ea94ce6a98700bb893e461d403ad1c656232402a2f3bb4c500ac37108",
+  "methods": [
+    "none",
+    "btr"
+  ],
+  "protocol_manifest": {
+    "path": "results/workshop_btr/task_heldout_evaluation_v1/protocol_manifest.json",
+    "sha256": "b264aea29f9c3331e1a4220ab7935567481da437a3d268001cc889897b3e1651",
+    "size": 11200
+  },
+  "scientific_status": {
+    "canonical_baseline_reused": true,
+    "development_tasks": [
+      6,
+      7
+    ],
+    "new_btr_rollouts": 320,
+    "outcome_blind_operational_sharding": true,
+    "strict_model_task_held_out": true,
+    "test_rows_used_for_training_or_selection": 0,
+    "test_tasks": [
+      8,
+      9
+    ],
+    "train_tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "untouched_benchmark": false,
+    "untouched_benchmark_reason": "Tasks 8-9 are model-held-out but their outcomes were observed in earlier local experiments, so this is not an untouched benchmark chosen before all prior experimentation."
+  },
+  "source_receipts": [
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10/per_boundary_r10_a0.0_o0_i0.0.csv",
+        "sha256": "a76e519db117dfbc8c3f08aee75f8417f7091d7cb907abb1c178160554d31557",
+        "size": 748264
+      },
+      "boundary_rows": 1228,
+      "episodes_with_repair": 37,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10/provenance.json",
+        "sha256": "32e13ab444fc025e8bd869098c1b956a457649e127a42b625851046c27b5bc51",
+        "size": 11406
+      },
+      "repairs": 177,
+      "shard_id": "clean:libero_10:tasks8-9:btr",
+      "successes": 39,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10/per_trial_r10_a0.0_o0_i0.0.csv",
+        "sha256": "ab908c27974edad84e8ea55c4cf5482400164c7bba44f0cdecc239efa0f00557",
+        "size": 25708
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal/per_boundary_r10_a0.0_o0_i0.0.csv",
+        "sha256": "780bf6d6b8c773c3366f4a9362509621633b2d045c5d11a82b09397e6b7f3e15",
+        "size": 283512
+      },
+      "boundary_rows": 465,
+      "episodes_with_repair": 19,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal/provenance.json",
+        "sha256": "f4a79e1f5f9abacf17086af3ecec9b6d5d6331341441de9bc05f067f865790d9",
+        "size": 11410
+      },
+      "repairs": 83,
+      "shard_id": "clean:libero_goal:tasks8-9:btr",
+      "successes": 38,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal/per_trial_r10_a0.0_o0_i0.0.csv",
+        "sha256": "be4565b6cb4d504f5f951d65811ce380d51498487f7b068c8bdf207e64115efd",
+        "size": 25787
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object/per_boundary_r10_a0.0_o0_i0.0.csv",
+        "sha256": "597fa46732d3aa18e9d136e862d0f813828a0ec8adfba44d079f7012c4bab195",
+        "size": 300906
+      },
+      "boundary_rows": 492,
+      "episodes_with_repair": 12,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object/provenance.json",
+        "sha256": "40ae29accb17fed575fad58a5d43e9d34adc1ed7f6be90e786c04afee2908382",
+        "size": 11414
+      },
+      "repairs": 13,
+      "shard_id": "clean:libero_object:tasks8-9:btr",
+      "successes": 40,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object/per_trial_r10_a0.0_o0_i0.0.csv",
+        "sha256": "3ae458c3bcd1ceff20937311af63c1513a37a09e4c0e16acdc5f77f0a0f59e60",
+        "size": 25868
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial/per_boundary_r10_a0.0_o0_i0.0.csv",
+        "sha256": "da245d2bc871e203ddd468326037d307c7fd245c4186098f838140dc93ee9574",
+        "size": 299858
+      },
+      "boundary_rows": 493,
+      "episodes_with_repair": 29,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial/provenance.json",
+        "sha256": "2896a0b66582f99d6da52cc98add810a3d50142d033daed441a2923098a2175e",
+        "size": 11416
+      },
+      "repairs": 75,
+      "shard_id": "clean:libero_spatial:tasks8-9:btr",
+      "successes": 38,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial/per_trial_r10_a0.0_o0_i0.0.csv",
+        "sha256": "4e678ef9ac8aad2ed127a1aa3c4771b20b476c6abf1c34012335c82fc9951aba",
+        "size": 25908
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "d6be6ac166b212db931a3a424a0c670ee7a8bc18b70c6dc1d6fa734bba40b90b",
+        "size": 538679
+      },
+      "boundary_rows": 884,
+      "episodes_with_repair": 40,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal/provenance.json",
+        "sha256": "4084af6d741c5e2099d6381cca86e2e7deb8be67456b82041418f792d6ace5f9",
+        "size": 11409
+      },
+      "repairs": 252,
+      "shard_id": "stress:libero_goal:tasks8-9:btr",
+      "successes": 39,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "87f4de0456ab3041b56205eed7f612db8ee3892681f95c9d9215f2eee83d01a1",
+        "size": 25747
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "ea8ea181bf21d2970ce134520d2dd406ca40d77c2ca1e09d532c980a24bf4d0b",
+        "size": 694757
+      },
+      "boundary_rows": 1138,
+      "episodes_with_repair": 40,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object/provenance.json",
+        "sha256": "1961a74278d85cfb30dd441853ead0d6acc0a3f1b517a6c3f4252c69fe963317",
+        "size": 11413
+      },
+      "repairs": 316,
+      "shard_id": "stress:libero_object:tasks8-9:btr",
+      "successes": 39,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "917c3cd20a911906249ab1d185271e025779362b4a370bd5be1c86fb31a599f8",
+        "size": 25828
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "b677089f4c0c3c2da76a85bf7ca8f299f8fb5c783db605b196d073d389183f6b",
+        "size": 620734
+      },
+      "boundary_rows": 1015,
+      "episodes_with_repair": 40,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial/provenance.json",
+        "sha256": "0046b74d61170d6d71578724993d2d1b6265f5a9aec6b0bf1790b4fd4bb8b91a",
+        "size": 11415
+      },
+      "repairs": 350,
+      "shard_id": "stress:libero_spatial:tasks8-9:btr",
+      "successes": 38,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "641be26e2c7096d6f88bfdd7df110434140316559720c6af005422ebc1d1dae7",
+        "size": 25868
+      },
+      "trial_rows": 40
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "61490548f669977152645aa1efc9ced74e978eb5cb653764e80b4094d885fc56",
+        "size": 357790
+      },
+      "boundary_rows": 587,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10/provenance.json",
+        "sha256": "e90e0aaa946aec2f8336b2c6cb5beae8dc6f81b81ad0eabea2757355436db10a",
+        "size": 11405
+      },
+      "shard_id": "task8_trials0_4_existing_main",
+      "successes": 3,
+      "task": 8,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "20c868e2a45880a0a365c6bad1695d2ddcfd0bf5361b03edae5308e6678eb82d",
+        "size": 3458
+      },
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "trial_rows": 5
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "b32cf0eb29548fc07561121daeb3ce974386852f370c8c8bb9b524a594c6019c",
+        "size": 637086
+      },
+      "boundary_rows": 1049,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12/provenance.json",
+        "sha256": "baa0a6def5ab20cf46cb0531f348d890b80dda5d18430f238efbf5455af9164e",
+        "size": 11265
+      },
+      "shard_id": "task8_trials5_12",
+      "successes": 1,
+      "task": 8,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "d1a2989c90a6b72444b3301d784197abd3ab9fa3a536e7b486bb89646b2782d6",
+        "size": 5363
+      },
+      "trial_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "trial_rows": 8
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "a162c286ee8cec07e2b0ebd0abfebb1a4d342797590946bcd8c7aa338d1cf077",
+        "size": 517739
+      },
+      "boundary_rows": 853,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19/provenance.json",
+        "sha256": "6198d1c57c00be948b13d452575e6ee3cf6666924dbbcde591282662bf560b96",
+        "size": 11260
+      },
+      "shard_id": "task8_trials13_19",
+      "successes": 2,
+      "task": 8,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "993176ec137aba0118ee9d673cf21f0ed90e7f5ece19246e8c892608e6023422",
+        "size": 4733
+      },
+      "trial_ids": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "trial_rows": 7
+    },
+    {
+      "boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19/per_boundary_r5_a0.0_o8_i0.0.csv",
+        "sha256": "08f2a5d3b8afd46946e838971d632b7c4c55145ca4e83740539cfde958fd0663",
+        "size": 810807
+      },
+      "boundary_rows": 1327,
+      "provenance_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19/provenance.json",
+        "sha256": "a37b2f0357521ad12aff241a7518ebf03c368b6221f0eb20517fd2a2d98c4ee9",
+        "size": 11380
+      },
+      "shard_id": "task9_trials0_19",
+      "successes": 18,
+      "task": 9,
+      "trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19/per_trial_r5_a0.0_o8_i0.0.csv",
+        "sha256": "85c3dbd0da5e3903cfb486926cf94d38816b6b1e0e9f5606b041634d0d132bad",
+        "size": 12978
+      },
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "trial_rows": 20
+    }
+  ],
+  "valid": true
+}

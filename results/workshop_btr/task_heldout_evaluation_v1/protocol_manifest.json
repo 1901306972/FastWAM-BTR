@@ -1,0 +1,491 @@
+{
+  "artifacts": {
+    "btr_checkpoint": {
+      "path": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+      "sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+      "size": 189125
+    },
+    "dataset_audit": {
+      "path": "results/workshop_btr/task_heldout_dataset_v1/dataset_audit.json",
+      "sha256": "cd3d5e0980aaecda67cd3925e74335cd5fbb48d1f0de94823e7605bfa0553c4d",
+      "size": 19931
+    },
+    "dataset_stats": {
+      "path": "checkpoints/fastwam_release/libero_uncond_2cam224_dataset_stats.json",
+      "sha256": "30f81ad7d5076e97323e3328bce003e01a04cb21327b5bacd21bb72846768638",
+      "size": 40939
+    },
+    "policy_checkpoint": {
+      "path": "checkpoints/fastwam_release/libero_uncond_2cam224.pt",
+      "sha256": "1000437cfcf55c000094f79a2600634c502bcb5b492476b94bf8509883a49579",
+      "size": 12041735140
+    },
+    "runtime_files": {
+      "configs/sim_libero.yaml": {
+        "path": "configs/sim_libero.yaml",
+        "sha256": "bb6a9d2db438518a2e5dc41a797fc485051e00f297416b261766fb873de2549c",
+        "size": 1144
+      },
+      "configs/task/libero_uncond_2cam224_1e-4.yaml": {
+        "path": "configs/task/libero_uncond_2cam224_1e-4.yaml",
+        "sha256": "27bdc30545aa06bca81137690a241d469d5a67a433881976bd79da3d4171d1a0",
+        "size": 405
+      },
+      "experiments/libero/btr_v3d/evaluate_task_heldout_btr_v1.py": {
+        "path": "experiments/libero/btr_v3d/evaluate_task_heldout_btr_v1.py",
+        "sha256": "f8de495576c0bdc0f53d0bd3b9aea615a92962001f652cbfbbc2cb98bef5bdac",
+        "size": 28898
+      },
+      "experiments/libero/btr_v3d/stress_eval.py": {
+        "path": "experiments/libero/btr_v3d/stress_eval.py",
+        "sha256": "1deff1e25f12125b456652065c6fd28472096561bb515f53ae2f2634af0822b7",
+        "size": 40211
+      },
+      "experiments/libero/fastwam_baseline/eval_libero_single.py": {
+        "path": "experiments/libero/fastwam_baseline/eval_libero_single.py",
+        "sha256": "8c7459ad991c6591c38a3b4b68d17d4f0de95bee36aed01d17bc428859860b08",
+        "size": 34172
+      },
+      "src/fastwam/btr_net.py": {
+        "path": "src/fastwam/btr_net.py",
+        "sha256": "02c0a6b72d389145272eb1f3e0619c215fd22643abf82bc50922523f3d52ea9d",
+        "size": 11934
+      },
+      "src/fastwam/models/wan22/fastwam.py": {
+        "path": "src/fastwam/models/wan22/fastwam.py",
+        "sha256": "0a968c1a711ac0a77e72bf7691041f8c0f15af5f762512a67142ad1e8f1cb274",
+        "size": 51295
+      }
+    },
+    "training_selection": {
+      "path": "results/workshop_btr/task_heldout_training_v1/deployment_selection.json",
+      "sha256": "23b6175c6c04550e06d0ca83efb264ddd882830b45324f31d7790e747e39ae55",
+      "size": 5588
+    }
+  },
+  "base_seed": 20280101,
+  "blend_steps": 5,
+  "canonical_controls": {
+    "clean": {
+      "baseline_episodes": 160,
+      "baseline_successes": 150,
+      "per_boundary": {
+        "path": "results/workshop_btr/libero_baseline_controls/clean/per_boundary.csv",
+        "sha256": "99df768726244bec4698d39833056351efab67f7f9590a3b1c51dff87679bc36",
+        "size": 1506038
+      },
+      "per_trial": {
+        "path": "results/workshop_btr/libero_baseline_controls/clean/per_trial.csv",
+        "sha256": "d6e7d6842e47a541f26c5261b9ee3157818ca49d3ae70db5e7d0815b1c2770f0",
+        "size": 102567
+      }
+    },
+    "stress": {
+      "baseline_episodes": 160,
+      "baseline_successes": 131,
+      "per_boundary": {
+        "path": "results/workshop_btr/libero_baseline_controls/stress/per_boundary.csv",
+        "sha256": "905c8561f9968df31da682821d4e84b55f7774c46d9e86ce57b3e08abc10fc1e",
+        "size": 3930819
+      },
+      "per_trial": {
+        "path": "results/workshop_btr/libero_baseline_controls/stress/per_trial.csv",
+        "sha256": "81a097d29ddfcfaeacc06fe31094b67f003e8bfc7ba0a4d0eba09f4721a0748a",
+        "size": 102408
+      }
+    }
+  },
+  "claim_scope": "The selected BTR saw tasks 0-5 for training and 6-7 for development; tasks 8-9 are absent from both. Existing paired Fast-WAM control rows are reused.",
+  "condition_specific_models": false,
+  "conditions": {
+    "clean": {
+      "observation_jitter": 0,
+      "replan": 10
+    },
+    "stress": {
+      "observation_jitter": 8,
+      "replan": 5
+    }
+  },
+  "created_at_unix": 1784986119.3014052,
+  "dataset_receipt": {
+    "development_episodes": 96,
+    "held_out_test_boundary_rows": 0,
+    "train_episodes": 288
+  },
+  "development_task_ids": [
+    6,
+    7
+  ],
+  "episode_seeds": [
+    20280101,
+    20280102,
+    20280103,
+    20280104,
+    20280105,
+    20280106,
+    20280107,
+    20280108,
+    20280109,
+    20280110,
+    20280111,
+    20280112,
+    20280113,
+    20280114,
+    20280115,
+    20280116,
+    20280117,
+    20280118,
+    20280119,
+    20280120
+  ],
+  "expected_new_rollouts": 320,
+  "format": "fastwam.task-heldout-btr-closed-loop.v1",
+  "gate_threshold": 0.55,
+  "gripper_safety_threshold": 0.3,
+  "held_out_result_tuning_after_lock": false,
+  "known_limitation": "Tasks 8-9 are model-held-out but their outcomes were observed in earlier local experiments, so this is not an untouched benchmark chosen before all prior experimentation.",
+  "manifest_self_hash_excluded": true,
+  "manifest_sha256": "2502e47e078c908c15f69500acb00eba8a2c9a314a4d586d100d17b2312a23ea",
+  "methods_analyzed": [
+    "none",
+    "btr"
+  ],
+  "methods_run": [
+    "btr"
+  ],
+  "offscreen_samples": 2,
+  "purpose": "Strict task-held-out BTR evaluation on LIBERO tasks 8-9",
+  "shards": [
+    {
+      "condition": "clean",
+      "expected_rollouts": 40,
+      "observation_jitter": 0,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_10",
+      "replan": 10,
+      "shard_id": "clean:libero_10:tasks8-9:btr",
+      "suite": "libero_10",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "clean",
+      "expected_rollouts": 40,
+      "observation_jitter": 0,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_goal",
+      "replan": 10,
+      "shard_id": "clean:libero_goal:tasks8-9:btr",
+      "suite": "libero_goal",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "clean",
+      "expected_rollouts": 40,
+      "observation_jitter": 0,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_object",
+      "replan": 10,
+      "shard_id": "clean:libero_object:tasks8-9:btr",
+      "suite": "libero_object",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "clean",
+      "expected_rollouts": 40,
+      "observation_jitter": 0,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/clean/libero_spatial",
+      "replan": 10,
+      "shard_id": "clean:libero_spatial:tasks8-9:btr",
+      "suite": "libero_spatial",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "stress",
+      "expected_rollouts": 40,
+      "observation_jitter": 8,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10",
+      "replan": 5,
+      "shard_id": "stress:libero_10:tasks8-9:btr",
+      "suite": "libero_10",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "stress",
+      "expected_rollouts": 40,
+      "observation_jitter": 8,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_goal",
+      "replan": 5,
+      "shard_id": "stress:libero_goal:tasks8-9:btr",
+      "suite": "libero_goal",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "stress",
+      "expected_rollouts": 40,
+      "observation_jitter": 8,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_object",
+      "replan": 5,
+      "shard_id": "stress:libero_object:tasks8-9:btr",
+      "suite": "libero_object",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "condition": "stress",
+      "expected_rollouts": 40,
+      "observation_jitter": 8,
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_spatial",
+      "replan": 5,
+      "shard_id": "stress:libero_spatial:tasks8-9:btr",
+      "suite": "libero_spatial",
+      "task_ids": [
+        8,
+        9
+      ],
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    }
+  ],
+  "single_checkpoint_for_all_conditions": true,
+  "single_global_threshold_for_all_conditions": true,
+  "suites": [
+    "libero_10",
+    "libero_goal",
+    "libero_object",
+    "libero_spatial"
+  ],
+  "task_caps": null,
+  "test_task_ids": [
+    8,
+    9
+  ],
+  "train_task_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "training_selection_receipt": {
+    "best_epoch": 150,
+    "development_macro_source_auc_gate": 0.7944171081485182,
+    "development_macro_source_f1": 0.5327058262838079,
+    "selected_gate_threshold": 0.55,
+    "selected_seed": 37
+  },
+  "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
+}

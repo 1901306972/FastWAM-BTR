@@ -1,0 +1,763 @@
+{
+  "builder": "experiments/libero/btr_v3d/build_task_heldout_dataset_v1.py",
+  "builder_sha256": "fb2497374d18f9ff9f1c8cf7b227458da322eec90ec706148d9ae741d3b2b6a7",
+  "input_artifacts": {
+    "btr_runtime": {
+      "path": "src/fastwam/btr_net.py",
+      "sha256": "02c0a6b72d389145272eb1f3e0619c215fd22643abf82bc50922523f3d52ea9d"
+    },
+    "label_code": {
+      "path": "experiments/libero/btr_v3d/build_v3d_dataset.py",
+      "sha256": "98c3beb41664410bc3d63f0482e6d88a5e1969e5a1c8c9fd7f7e1b10333dd23b"
+    },
+    "p1_audit": {
+      "path": "results/workshop_btr/p1_rebalanced_dataset_v4/dataset_audit.json",
+      "sha256": "292384e426d2206970f97d3d80ea855e500c48abe62df92c8e474247e901205d"
+    },
+    "p1_development": {
+      "path": "results/workshop_btr/p1_rebalanced_dataset_v4/development_v3d_with_episode_metadata.csv",
+      "sha256": "562c406dcef6651246fcddeb3db2d79b1bb7db9075cf9e9dd59fd179e82c9090"
+    },
+    "p1_train": {
+      "path": "results/workshop_btr/p1_rebalanced_dataset_v4/train_v3d_with_episode_metadata.csv",
+      "sha256": "cab32153fd47edd6b17884356733ec365a9cad277e916fccbc4390091e920b8c"
+    },
+    "p3_clean_boundaries": {
+      "path": "results/workshop_btr/p3_rebalanced_threeway_v1/formal/clean/merged/per_boundary_merged.csv",
+      "sha256": "878c8c6f3e54f8ca41ee6321514522878b232cce9883e757e15bc91bb1808dab"
+    },
+    "p3_clean_trials": {
+      "path": "results/workshop_btr/p3_rebalanced_threeway_v1/formal/clean/merged/per_trial_merged.csv",
+      "sha256": "2f95332ac4ab0fb505e3f30f6686b0cf19d04401ed2466e88ae07afb025a7c05"
+    },
+    "p3_stress_boundaries": {
+      "path": "results/workshop_btr/p3_rebalanced_threeway_v1/formal/stress/merged/per_boundary_merged.csv",
+      "sha256": "5014a2da9a94e61390a85d21903c83713745b8f8d7e14847acf6172096fc3d93"
+    },
+    "p3_stress_trials": {
+      "path": "results/workshop_btr/p3_rebalanced_threeway_v1/formal/stress/merged/per_trial_merged.csv",
+      "sha256": "4baeb2ef25b4a7f67ce3d8341c86648cb881a53bcc2763a87507ac78d4f10b4b"
+    }
+  },
+  "label_policy": {
+    "harmful_initialization": "Every boundary in a failed baseline episode starts harmful=1.",
+    "id": "paper_v3d_unchanged",
+    "intentional_initialization": "Every boundary starts intentional=0.",
+    "repair": "Apply build_v3d_dataset.apply_v3d_label_repair exactly once after source assembly."
+  },
+  "leakage_audit": {
+    "development_task_keys": [
+      [
+        "libero_10",
+        6
+      ],
+      [
+        "libero_10",
+        7
+      ],
+      [
+        "libero_goal",
+        6
+      ],
+      [
+        "libero_goal",
+        7
+      ],
+      [
+        "libero_object",
+        6
+      ],
+      [
+        "libero_object",
+        7
+      ],
+      [
+        "libero_spatial",
+        6
+      ],
+      [
+        "libero_spatial",
+        7
+      ]
+    ],
+    "duplicate_boundary_ids": 0,
+    "held_out_test_boundary_rows": 0,
+    "train_development_task_overlap": [],
+    "train_task_keys": [
+      [
+        "libero_10",
+        0
+      ],
+      [
+        "libero_10",
+        1
+      ],
+      [
+        "libero_10",
+        2
+      ],
+      [
+        "libero_10",
+        3
+      ],
+      [
+        "libero_10",
+        4
+      ],
+      [
+        "libero_10",
+        5
+      ],
+      [
+        "libero_goal",
+        0
+      ],
+      [
+        "libero_goal",
+        1
+      ],
+      [
+        "libero_goal",
+        2
+      ],
+      [
+        "libero_goal",
+        3
+      ],
+      [
+        "libero_goal",
+        4
+      ],
+      [
+        "libero_goal",
+        5
+      ],
+      [
+        "libero_object",
+        0
+      ],
+      [
+        "libero_object",
+        1
+      ],
+      [
+        "libero_object",
+        2
+      ],
+      [
+        "libero_object",
+        3
+      ],
+      [
+        "libero_object",
+        4
+      ],
+      [
+        "libero_object",
+        5
+      ],
+      [
+        "libero_spatial",
+        0
+      ],
+      [
+        "libero_spatial",
+        1
+      ],
+      [
+        "libero_spatial",
+        2
+      ],
+      [
+        "libero_spatial",
+        3
+      ],
+      [
+        "libero_spatial",
+        4
+      ],
+      [
+        "libero_spatial",
+        5
+      ]
+    ]
+  },
+  "manifest": "experiments/libero/btr_v3d/manifests/workshop_btr_task_heldout_dataset_v1.json",
+  "manifest_sha256": "6e16d015653da9b875dd02c49c331d451e2856e0d6110b8fe2d96f98d1490e8c",
+  "outputs": {
+    "development": {
+      "episodes": 96,
+      "path": "results/workshop_btr/task_heldout_dataset_v1/development_tasks_6_7_v3d.csv",
+      "rows": 2312,
+      "sha256": "14798e20cf7676b20bb9ac54216f2559cec06001d5fbe6cb875d188265ccaba8"
+    },
+    "train": {
+      "episodes": 288,
+      "path": "results/workshop_btr/task_heldout_dataset_v1/train_tasks_0_5_v3d.csv",
+      "rows": 7013,
+      "sha256": "6e2133c3e055e161fe7e454bd153ac077ec1fc501670bc495aec6b75dd37471c"
+    }
+  },
+  "partition": {
+    "development_tasks": [
+      6,
+      7
+    ],
+    "held_out_test_tasks": [
+      8,
+      9
+    ],
+    "selection": "Outcome-blind fixed trial IDs for every suite, task, and condition.",
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "train_tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trial_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "reports": {
+    "development": {
+      "boundaries": 2312,
+      "cells": {
+        "libero_10:6:clean_r10_o0": {
+          "boundaries": 169,
+          "episodes": 6,
+          "harmful": 67,
+          "intentional": 3,
+          "success_episodes": 5
+        },
+        "libero_10:6:target_r5_o8": {
+          "boundaries": 352,
+          "episodes": 6,
+          "harmful": 115,
+          "intentional": 53,
+          "success_episodes": 5
+        },
+        "libero_10:7:clean_r10_o0": {
+          "boundaries": 179,
+          "episodes": 6,
+          "harmful": 65,
+          "intentional": 13,
+          "success_episodes": 5
+        },
+        "libero_10:7:target_r5_o8": {
+          "boundaries": 408,
+          "episodes": 6,
+          "harmful": 116,
+          "intentional": 86,
+          "success_episodes": 5
+        },
+        "libero_goal:6:clean_r10_o0": {
+          "boundaries": 62,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 10,
+          "success_episodes": 6
+        },
+        "libero_goal:6:target_r5_o8": {
+          "boundaries": 109,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 24,
+          "success_episodes": 6
+        },
+        "libero_goal:7:clean_r10_o0": {
+          "boundaries": 41,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 3,
+          "success_episodes": 6
+        },
+        "libero_goal:7:target_r5_o8": {
+          "boundaries": 83,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 12,
+          "success_episodes": 6
+        },
+        "libero_object:6:clean_r10_o0": {
+          "boundaries": 80,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 8,
+          "success_episodes": 6
+        },
+        "libero_object:6:target_r5_o8": {
+          "boundaries": 197,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 36,
+          "success_episodes": 6
+        },
+        "libero_object:7:clean_r10_o0": {
+          "boundaries": 72,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_object:7:target_r5_o8": {
+          "boundaries": 179,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 30,
+          "success_episodes": 6
+        },
+        "libero_spatial:6:clean_r10_o0": {
+          "boundaries": 55,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_spatial:6:target_r5_o8": {
+          "boundaries": 122,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 18,
+          "success_episodes": 6
+        },
+        "libero_spatial:7:clean_r10_o0": {
+          "boundaries": 68,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 2,
+          "success_episodes": 6
+        },
+        "libero_spatial:7:target_r5_o8": {
+          "boundaries": 136,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 11,
+          "success_episodes": 6
+        }
+      },
+      "collections": {
+        "p1_rebalanced_dataset_v4": 2061,
+        "p3_rebalanced_threeway_v1_baseline": 251
+      },
+      "episodes": 96,
+      "failed_episodes": 4,
+      "harmful": 363,
+      "intentional": 319,
+      "label_regions": {
+        "benign": 1630,
+        "harmful_mid_jump_conflict": 66,
+        "harmful_small_jump_outcome": 297,
+        "intentional_aligned_jump": 162,
+        "intentional_gripper_transition": 147,
+        "intentional_large_conflict_stress": 10
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 164,
+        "big_jump_large_conflict_stress": 135,
+        "gripper_transition": 147,
+        "harmful_labels_cleared": 53,
+        "intentional_labels_added": 319,
+        "mid_jump_conflict_kept_harmful": 66
+      },
+      "raw_positive_rates": {
+        "harmful": 0.1570069204152249,
+        "intentional": 0.1379757785467128
+      },
+      "source_episode_balanced_positive_rates": {
+        "harmful": 0.03723868731102069,
+        "intentional": 0.11988663021851918
+      },
+      "success_episodes": 92
+    },
+    "train": {
+      "boundaries": 7013,
+      "cells": {
+        "libero_10:0:clean_r10_o0": {
+          "boundaries": 169,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 16,
+          "success_episodes": 6
+        },
+        "libero_10:0:target_r5_o8": {
+          "boundaries": 343,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 70,
+          "success_episodes": 6
+        },
+        "libero_10:1:clean_r10_o0": {
+          "boundaries": 140,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 19,
+          "success_episodes": 6
+        },
+        "libero_10:1:target_r5_o8": {
+          "boundaries": 313,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 58,
+          "success_episodes": 6
+        },
+        "libero_10:2:clean_r10_o0": {
+          "boundaries": 176,
+          "episodes": 6,
+          "harmful": 57,
+          "intentional": 20,
+          "success_episodes": 5
+        },
+        "libero_10:2:target_r5_o8": {
+          "boundaries": 284,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 33,
+          "success_episodes": 6
+        },
+        "libero_10:3:clean_r10_o0": {
+          "boundaries": 135,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 11,
+          "success_episodes": 6
+        },
+        "libero_10:3:target_r5_o8": {
+          "boundaries": 450,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 29,
+          "success_episodes": 6
+        },
+        "libero_10:4:clean_r10_o0": {
+          "boundaries": 142,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 7,
+          "success_episodes": 6
+        },
+        "libero_10:4:target_r5_o8": {
+          "boundaries": 465,
+          "episodes": 6,
+          "harmful": 197,
+          "intentional": 106,
+          "success_episodes": 4
+        },
+        "libero_10:5:clean_r10_o0": {
+          "boundaries": 95,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 2,
+          "success_episodes": 6
+        },
+        "libero_10:5:target_r5_o8": {
+          "boundaries": 301,
+          "episodes": 6,
+          "harmful": 118,
+          "intentional": 35,
+          "success_episodes": 5
+        },
+        "libero_goal:0:clean_r10_o0": {
+          "boundaries": 65,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 4,
+          "success_episodes": 6
+        },
+        "libero_goal:0:target_r5_o8": {
+          "boundaries": 151,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 13,
+          "success_episodes": 6
+        },
+        "libero_goal:1:clean_r10_o0": {
+          "boundaries": 47,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 2,
+          "success_episodes": 6
+        },
+        "libero_goal:1:target_r5_o8": {
+          "boundaries": 102,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 15,
+          "success_episodes": 6
+        },
+        "libero_goal:2:clean_r10_o0": {
+          "boundaries": 46,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 3,
+          "success_episodes": 6
+        },
+        "libero_goal:2:target_r5_o8": {
+          "boundaries": 99,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 18,
+          "success_episodes": 6
+        },
+        "libero_goal:3:clean_r10_o0": {
+          "boundaries": 106,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 14,
+          "success_episodes": 6
+        },
+        "libero_goal:3:target_r5_o8": {
+          "boundaries": 291,
+          "episodes": 6,
+          "harmful": 127,
+          "intentional": 55,
+          "success_episodes": 4
+        },
+        "libero_goal:4:clean_r10_o0": {
+          "boundaries": 47,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_goal:4:target_r5_o8": {
+          "boundaries": 160,
+          "episodes": 6,
+          "harmful": 68,
+          "intentional": 26,
+          "success_episodes": 5
+        },
+        "libero_goal:5:clean_r10_o0": {
+          "boundaries": 74,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_goal:5:target_r5_o8": {
+          "boundaries": 207,
+          "episodes": 6,
+          "harmful": 54,
+          "intentional": 36,
+          "success_episodes": 5
+        },
+        "libero_object:0:clean_r10_o0": {
+          "boundaries": 97,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 26,
+          "success_episodes": 6
+        },
+        "libero_object:0:target_r5_o8": {
+          "boundaries": 260,
+          "episodes": 6,
+          "harmful": 65,
+          "intentional": 60,
+          "success_episodes": 5
+        },
+        "libero_object:1:clean_r10_o0": {
+          "boundaries": 69,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 9,
+          "success_episodes": 6
+        },
+        "libero_object:1:target_r5_o8": {
+          "boundaries": 148,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 24,
+          "success_episodes": 6
+        },
+        "libero_object:2:clean_r10_o0": {
+          "boundaries": 62,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 6,
+          "success_episodes": 6
+        },
+        "libero_object:2:target_r5_o8": {
+          "boundaries": 132,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 22,
+          "success_episodes": 6
+        },
+        "libero_object:3:clean_r10_o0": {
+          "boundaries": 67,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 6,
+          "success_episodes": 6
+        },
+        "libero_object:3:target_r5_o8": {
+          "boundaries": 146,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 21,
+          "success_episodes": 6
+        },
+        "libero_object:4:clean_r10_o0": {
+          "boundaries": 79,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_object:4:target_r5_o8": {
+          "boundaries": 245,
+          "episodes": 6,
+          "harmful": 55,
+          "intentional": 63,
+          "success_episodes": 5
+        },
+        "libero_object:5:clean_r10_o0": {
+          "boundaries": 76,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 13,
+          "success_episodes": 6
+        },
+        "libero_object:5:target_r5_o8": {
+          "boundaries": 145,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 21,
+          "success_episodes": 6
+        },
+        "libero_spatial:0:clean_r10_o0": {
+          "boundaries": 40,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 9,
+          "success_episodes": 6
+        },
+        "libero_spatial:0:target_r5_o8": {
+          "boundaries": 92,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 27,
+          "success_episodes": 6
+        },
+        "libero_spatial:1:clean_r10_o0": {
+          "boundaries": 60,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_spatial:1:target_r5_o8": {
+          "boundaries": 136,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 26,
+          "success_episodes": 6
+        },
+        "libero_spatial:2:clean_r10_o0": {
+          "boundaries": 53,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 0,
+          "success_episodes": 6
+        },
+        "libero_spatial:2:target_r5_o8": {
+          "boundaries": 114,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 16,
+          "success_episodes": 6
+        },
+        "libero_spatial:3:clean_r10_o0": {
+          "boundaries": 47,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 9,
+          "success_episodes": 6
+        },
+        "libero_spatial:3:target_r5_o8": {
+          "boundaries": 100,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 17,
+          "success_episodes": 6
+        },
+        "libero_spatial:4:clean_r10_o0": {
+          "boundaries": 70,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 3,
+          "success_episodes": 6
+        },
+        "libero_spatial:4:target_r5_o8": {
+          "boundaries": 207,
+          "episodes": 6,
+          "harmful": 51,
+          "intentional": 48,
+          "success_episodes": 5
+        },
+        "libero_spatial:5:clean_r10_o0": {
+          "boundaries": 49,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 5,
+          "success_episodes": 6
+        },
+        "libero_spatial:5:target_r5_o8": {
+          "boundaries": 111,
+          "episodes": 6,
+          "harmful": 0,
+          "intentional": 21,
+          "success_episodes": 6
+        }
+      },
+      "collections": {
+        "p1_rebalanced_dataset_v4": 5081,
+        "p3_rebalanced_threeway_v1_baseline": 1932
+      },
+      "episodes": 288,
+      "failed_episodes": 11,
+      "harmful": 792,
+      "intentional": 1064,
+      "label_regions": {
+        "benign": 5157,
+        "harmful_mid_jump_conflict": 367,
+        "harmful_other_outcome": 4,
+        "harmful_small_jump_outcome": 421,
+        "intentional_aligned_jump": 571,
+        "intentional_gripper_transition": 421,
+        "intentional_large_conflict_stress": 72
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 579,
+        "big_jump_large_conflict_stress": 397,
+        "gripper_transition": 421,
+        "harmful_labels_cleared": 247,
+        "intentional_labels_added": 1064,
+        "mid_jump_conflict_kept_harmful": 367
+      },
+      "raw_positive_rates": {
+        "harmful": 0.11293312419791815,
+        "intentional": 0.15171823755881933
+      },
+      "source_episode_balanced_positive_rates": {
+        "harmful": 0.029196978135707777,
+        "intentional": 0.13149129601503515
+      },
+      "success_episodes": 277
+    }
+  },
+  "schema_version": 1,
+  "valid": true
+}

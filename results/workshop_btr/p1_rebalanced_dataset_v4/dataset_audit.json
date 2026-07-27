@@ -1,0 +1,266 @@
+{
+  "effective_sampling_contract": {
+    "class_weight_basis": "effective_sampler",
+    "hierarchy": [
+      "condition",
+      "suite",
+      "task",
+      "ep_success",
+      "episode_id",
+      "boundary"
+    ],
+    "mode": "condition_suite_task_outcome_episode_balanced",
+    "normalization_basis": "effective_sampler",
+    "reason": "Failed timeout episodes contain far more boundaries than successful episodes. Raw-row fitting therefore changes both label prevalence and feature normalization according to episode length rather than the declared episode/task allocation."
+  },
+  "groups": {
+    "development-clean": {
+      "boundaries": 745,
+      "episodes": 48,
+      "failed_episodes": 1,
+      "harmful": 67,
+      "inputs": [
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/development/clean/round0/per_boundary_r10_a0.0_o0_i0.0.csv",
+          "boundary_sha256": "0b83793d32eaadb74259ba7747bb7623eaee1d3d51b24e0eeb77f7953582e37f",
+          "provenance": "results/workshop_btr/p1_collection_v2/development/clean/round0/provenance.json",
+          "provenance_sha256": "455b68a14cfa2f3a2d35e78bff03061045acf468087bd83a160b67d954e21b32",
+          "round": "round0",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/development/clean/round0/per_trial_r10_a0.0_o0_i0.0.csv",
+          "trial_sha256": "96d5a5f99b984edfd2b6c601f8858f8813142cddb07be417d3e9e6f33b0dca87"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/development/clean/round1/per_boundary_r10_a0.0_o0_i0.0.csv",
+          "boundary_sha256": "0412eb2b83f897396296ddd21c1dee0105381c8a5ef71cbddb25b75e2f9785f4",
+          "provenance": "results/workshop_btr/p1_collection_v2/development/clean/round1/provenance.json",
+          "provenance_sha256": "56e971b6c5185545a213fa0b73ae59292d595640e7aaa44874fac6e1e02ffae3",
+          "round": "round1",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/development/clean/round1/per_trial_r10_a0.0_o0_i0.0.csv",
+          "trial_sha256": "62bf515c931ecf8c64b44e88eb37db2e4f16d061689f10649f9f18dbf108b10f"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/development/clean/round2/per_boundary_r10_a0.0_o0_i0.0.csv",
+          "boundary_sha256": "719dcbb96fae61fa3552f4dd750af19d59f0b3c918cfaf4f05597e97b681ca7e",
+          "provenance": "results/workshop_btr/p1_collection_v2/development/clean/round2/provenance.json",
+          "provenance_sha256": "f684a19de6c06a2fa7045cc8349533fc41665c9ea0a546b2ebe5593e77ee5806",
+          "round": "round2",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/development/clean/round2/per_trial_r10_a0.0_o0_i0.0.csv",
+          "trial_sha256": "af3c454e83496c3bd404c6d4b9e385c82e4026ddb4631564795d37d759ad8355"
+        }
+      ],
+      "intentional": 49,
+      "label_regions": {
+        "benign": 629,
+        "harmful_mid_jump_conflict": 2,
+        "harmful_small_jump_outcome": 65,
+        "intentional_aligned_jump": 30,
+        "intentional_gripper_transition": 19
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 30,
+        "big_jump_large_conflict_stress": 0,
+        "gripper_transition": 19,
+        "harmful_labels_cleared": 2,
+        "intentional_labels_added": 49,
+        "mid_jump_conflict_kept_harmful": 2
+      },
+      "mean_boundaries_per_failed_episode": 69.0,
+      "mean_boundaries_per_success_episode": 14.382978723404255,
+      "success_episodes": 47
+    },
+    "development-stress": {
+      "boundaries": 1907,
+      "episodes": 48,
+      "failed_episodes": 6,
+      "harmful": 674,
+      "inputs": [
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/development/stress/round0/per_boundary_r5_a0.0_o8_i0.0.csv",
+          "boundary_sha256": "09a79a99e81dc6bb94bb550121ccd9ad1982097f419c595c9809da8f5aa47095",
+          "provenance": "results/workshop_btr/p1_collection_v2/development/stress/round0/provenance.json",
+          "provenance_sha256": "667f3076cbace4b8a9cfc93a2414869b0aad4d48542c514c5565d002bcfe5dc7",
+          "round": "round0",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/development/stress/round0/per_trial_r5_a0.0_o8_i0.0.csv",
+          "trial_sha256": "598f0bd9749e72430b1d55fcd433a00a538bbe6fd3fe71c77ce78de515fd6653"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/development/stress/round1/per_boundary_r5_a0.0_o8_i0.0.csv",
+          "boundary_sha256": "550a38fce9ca11d100254e32171a962a67a64b2c950568ee93b96c17263a75bf",
+          "provenance": "results/workshop_btr/p1_collection_v2/development/stress/round1/provenance.json",
+          "provenance_sha256": "07b6201c89a9ec5a6102c5a4c2b989ce834d7f4d1ba5677a4c9f865698ee9608",
+          "round": "round1",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/development/stress/round1/per_trial_r5_a0.0_o8_i0.0.csv",
+          "trial_sha256": "c523ed9e6e4195c761d08694be4ad61d19fb7ef1b8e8640d42ba903f8de52f1f"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/development/stress/round2/per_boundary_r5_a0.0_o8_i0.0.csv",
+          "boundary_sha256": "3db64c486bc2a009375cae21db465b1180cbc30efab0eed30ff96c1534dd0862",
+          "provenance": "results/workshop_btr/p1_collection_v2/development/stress/round2/provenance.json",
+          "provenance_sha256": "cdbbb434e7395bb1dbd53c08cf1aa15ac674f9a62e6a8f0ad4cb1247fd9d3367",
+          "round": "round2",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/development/stress/round2/per_trial_r5_a0.0_o8_i0.0.csv",
+          "trial_sha256": "b9354c464ac0bd18232a07f1516328e661e4532326960b28507df28463688ee3"
+        }
+      ],
+      "intentional": 324,
+      "label_regions": {
+        "benign": 909,
+        "harmful_mid_jump_conflict": 125,
+        "harmful_small_jump_outcome": 549,
+        "intentional_aligned_jump": 121,
+        "intentional_gripper_transition": 189,
+        "intentional_large_conflict_stress": 14
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 121,
+        "big_jump_large_conflict_stress": 203,
+        "gripper_transition": 189,
+        "harmful_labels_cleared": 160,
+        "intentional_labels_added": 324,
+        "mid_jump_conflict_kept_harmful": 125
+      },
+      "mean_boundaries_per_failed_episode": 139.0,
+      "mean_boundaries_per_success_episode": 25.547619047619047,
+      "success_episodes": 42
+    },
+    "train-clean": {
+      "boundaries": 2466,
+      "episodes": 168,
+      "failed_episodes": 5,
+      "harmful": 228,
+      "inputs": [
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/train/clean/round0/per_boundary_r10_a0.0_o0_i0.0.csv",
+          "boundary_sha256": "9b050316429e6e34d0aa913d1456a5b9844055dca818b9db92fb7ebf22b7678e",
+          "provenance": "results/workshop_btr/p1_collection_v2/train/clean/round0/provenance.json",
+          "provenance_sha256": "594447f2bc1c5a35bf65eefd0ce47e1a3251461545bb40e9e9dc5c2d9a0b48eb",
+          "round": "round0",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/train/clean/round0/per_trial_r10_a0.0_o0_i0.0.csv",
+          "trial_sha256": "6e3421d99c03a5ceac388ff4d22fe385d3cb775740515ea95b5c7462cdc1ab23"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/train/clean/round1/per_boundary_r10_a0.0_o0_i0.0.csv",
+          "boundary_sha256": "16129cff411f80cb686bf10939261fb814adc3ba5137ec603c056175c0ab5349",
+          "provenance": "results/workshop_btr/p1_collection_v2/train/clean/round1/provenance.json",
+          "provenance_sha256": "c48782ba5dd11a6e45793541f86ec1f6109c86b0a03db9dd21130cb5f386bae6",
+          "round": "round1",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/train/clean/round1/per_trial_r10_a0.0_o0_i0.0.csv",
+          "trial_sha256": "d92de594c3f380ae528b360e75965f4f02e9d080f8691e78022db40edefee864"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/train/clean/round2/per_boundary_r10_a0.0_o0_i0.0.csv",
+          "boundary_sha256": "a0b583de1272b45067d81e389f59f4b802868d63245ea0531295d2500f0e2590",
+          "provenance": "results/workshop_btr/p1_collection_v2/train/clean/round2/provenance.json",
+          "provenance_sha256": "e5ba7680ac05dddbb5061387d7ab85dbbdb5863f0a46226de251ff8608990071",
+          "round": "round2",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/train/clean/round2/per_trial_r10_a0.0_o0_i0.0.csv",
+          "trial_sha256": "18d2f509b27d59c09b7efea11c553aac77eb6c18b7e5956fdf16d948ff10ae9a"
+        }
+      ],
+      "intentional": 238,
+      "label_regions": {
+        "benign": 2000,
+        "harmful_mid_jump_conflict": 63,
+        "harmful_other_outcome": 5,
+        "harmful_small_jump_outcome": 160,
+        "intentional_aligned_jump": 135,
+        "intentional_gripper_transition": 103
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 135,
+        "big_jump_large_conflict_stress": 0,
+        "gripper_transition": 103,
+        "harmful_labels_cleared": 27,
+        "intentional_labels_added": 238,
+        "mid_jump_conflict_kept_harmful": 63
+      },
+      "mean_boundaries_per_failed_episode": 51.0,
+      "mean_boundaries_per_success_episode": 13.56441717791411,
+      "success_episodes": 163
+    },
+    "train-stress": {
+      "boundaries": 6060,
+      "episodes": 168,
+      "failed_episodes": 14,
+      "harmful": 1204,
+      "inputs": [
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/train/stress/round0/per_boundary_r5_a0.0_o8_i0.0.csv",
+          "boundary_sha256": "1f25f7e3af728f1e3c91d7b258a769d84f7d18a2d57192bddfa7722213787c80",
+          "provenance": "results/workshop_btr/p1_collection_v2/train/stress/round0/provenance.json",
+          "provenance_sha256": "ca0b4768c421c07ec8e2f852d96736f947bde9207a29b3abc67c902e16b4168e",
+          "round": "round0",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/train/stress/round0/per_trial_r5_a0.0_o8_i0.0.csv",
+          "trial_sha256": "79e5efc68accbc00efbbbe56d14c273e8112c4fafa00786ab6faa2f9e62724cd"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/train/stress/round1/per_boundary_r5_a0.0_o8_i0.0.csv",
+          "boundary_sha256": "6b4d0ff624f2d69daf66dbb7676e7e1465d9a537a340fa3c19b4e3ff4d6affcc",
+          "provenance": "results/workshop_btr/p1_collection_v2/train/stress/round1/provenance.json",
+          "provenance_sha256": "3caf8172e7a92ca59f8fbdd93c19dd3c11d0a593fcc660e00ca8b1963ee7f88a",
+          "round": "round1",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/train/stress/round1/per_trial_r5_a0.0_o8_i0.0.csv",
+          "trial_sha256": "92dc71b5651a58b175c93eb76a6f993116a80445b149dcce554c64ce26873a02"
+        },
+        {
+          "boundary_csv": "results/workshop_btr/p1_collection_v2/train/stress/round2/per_boundary_r5_a0.0_o8_i0.0.csv",
+          "boundary_sha256": "5658ca5f83c95b7eb04acd01985f5a1edfc3e9f8072e84dce93fb3ca6245b734",
+          "provenance": "results/workshop_btr/p1_collection_v2/train/stress/round2/provenance.json",
+          "provenance_sha256": "3faa53ce199f1555436685fb866a5a49f863a92f2c6225309bcb8f04ab7a0752",
+          "round": "round2",
+          "trial_csv": "results/workshop_btr/p1_collection_v2/train/stress/round2/per_trial_r5_a0.0_o8_i0.0.csv",
+          "trial_sha256": "175d58dd61ec813f621d717bad77d8a9edd572c8f2c0346d12b2985d3f5aace7"
+        }
+      ],
+      "intentional": 966,
+      "label_regions": {
+        "benign": 3890,
+        "harmful_mid_jump_conflict": 507,
+        "harmful_small_jump_outcome": 697,
+        "intentional_aligned_jump": 493,
+        "intentional_gripper_transition": 387,
+        "intentional_large_conflict_stress": 86
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 501,
+        "big_jump_large_conflict_stress": 465,
+        "gripper_transition": 387,
+        "harmful_labels_cleared": 262,
+        "intentional_labels_added": 966,
+        "mid_jump_conflict_kept_harmful": 507
+      },
+      "mean_boundaries_per_failed_episode": 104.71428571428571,
+      "mean_boundaries_per_success_episode": 29.83116883116883,
+      "success_episodes": 154
+    }
+  },
+  "known_limitations": [
+    "This reconstruction fixes effective weighting and provenance loss; it does not create new boundary-level ground truth.",
+    "The accepted development harmful labels are concentrated in LIBERO-10 and are insufficient for a final cross-suite threshold claim.",
+    "The paper-v3d weak label still marks non-intentional small jumps in failed episodes harmful; this manifest records that region explicitly but does not silently change the released label policy."
+  ],
+  "label_policy": {
+    "harmful_initialization": "Every boundary in a failed episode starts harmful=1.",
+    "id": "paper_v3d_unchanged",
+    "projection_requirement": "The five features, two labels, source, suite, task, trial, and bound_idx must match the accepted P1-v3 CSV row for row.",
+    "repair": "Apply build_v3d_dataset.apply_v3d_label_repair exactly once."
+  },
+  "manifest": "experiments/libero/btr_v3d/manifests/workshop_btr_p1_rebalanced_dataset_v4.json",
+  "manifest_sha256": "99c323f8a6393c1447b2b9e955b072cde9f7c9ad80ee35c794aee6ae7deda84f",
+  "outputs": {
+    "development": {
+      "episodes": 96,
+      "path": "results/workshop_btr/p1_rebalanced_dataset_v4/development_v3d_with_episode_metadata.csv",
+      "rows": 2652,
+      "sha256": "562c406dcef6651246fcddeb3db2d79b1bb7db9075cf9e9dd59fd179e82c9090"
+    },
+    "train": {
+      "episodes": 336,
+      "path": "results/workshop_btr/p1_rebalanced_dataset_v4/train_v3d_with_episode_metadata.csv",
+      "rows": 8526,
+      "sha256": "cab32153fd47edd6b17884356733ec365a9cad277e916fccbc4390091e920b8c"
+    }
+  },
+  "schema_version": 1,
+  "valid": true
+}

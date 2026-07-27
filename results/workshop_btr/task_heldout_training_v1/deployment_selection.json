@@ -1,0 +1,111 @@
+{
+  "candidates": [
+    {
+      "best_epoch": 129,
+      "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_11/btr_v3d.pt",
+      "checkpoint_sha256": "fc912a5f75f3286e45730aea348f289e518cf5b32e39acf9126ff55c19083702",
+      "macro_source_auc_gate": 0.7942420946739968,
+      "macro_source_f1": 0.5418413255788433,
+      "metrics": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_11/training_metrics.json",
+      "metrics_sha256": "7035b674797a00a46f188d62ceddd2ac243c3cb2c1d92ff3edf5a4e80eb52238",
+      "overall_f1": 0.45161290322580644,
+      "overall_precision": 0.362876254180602,
+      "overall_recall": 0.5977961432506887,
+      "overall_trigger_rate": 0.2586505190311419,
+      "seed": 11,
+      "selected_gate_threshold": 0.58
+    },
+    {
+      "best_epoch": 169,
+      "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_23/btr_v3d.pt",
+      "checkpoint_sha256": "4631de225ad12c1d28e777f6894f2e39267455964090b02adf59e5ea340f9d2d",
+      "macro_source_auc_gate": 0.7935962393862428,
+      "macro_source_f1": 0.5360516934046345,
+      "metrics": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_23/training_metrics.json",
+      "metrics_sha256": "b50d38b4bb5f0dc59be067135b09a19c143e542c1dd2f66ce02a164e96f8fcb4",
+      "overall_f1": 0.4392614188532556,
+      "overall_precision": 0.33933933933933935,
+      "overall_recall": 0.6225895316804407,
+      "overall_trigger_rate": 0.2880622837370242,
+      "seed": 23,
+      "selected_gate_threshold": 0.55
+    },
+    {
+      "best_epoch": 150,
+      "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+      "checkpoint_sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+      "macro_source_auc_gate": 0.7944171081485182,
+      "macro_source_f1": 0.5327058262838079,
+      "metrics": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/training_metrics.json",
+      "metrics_sha256": "85a604bba28ef00a39fdd1161cc4d89abb29a84fcdbffef263dbfcb55724e144",
+      "overall_f1": 0.43816942551119764,
+      "overall_precision": 0.338855421686747,
+      "overall_recall": 0.6198347107438017,
+      "overall_trigger_rate": 0.28719723183391005,
+      "seed": 37,
+      "selected_gate_threshold": 0.55
+    },
+    {
+      "best_epoch": 124,
+      "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_53/btr_v3d.pt",
+      "checkpoint_sha256": "558f0905220981c6251a8366a68143962142b35420743ac86ad4ffa94e2dac5a",
+      "macro_source_auc_gate": 0.7930821254132783,
+      "macro_source_f1": 0.5361294181956949,
+      "metrics": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_53/training_metrics.json",
+      "metrics_sha256": "eb875e04d1ffec262ec49398726dd99e4689f31eed132019dc6b6572bcae1f16",
+      "overall_f1": 0.44623115577889444,
+      "overall_precision": 0.3512658227848101,
+      "overall_recall": 0.6115702479338843,
+      "overall_trigger_rate": 0.27335640138408307,
+      "seed": 53,
+      "selected_gate_threshold": 0.58
+    },
+    {
+      "best_epoch": 155,
+      "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_71/btr_v3d.pt",
+      "checkpoint_sha256": "c4fd4ad363f8720338940edea1baa39efc4cd5010a8e3042d9e37012b7b42da3",
+      "macro_source_auc_gate": 0.7939928590549188,
+      "macro_source_f1": 0.5312541183865048,
+      "metrics": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_71/training_metrics.json",
+      "metrics_sha256": "7a193f4b364c6e306062cb73915579f2d20be862ac239222d9c5854a43ac8cff",
+      "overall_f1": 0.43743842364532015,
+      "overall_precision": 0.34049079754601225,
+      "overall_recall": 0.6115702479338843,
+      "overall_trigger_rate": 0.2820069204152249,
+      "seed": 71,
+      "selected_gate_threshold": 0.57
+    }
+  ],
+  "manifest": "experiments/libero/btr_v3d/manifests/workshop_btr_task_heldout_training_v1.json",
+  "manifest_sha256": "6b2996c0b9ac8354d7db1b57be63dff16ec86d5c4835509016937477face9acc",
+  "schema_version": 1,
+  "selected": {
+    "best_epoch": 150,
+    "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+    "checkpoint_sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+    "macro_source_auc_gate": 0.7944171081485182,
+    "macro_source_f1": 0.5327058262838079,
+    "metrics": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/training_metrics.json",
+    "metrics_sha256": "85a604bba28ef00a39fdd1161cc4d89abb29a84fcdbffef263dbfcb55724e144",
+    "overall_f1": 0.43816942551119764,
+    "overall_precision": 0.338855421686747,
+    "overall_recall": 0.6198347107438017,
+    "overall_trigger_rate": 0.28719723183391005,
+    "seed": 37,
+    "selected_gate_threshold": 0.55
+  },
+  "selection_locked_before_held_out_test": true,
+  "selection_rule": {
+    "checkpoint_selection_metric": "macro_source_auc_gate",
+    "gate_threshold_grid": {
+      "start": 0.05,
+      "step": 0.01,
+      "stop": 0.9
+    },
+    "gate_threshold_selection_metric": "macro_source_f1",
+    "held_out_test_outcomes_used": false,
+    "seed_ranking": "Higher best-epoch macro-source gate AUC, then higher selected-threshold macro-source F1, then lower overall trigger rate, then higher threshold, then lower seed.",
+    "threshold_tie_break": "Lower overall development trigger rate, then higher threshold."
+  },
+  "valid": true
+}

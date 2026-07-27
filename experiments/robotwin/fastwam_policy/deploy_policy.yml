@@ -1,0 +1,35 @@
+# Basic experiment configuration
+policy_name: fastwam_policy
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: 0
+instruction_type: unseen
+eval_num_episodes: 100
+
+# fastwam policy args
+sim_cfg_path: null
+sim_task: null
+sim_cfg_name: sim_robotwin.yaml
+mixed_precision: bf16
+device: cuda
+text_encoder_device: cpu
+dataset_stats_path: null
+action_horizon: null
+replan_steps: 8
+num_inference_steps: 10
+sigma_shift: null
+text_cfg_scale: 1.0
+negative_prompt: ""
+rand_device: cpu
+tiled: false
+timing_enabled: false
+skip_get_obs_within_replan: false
+observation_jitter_pixels: 0
+boundary_method: none
+btr_checkpoint_path: null
+btr_gate_thresh: 0.33
+btr_gripper_safety_thresh: 0.3
+btr_feature_space: robotwin_joint
+btr_trigger_mode: level
+accepted_seed_manifest_path: null

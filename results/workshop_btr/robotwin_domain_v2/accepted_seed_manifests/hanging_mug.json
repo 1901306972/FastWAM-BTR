@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-26T00:03:13+08:00",
+  "task": "hanging_mug",
+  "task_config": "demo_randomized",
+  "instruction_type": "unseen",
+  "evaluator_base_seed": 0,
+  "accepted_seed_start": 100000,
+  "trial_count": 20,
+  "trials": [
+    {
+      "trial": 0,
+      "accepted_env_seed": 100000,
+      "episode_info": {
+        "{A}": "039_mug/base6",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "af1f80e0f7d7e4b1d8f70a44953a48b1d7cee9e444a9e6033d38281a63d83c7a",
+      "initial_observation_sha256": "bc4997c98e7a14b60d70fca3379f3c470c383666c704f8dbf4bd2d2d5cce1186",
+      "instruction": "Pick up the cylindrical mug with handle, rotate it, place it on the table, and hang it on the dark gray rack with flat back.",
+      "instruction_sha256": "772a5556aed54d2a0fea9fe07a1732317e0f8cc43547ff5af0e865dd3c5f726f"
+    },
+    {
+      "trial": 1,
+      "accepted_env_seed": 100002,
+      "episode_info": {
+        "{A}": "039_mug/base6",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "af1f80e0f7d7e4b1d8f70a44953a48b1d7cee9e444a9e6033d38281a63d83c7a",
+      "initial_observation_sha256": "16d619ada765e5d376b08bd1befc1c0b3808b0bc015ffef72f8f64069eb4f52d",
+      "instruction": "Lift the beige mug from the table, spin it, set it down, and hang it on the dark gray rack with flat back.",
+      "instruction_sha256": "1a764ed2818f80c2f57db075a77c4081cf532eeacf8ee82eec8f1a75b5eefd13"
+    },
+    {
+      "trial": 2,
+      "accepted_env_seed": 100003,
+      "episode_info": {
+        "{A}": "039_mug/base6",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "af1f80e0f7d7e4b1d8f70a44953a48b1d7cee9e444a9e6033d38281a63d83c7a",
+      "initial_observation_sha256": "e48477cb5e9a4e29fcfd687862279b1afc4f3279bb600768adbd26452008fa0a",
+      "instruction": "Pick up the mug beige smooth cylinder shape, rotate it, place it on the table, and hang it on the medium-sized rack.",
+      "instruction_sha256": "95d927a4e970467d28a94b9e679148070493f5e446cd393d0e3ff244d8811ae9"
+    },
+    {
+      "trial": 3,
+      "accepted_env_seed": 100005,
+      "episode_info": {
+        "{A}": "039_mug/base4",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "59d27376a5847e9f5bb2d8dc0281437ede3426a54e9dd8f26ecf899b341cda6c",
+      "initial_observation_sha256": "75f7d32130fe0fee209ba47fa35271f7cbf4cd4bf4942d350d50e5f3c31c2913",
+      "instruction": "Pick the mug shaped like a cylinder from the table, rotate it, place it in the middle, and hang it onto the medium-sized rack.",
+      "instruction_sha256": "1503d7fb98416ed5995d602c6848531acf277d08733c62588ca45adb89c15f69"
+    },
+    {
+      "trial": 4,
+      "accepted_env_seed": 100006,
+      "episode_info": {
+        "{A}": "039_mug/base1",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "306f00cf80005050b4953f52e59cffa501c61def6be3f9b229db95e5cc2b223f",
+      "initial_observation_sha256": "2ed1d52849feb3c2dccdda316f2fac638cc2b335b091cfd0ea502ba27439ea40",
+      "instruction": "Grab the ceramic mug on the table, rotate it, set it down in the middle, then hang it onto the rack with straight and slanted rods.",
+      "instruction_sha256": "74c6cd5f0ddeb71a521ba4d48546241882fe16502448c7d0969098135f501879"
+    },
+    {
+      "trial": 5,
+      "accepted_env_seed": 100008,
+      "episode_info": {
+        "{A}": "039_mug/base0",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "3e48a59e8d0bca0ee5de2633363ac53c82dcc8f0bdaa9f6e1b5265f68554c366",
+      "initial_observation_sha256": "14afce1ea6b3c9f1826d746f1d6bfd9091aa75e8b25671ab53c1619f1113b59d",
+      "instruction": "Lift the rounded mug with glossy shine, rotate it, put it down, then attach it to the medium-sized rack.",
+      "instruction_sha256": "61a76efe6fd9610611e67ce891cf5456c9be055e34f54d8419ffc3175c07115e"
+    },
+    {
+      "trial": 6,
+      "accepted_env_seed": 100009,
+      "episode_info": {
+        "{A}": "039_mug/base7",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "1f80077f8cb411599a0f27198343f1c43bf6b9fd9f3caff0333e2494f2fb29a8",
+      "initial_observation_sha256": "233894634b18a3cf0cb78659fc4c2f2ea423a06d0d0714a8fd0914b2d341807a",
+      "instruction": "Pick the ceramic mug from the table, rotate it, place it in the middle, and hang it onto the dark gray rack with flat back.",
+      "instruction_sha256": "376af707f737f13784a9594c692e6839bb0ec4db66e8aeb4477bf210bba5885a"
+    },
+    {
+      "trial": 7,
+      "accepted_env_seed": 100010,
+      "episode_info": {
+        "{A}": "039_mug/base7",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "1f80077f8cb411599a0f27198343f1c43bf6b9fd9f3caff0333e2494f2fb29a8",
+      "initial_observation_sha256": "b095fac8df2a4801564324e53046f07f5a88fd80377fbfa538f115b8743be265",
+      "instruction": "Grab the beige coffee mug from the table, rotate it, and set it in the center. Then hang the beige coffee mug on the medium-sized rack.",
+      "instruction_sha256": "7a71978d6cb697a23f21a98f5f2ee767b34b04236ff6172d4d259eab5ea96ca1"
+    },
+    {
+      "trial": 8,
+      "accepted_env_seed": 100018,
+      "episode_info": {
+        "{A}": "039_mug/base3",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "a4c976872aa24ea7c78e9539c010a578d43622925f01feb575c452119fff6505",
+      "initial_observation_sha256": "c9eecec1013849963acaadb696e887b9e7f21f94a8c84732c99e363483c8a41e",
+      "instruction": "Pick the printed beige mug with the left arm, rotate, place it, then hang it on the dark gray rack with flat back.",
+      "instruction_sha256": "e038015833df66fdabe42af4f9a296e7dfcdcf53aded3e79d95507a90420afe4"
+    },
+    {
+      "trial": 9,
+      "accepted_env_seed": 100024,
+      "episode_info": {
+        "{A}": "039_mug/base4",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "59d27376a5847e9f5bb2d8dc0281437ede3426a54e9dd8f26ecf899b341cda6c",
+      "initial_observation_sha256": "8e34f3291e6e7671cc10958e65dfae34fb7e70f2a37634225e825491bc48cb0b",
+      "instruction": "Grab the medium-sized white mug on the table, rotate it, set it down in the middle, then hang it onto the dark gray rack with flat back.",
+      "instruction_sha256": "087458e221e49ad264ba2b9afc9c11c0d431a1f3f6a3753a044dd0c5a191f045"
+    },
+    {
+      "trial": 10,
+      "accepted_env_seed": 100025,
+      "episode_info": {
+        "{A}": "039_mug/base4",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "59d27376a5847e9f5bb2d8dc0281437ede3426a54e9dd8f26ecf899b341cda6c",
+      "initial_observation_sha256": "c37a777c8367792acd5859a6711e29e2143ef461e1fd8e86084616d839e9efcf",
+      "instruction": "Pick the medium-sized white mug from the table, rotate it, place it in the middle, and hang it onto the rack with straight and slanted rods.",
+      "instruction_sha256": "1a5dc8511da01514b62624de732bcfb6b3a2e6f3826ce118780cb7d976c1820b"
+    },
+    {
+      "trial": 11,
+      "accepted_env_seed": 100026,
+      "episode_info": {
+        "{A}": "039_mug/base4",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "59d27376a5847e9f5bb2d8dc0281437ede3426a54e9dd8f26ecf899b341cda6c",
+      "initial_observation_sha256": "86a58d732cb9e1fa77129a8531e16d35209c40d97808fce8ecf640035405323a",
+      "instruction": "Grab the mug with rounded bottom and handle, turn it, set it on the table, then hang it on the rack with straight and slanted rods.",
+      "instruction_sha256": "0693976bd53d8661109f53646327f7874e5d0464fcb41dde0b77ae9015997b91"
+    },
+    {
+      "trial": 12,
+      "accepted_env_seed": 100028,
+      "episode_info": {
+        "{A}": "039_mug/base1",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "306f00cf80005050b4953f52e59cffa501c61def6be3f9b229db95e5cc2b223f",
+      "initial_observation_sha256": "eb014da278bcfbfe5e49bf6fcdd281b853e968954c60e9250988de80ffd1a48b",
+      "instruction": "Lift the ceramic mug from the table, spin it, set it down, and hang it on the medium-sized rack.",
+      "instruction_sha256": "7fc628b364b391a9c890bc545771e9fbff9d32dd104190d31f7e35b5ab03972f"
+    },
+    {
+      "trial": 13,
+      "accepted_env_seed": 100031,
+      "episode_info": {
+        "{A}": "039_mug/base2",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "56872c446d569850998c629eaace0a90cf6aacbfe1e47ac61d5a732b511cbac6",
+      "initial_observation_sha256": "4867a6aff5ac3d650c2b2c511913e54d5d8df3f85c1a15fbefa70ed3d96f147d",
+      "instruction": "Lift the mug with smooth texture from the table, spin it, set it down, and hang it on the medium-sized rack.",
+      "instruction_sha256": "33bc2d5ccdefa88632d64e320341e404fcc4dddb025d9c152f6115608354e7f1"
+    },
+    {
+      "trial": 14,
+      "accepted_env_seed": 100033,
+      "episode_info": {
+        "{A}": "039_mug/base7",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "1f80077f8cb411599a0f27198343f1c43bf6b9fd9f3caff0333e2494f2fb29a8",
+      "initial_observation_sha256": "aec6ab66105292adf87f1841134e951f392359c97c3b48d3a7ab18b8c03f738a",
+      "instruction": "Pick the beige mug with the left arm, rotate, place it, then hang it on the medium-sized rack.",
+      "instruction_sha256": "c91347ee2c8cdcd57a947bde43a1262d63c482624415703f3bce24a026472f0c"
+    },
+    {
+      "trial": 15,
+      "accepted_env_seed": 100037,
+      "episode_info": {
+        "{A}": "039_mug/base8",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "13fc2e03e81bc5e4063739a60efdece1e503d3011a1cdfb3e5d2851f5e97c486",
+      "initial_observation_sha256": "a13de65f26de532a11bff63abae56e41212ac62d6575912587b14956fee955e0",
+      "instruction": "Grab the cylindrical mug with Starbucks logo on the table, rotate it, set it down in the middle, then hang it onto the medium-sized rack.",
+      "instruction_sha256": "aa202633e4a9cff57bb094d63eb7be6ee7201acc4a0ab64a58e2d56b0c3319a8"
+    },
+    {
+      "trial": 16,
+      "accepted_env_seed": 100038,
+      "episode_info": {
+        "{A}": "039_mug/base4",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "59d27376a5847e9f5bb2d8dc0281437ede3426a54e9dd8f26ecf899b341cda6c",
+      "initial_observation_sha256": "7d0629f7469cfa5db44afe8a9301860e635eda8b83615f447cab91f5ff38bdb9",
+      "instruction": "Grab the mug with rounded bottom and handle, turn it, set it on the table, then hang it on the medium-sized rack.",
+      "instruction_sha256": "d61efde7c3c9f9a87ba5212644192dd0556db5327ab1ef1d4ae89253b7ff6282"
+    },
+    {
+      "trial": 17,
+      "accepted_env_seed": 100044,
+      "episode_info": {
+        "{A}": "039_mug/base6",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "af1f80e0f7d7e4b1d8f70a44953a48b1d7cee9e444a9e6033d38281a63d83c7a",
+      "initial_observation_sha256": "b5fe9f2fb30246965330a68d3b738108fbe9970f24ee0a6bca03323944f4aa84",
+      "instruction": "Pick the cylindrical mug with handle from the table, rotate it, place it in the middle, and hang it onto the medium-sized rack.",
+      "instruction_sha256": "6944202d86edfde1fca9923eb067e2f81696bcb1cc7e73d6bd63c648a713368f"
+    },
+    {
+      "trial": 18,
+      "accepted_env_seed": 100047,
+      "episode_info": {
+        "{A}": "039_mug/base8",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "13fc2e03e81bc5e4063739a60efdece1e503d3011a1cdfb3e5d2851f5e97c486",
+      "initial_observation_sha256": "c12cf98734b7e820042fe7949b237504e2d8f656a4fd9ffdf3f5122766492d0e",
+      "instruction": "Grab the mug with white logo print, turn it, set it on the table, then hang it on the dark gray rack with flat back.",
+      "instruction_sha256": "daac99140b9d0d48d0c9539a155faffd392061355eaeaa7c4b6b8a91d48cebe8"
+    },
+    {
+      "trial": 19,
+      "accepted_env_seed": 100048,
+      "episode_info": {
+        "{A}": "039_mug/base4",
+        "{B}": "040_rack/base0"
+      },
+      "episode_info_sha256": "59d27376a5847e9f5bb2d8dc0281437ede3426a54e9dd8f26ecf899b341cda6c",
+      "initial_observation_sha256": "199f7f9afc6ceb5b8bcd266d16244668a8672d06a259d31f5dc65c363a615f78",
+      "instruction": "Lift the mug with rounded bottom and handle from the table, spin it, set it down, and hang it on the rack with straight and slanted rods.",
+      "instruction_sha256": "29b35f244cdc797b94ee4109ee4ba9664460b1ff8ee394653404387eb9eb233d"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "seed": 100001,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100004,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100007,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100011,
+      "reason": "UnStableError('Objects is unstable in seed(100011), unstable objects: 086_woodenblock')"
+    },
+    {
+      "seed": 100012,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100013,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100014,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100015,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100016,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100017,
+      "reason": "UnStableError('Objects is unstable in seed(100017), unstable objects: 066_vinegar')"
+    },
+    {
+      "seed": 100019,
+      "reason": "UnStableError('Objects is unstable in seed(100019), unstable objects: 088_wineglass')"
+    },
+    {
+      "seed": 100020,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100021,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100022,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100023,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100027,
+      "reason": "UnStableError('Objects is unstable in seed(100027), unstable objects: 086_woodenblock')"
+    },
+    {
+      "seed": 100029,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100030,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100032,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100034,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100035,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100036,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100039,
+      "reason": "UnStableError('Objects is unstable in seed(100039), unstable objects: 066_vinegar')"
+    },
+    {
+      "seed": 100040,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100041,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100042,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100043,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100045,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100046,
+      "reason": "UnStableError('Objects is unstable in seed(100046), unstable objects: 086_woodenblock')"
+    }
+  ]
+}

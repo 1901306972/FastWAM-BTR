@@ -1,0 +1,175 @@
+{
+  "artifacts": {
+    "libero": {
+      "btr_checkpoint": {
+        "path": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+        "sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+        "size": 189125
+      },
+      "btr_result_summary": {
+        "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/comparison_summary.json",
+        "sha256": "1030b91bb5e5f29d9dc1c9c6f1b864bdde156f59527db08896d789ed91313783",
+        "size": 40703
+      },
+      "dataset_stats": {
+        "path": "checkpoints/fastwam_release/libero_uncond_2cam224_dataset_stats.json",
+        "sha256": "30f81ad7d5076e97323e3328bce003e01a04cb21327b5bacd21bb72846768638",
+        "size": 40939
+      },
+      "development_dataset": {
+        "path": "results/workshop_btr/task_heldout_dataset_v1/development_tasks_6_7_v3d.csv",
+        "sha256": "14798e20cf7676b20bb9ac54216f2559cec06001d5fbe6cb875d188265ccaba8",
+        "size": 814864
+      },
+      "fastwam_checkpoint": {
+        "path": "checkpoints/fastwam_release/libero_uncond_2cam224.pt",
+        "redistributed": false,
+        "sha256": "1000437cfcf55c000094f79a2600634c502bcb5b492476b94bf8509883a49579",
+        "source": "https://huggingface.co/yuanty/fastwam",
+        "size": 12041735140
+      },
+      "three_way_result_summary": {
+        "path": "results/workshop_btr/task_heldout_naive_addendum_v1/derived/comparison_summary.json",
+        "sha256": "c8ed2ee6a290172d52c935c689b92bd07b9a6b3aa9232f2705af888fbcfa6272",
+        "size": 60076
+      },
+      "train_dataset": {
+        "path": "results/workshop_btr/task_heldout_dataset_v1/train_tasks_0_5_v3d.csv",
+        "sha256": "6e2133c3e055e161fe7e454bd153ac077ec1fc501670bc495aec6b75dd37471c",
+        "size": 2417949
+      }
+    },
+    "robotwin": {
+      "btr_checkpoint": {
+        "path": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+        "sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862",
+        "size": 172309
+      },
+      "dataset_stats": {
+        "path": "checkpoints/fastwam_release/robotwin_uncond_3cam_384_dataset_stats.json",
+        "sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095",
+        "size": 88715
+      },
+      "deployment_selection": {
+        "path": "results/workshop_btr/robotwin_domain_v2/training/deployment_selection.json",
+        "sha256": "497390a86ceaf37af6c9ae4300c71b4a6059be3c91756709895e129606dfe29a",
+        "size": 3879
+      },
+      "development_dataset": {
+        "path": "results/workshop_btr/robotwin_domain_v1/dataset/development.csv",
+        "sha256": "e334796bb5e40dba61f65298739a76889054c54dd5be108dd2ba4a50e9b86487",
+        "size": 436435
+      },
+      "fastwam_checkpoint": {
+        "path": "checkpoints/fastwam_release/robotwin_uncond_3cam_384.pt",
+        "redistributed": false,
+        "sha256": "776475b22566a791854ecf31cf3b50f25e7d8d94c343132ec16eb94994aa9e63",
+        "source": "https://huggingface.co/yuanty/fastwam",
+        "size": 12041813092
+      },
+      "result_summary": {
+        "path": "results/workshop_btr/robotwin_domain_v2/evaluation/analysis/analysis_summary.json",
+        "sha256": "ea60fdc52cbec5578d7ae82dcff443c312b7771a5911f80d264c2e4c5e3b8c04",
+        "size": 1638
+      },
+      "train_dataset": {
+        "path": "results/workshop_btr/robotwin_domain_v1/dataset/train.csv",
+        "sha256": "e6aafbaff17d9c11a9aa3b4cedbb59cabbe936afde872cc5d270ed3034c34259",
+        "size": 833630
+      }
+    },
+    "wan_vae": {
+      "path": "checkpoints/DiffSynth-Studio/Wan-Series-Converted-Safetensors/Wan2.2_VAE.safetensors",
+      "redistributed": false,
+      "sha256": "db3a54ee3d17ed00b933ae2de6fde5c27f4849fed63b00083c52963e8a0ef5d0",
+      "source": "https://huggingface.co/DiffSynth-Studio/Wan-Series-Converted-Safetensors",
+      "size": 74448896
+    }
+  },
+  "created_on": "2026-07-27",
+  "format": "fastwam.geometry-btr-task-heldout-release.v1",
+  "integrity": {
+    "verifier": "tools/verify_release.py"
+  },
+  "libero": {
+    "checkpoint_seed": 37,
+    "gate_threshold": 0.55,
+    "paired_results": {
+      "clean": {
+        "btr": 155,
+        "episodes": 160,
+        "fastwam": 150,
+        "naive_blend": 149
+      },
+      "combined": {
+        "btr": 295,
+        "btr_vs_fastwam_exact_mcnemar_p": 0.006610751152038574,
+        "btr_vs_fastwam_ss_sf_fs_ff": [
+          276,
+          5,
+          19,
+          20
+        ],
+        "episodes": 320,
+        "fastwam": 281,
+        "naive_blend": 283
+      },
+      "stress": {
+        "btr": 140,
+        "episodes": 160,
+        "fastwam": 131,
+        "naive_blend": 134
+      }
+    },
+    "split": {
+      "development_tasks": [
+        6,
+        7
+      ],
+      "held_out_tasks": [
+        8,
+        9
+      ],
+      "train_tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "robotwin": {
+    "checkpoint_seed": 23,
+    "gate_threshold": 0.55,
+    "paired_results": {
+      "btr": 33,
+      "btr_vs_fastwam_exact_mcnemar_p": 0.5810546875,
+      "btr_vs_fastwam_ss_sf_fs_ff": [
+        25,
+        5,
+        8,
+        22
+      ],
+      "episodes": 60,
+      "fastwam": 30
+    },
+    "task_config": "demo_randomized",
+    "tasks": [
+      "open_microwave",
+      "hanging_mug",
+      "turn_switch"
+    ]
+  },
+  "scope": {
+    "geometry_only": true,
+    "official_base_models_external": true,
+    "project_relative_paths": true,
+    "raw_paired_results_included": true,
+    "simulator_sources_external": true,
+    "training_artifacts_included": true,
+    "vendored_simulators_included": false
+  },
+  "schema_version": 1
+}

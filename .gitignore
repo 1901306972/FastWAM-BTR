@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Environments and editor state
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Runtime outputs
+scratch/
+runs/
+evaluate_results/
+wandb/
+outputs/
+logs/
+*.log
+*.mp4
+
+# Official external model artifacts
+/checkpoints/**/*.pt
+/checkpoints/**/*.pth
+/checkpoints/**/*.safetensors
+
+# Clone upstream simulators locally; they are not redistributed here.
+/third_party/

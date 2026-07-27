@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-26T00:01:52+08:00",
+  "task": "open_microwave",
+  "task_config": "demo_randomized",
+  "instruction_type": "unseen",
+  "evaluator_base_seed": 0,
+  "accepted_seed_start": 100000,
+  "trial_count": 20,
+  "trials": [
+    {
+      "trial": 0,
+      "accepted_env_seed": 100001,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "8086876341a9151b536078943f5c356c24ddc25de78fa956c1b32d4bed8d97e5",
+      "instruction": "Move the left arm and open the gray and yellow rectangular microwave.",
+      "instruction_sha256": "de7c3bcd9a70501626fa2f2d9d38f265982a75b69c548186b4db5ccd0e6b0182"
+    },
+    {
+      "trial": 1,
+      "accepted_env_seed": 100002,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "6ccd440caad5e9a0919d381cad5adf4a4515b2b5d099f58e3c476b23c8594e7e",
+      "instruction": "Use the left arm to pull the handle of the gray and yellow rectangular microwave.",
+      "instruction_sha256": "5fad7ff8d3abcc27a05fbb9aae2bc9b9e223f90b7997f644da3675508dd7e221"
+    },
+    {
+      "trial": 2,
+      "accepted_env_seed": 100003,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "380026d8923fb8f35bc18c7a3108b03d5de0620149dfa6c0f9d28eb72af62f3f",
+      "instruction": "Pull the medium gray microwave with top vents open with the left arm.",
+      "instruction_sha256": "6568e75902c8af6efca707d54fa42276f9435369a288309153eb4974b7aa473d"
+    },
+    {
+      "trial": 3,
+      "accepted_env_seed": 100004,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "682b2cf48c756874bac4c34a93626793ad0a48801898a47e6d45e91015cb1c76",
+      "instruction": "Pull the kitchen microwave with slanted shape open with the left arm.",
+      "instruction_sha256": "4f7849061759a736acbef30f72735f00a56251fb71015232b38d037261e326f1"
+    },
+    {
+      "trial": 4,
+      "accepted_env_seed": 100005,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "71d6604109965c494366ffe811f496f3a2d956bf17430b527047818dea59dc51",
+      "instruction": "Grab the medium gray microwave with top vents's handle and pull to open it.",
+      "instruction_sha256": "db93322fe0079acbef5146aef34707518024f6c2148dcf13ddb5fbb683ad8c2a"
+    },
+    {
+      "trial": 5,
+      "accepted_env_seed": 100006,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "e4f181f69f1e7af6cc529a35f6d61ced758351a78576d62de1e31b24d1773c41",
+      "instruction": "Grab the kitchen microwave with slanted shape's handle and pull to open it.",
+      "instruction_sha256": "f865dc639995fba95135dfda33d2d63e2dd7187fb9423765ad73bf0fcb3ae958"
+    },
+    {
+      "trial": 6,
+      "accepted_env_seed": 100008,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "6cfec4826a7e3c77954ad948923e49ae731d1882ac4c468ffd9a1faa13c4f5cb",
+      "instruction": "Pull the medium-sized microwave with angled walls open with the left arm.",
+      "instruction_sha256": "b13d50108003071342417aa460bdd1435539d76af1aa05b9dc4904b685b17ba5"
+    },
+    {
+      "trial": 7,
+      "accepted_env_seed": 100010,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "4ae9d248c22e16cc8d8378552dce6ad1014fa411f949742c7a64ac8439371a97",
+      "instruction": "Open the kitchen microwave with slanted shape using the left arm.",
+      "instruction_sha256": "e17da6f8c66c02bbcad6a8ebde8658f60820b6bbe0ecdba69fe8e1e742e4537a"
+    },
+    {
+      "trial": 8,
+      "accepted_env_seed": 100011,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "f87059e85458c839a6c1500851c881df841de6f01886c28356f04bacbd60dac2",
+      "instruction": "Pull the kitchen microwave with slanted shape open with the left arm.",
+      "instruction_sha256": "4f7849061759a736acbef30f72735f00a56251fb71015232b38d037261e326f1"
+    },
+    {
+      "trial": 9,
+      "accepted_env_seed": 100012,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "303618129595c4a9331ff27ffb0794660ed6383846fd169851b7b49787869f4a",
+      "instruction": "Use the left arm to pull the handle of the dark gray microwave.",
+      "instruction_sha256": "e41268cda42ec213c307697bc3d2dee429df7da708818320b5c2180c2d6f039c"
+    },
+    {
+      "trial": 10,
+      "accepted_env_seed": 100013,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "1f6a15e36acde5197db944e175c898c7c7db000458dfa9d6a4dc7b240e49acfb",
+      "instruction": "Use the left arm to open the medium gray microwave with top vents.",
+      "instruction_sha256": "648c834ba9d149638a8f85c44d8f8022e84d963bc07fa4d0ce917322db54a195"
+    },
+    {
+      "trial": 11,
+      "accepted_env_seed": 100014,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "c58531a94286007d28fd1c98f7b03796c3abeb3898ad661f29e6f713322f242c",
+      "instruction": "Use the left arm to open the medium-sized microwave with angled walls.",
+      "instruction_sha256": "ece409cabb4bcd6d8ecd15d9a8f33d142a84d960c5c69c5684f959ab205d7c3e"
+    },
+    {
+      "trial": 12,
+      "accepted_env_seed": 100015,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "7b5a9fac318e3f709f65a5ed81571e41f5f7c92f5b72a04a6d350e98254b36ec",
+      "instruction": "Use the left arm to pull the handle of the medium-sized rectangular microwave with textured top.",
+      "instruction_sha256": "fdff96227a6fd640559bb652c2adfde37ae8ec170699f3a3714c785fe1834e53"
+    },
+    {
+      "trial": 13,
+      "accepted_env_seed": 100016,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "207b98ec814cbc30fab9c6504144b92547fb8e5cf713a77576c33f82002781ec",
+      "instruction": "Locate the kitchen microwave with slanted shape and open it using the left arm.",
+      "instruction_sha256": "8a69ad4df736011aea66ccca5d102caef992ffd84807602903b511a2faacd158"
+    },
+    {
+      "trial": 14,
+      "accepted_env_seed": 100017,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "fd5142cc9634b5c8520d42d5d2e5bd7cffb4691ebb4b79b8114a3117c627fa1e",
+      "instruction": "Pull the medium-sized rectangular microwave with textured top open with the left arm.",
+      "instruction_sha256": "9b3324be846fcc18175bffd441b1931534b3d217babe112f98db1aba0c485fe4"
+    },
+    {
+      "trial": 15,
+      "accepted_env_seed": 100018,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "38baf6bacbf676087ecafdb9df6c88adcd2caa4ba4a2e00bc557ab0b00543031",
+      "instruction": "Use the left arm to pull the handle of the dark gray microwave.",
+      "instruction_sha256": "e41268cda42ec213c307697bc3d2dee429df7da708818320b5c2180c2d6f039c"
+    },
+    {
+      "trial": 16,
+      "accepted_env_seed": 100019,
+      "episode_info": {
+        "{A}": "044_microwave/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "0c5716d80c7ac5e39d4466293218eaed0ac7cc247fae1ada72c345cec274ba06",
+      "initial_observation_sha256": "d63de90f2cc762d4f97f1271661b3d1f8e75753f3273588faad5cf44f6fb26fd",
+      "instruction": "Use the left arm to open the kitchen microwave with slanted shape.",
+      "instruction_sha256": "bd0d0a75db4fb2ecdf1047483e71a6f10359dddde26bc96057397e85adc68fe4"
+    },
+    {
+      "trial": 17,
+      "accepted_env_seed": 100020,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "7cf4c689ed001f0f0dad9fa85ce015d2e676d5eeab7f3ce065e10ccdbb7ffb0d",
+      "instruction": "Grab the gray and yellow rectangular microwave's handle and pull to open it.",
+      "instruction_sha256": "cb05368994615d2a3110ca884924780bac7ffa4383bd3057d61f405134869cd1"
+    },
+    {
+      "trial": 18,
+      "accepted_env_seed": 100021,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "35f5ba3cf7aa87a66801aaf2de40ad504908fe6f70a151767f8a95a36be568d8",
+      "instruction": "Use the left arm to open the gray and yellow rectangular microwave.",
+      "instruction_sha256": "bf1f55c79da944736637d87c4704be051087621f8b401ed348ca987598d2a5b6"
+    },
+    {
+      "trial": 19,
+      "accepted_env_seed": 100023,
+      "episode_info": {
+        "{A}": "044_microwave/base0",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "9c35dfabc76ffb795f5e4edc4855ffcb87d6557ed1a2727d1e7279f0fa302eb8",
+      "initial_observation_sha256": "8a989f6fe857c2897f46a0bd34ac4d4e981b90866b91733f83134008d8c5e85c",
+      "instruction": "Locate the medium-sized rectangular microwave with textured top and open it using the left arm.",
+      "instruction_sha256": "340feb139273193eca4c71f2f4cbcd29bb09209ad8f6d7ecfe2310ace382228c"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "seed": 100000,
+      "reason": "AssertionError('target_pose cannot be None for move action.')"
+    },
+    {
+      "seed": 100007,
+      "reason": "UnStableError('Objects is unstable in seed(100007), unstable objects: 088_wineglass')"
+    },
+    {
+      "seed": 100009,
+      "reason": "UnStableError('Objects is unstable in seed(100009), unstable objects: 001_bottle')"
+    },
+    {
+      "seed": 100022,
+      "reason": "UnStableError('Objects is unstable in seed(100022), unstable objects: 114_bottle')"
+    }
+  ]
+}

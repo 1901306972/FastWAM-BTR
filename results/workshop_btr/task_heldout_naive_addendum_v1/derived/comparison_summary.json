@@ -1,0 +1,2229 @@
+{
+  "analyzer": {
+    "path": "experiments/libero/btr_v3d/finalize_task_heldout_naive_addendum_v1.py",
+    "sha256": "23655b911b2392e83e3bec74bef00429d677ca916cb7ae7ae7df3a25b0e9b300",
+    "size": 32219
+  },
+  "combined": {
+    "pairwise": {
+      "naive_b5_vs_btr": {
+        "destroyed": 10,
+        "destroyed_trials": [
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 1
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 1
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 6
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 7
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 9
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 12
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 15
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 0
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 14
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_object",
+            "task": 9,
+            "trial": 8
+          }
+        ],
+        "exact_mcnemar_pvalue": 0.050102459732443094,
+        "first": "naive_b5",
+        "four_cells": {
+          "first_failure_second_failure": 15,
+          "first_failure_second_success": 22,
+          "first_success_second_failure": 10,
+          "first_success_second_success": 273
+        },
+        "net_gain": 12,
+        "pairs": 320,
+        "rescued": 22,
+        "rescued_trials": [
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 7
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 18
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_object",
+            "task": 8,
+            "trial": 2
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_object",
+            "task": 9,
+            "trial": 4
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 9
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 14
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 19
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 3
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 17
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 19
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 3
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 16
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 18
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 0
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 4
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 11
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 13
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 16
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 19
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 6
+          }
+        ],
+        "second": "btr"
+      },
+      "none_vs_btr": {
+        "destroyed": 5,
+        "destroyed_trials": [
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 16
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 6
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 0
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_object",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 14
+          }
+        ],
+        "exact_mcnemar_pvalue": 0.006610751152038574,
+        "first": "none",
+        "four_cells": {
+          "first_failure_second_failure": 20,
+          "first_failure_second_success": 19,
+          "first_success_second_failure": 5,
+          "first_success_second_success": 276
+        },
+        "net_gain": 14,
+        "pairs": 320,
+        "rescued": 19,
+        "rescued_trials": [
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 13
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 16
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 3
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 17
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 2
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 9
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 2
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 4
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 19
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 6
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 7
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 16
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 1
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 5
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 10
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 14
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 15
+          }
+        ],
+        "second": "btr"
+      },
+      "none_vs_naive_b5": {
+        "destroyed": 21,
+        "destroyed_trials": [
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 7
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 18
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 16
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_object",
+            "task": 8,
+            "trial": 2
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_object",
+            "task": 9,
+            "trial": 4
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 14
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 19
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 3
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 17
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 3
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 18
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 0
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 4
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 11
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 13
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 16
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 19
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 6
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 14
+          }
+        ],
+        "exact_mcnemar_pvalue": 0.880395821280672,
+        "first": "none",
+        "four_cells": {
+          "first_failure_second_failure": 16,
+          "first_failure_second_success": 23,
+          "first_success_second_failure": 21,
+          "first_success_second_success": 260
+        },
+        "net_gain": 2,
+        "pairs": 320,
+        "rescued": 23,
+        "rescued_trials": [
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 1
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 13
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 16
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 1
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 3
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 17
+          },
+          {
+            "condition": "clean",
+            "suite": "libero_spatial",
+            "task": 9,
+            "trial": 2
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 2
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 4
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 7
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 9
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 12
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 8,
+            "trial": 15
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 6
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 7
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 8
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_10",
+            "task": 9,
+            "trial": 14
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 1
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 5
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 10
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_goal",
+            "task": 9,
+            "trial": 14
+          },
+          {
+            "condition": "stress",
+            "suite": "libero_spatial",
+            "task": 8,
+            "trial": 15
+          }
+        ],
+        "second": "naive_b5"
+      }
+    },
+    "success": {
+      "btr": {
+        "episodes": 320,
+        "success_rate": 0.921875,
+        "successes": 295
+      },
+      "naive_b5": {
+        "episodes": 320,
+        "success_rate": 0.884375,
+        "successes": 283
+      },
+      "none": {
+        "episodes": 320,
+        "success_rate": 0.878125,
+        "successes": 281
+      }
+    }
+  },
+  "conditions": {
+    "clean": {
+      "boundary_rows": 8366,
+      "boundary_summary": {
+        "btr": {
+          "boundaries": 2678,
+          "episodes_with_repair": 97,
+          "gripper_safety_preserves": 77,
+          "repair_rate": 0.1299477221807319,
+          "repairs": 348
+        },
+        "naive_b5": {
+          "boundaries": 2866,
+          "episodes_with_repair": 160,
+          "gripper_safety_preserves": 0,
+          "repair_rate": 1.0,
+          "repairs": 2866
+        },
+        "none": {
+          "boundaries": 2822,
+          "episodes_with_repair": 0,
+          "gripper_safety_preserves": 0,
+          "repair_rate": 0.0,
+          "repairs": 0
+        }
+      },
+      "derived_boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_naive_addendum_v1/derived/clean/paired_per_boundary.csv",
+        "sha256": "b600f19fb28f327a15ac05c9bb587e6746954a82c86516f7c331c5cc5829bd10",
+        "size": 4632602
+      },
+      "derived_trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_naive_addendum_v1/derived/clean/paired_per_trial.csv",
+        "sha256": "b512286ee6fae180cf603cc007e8a232279e8d6ea26742adb109cca8c2e7f793",
+        "size": 307606
+      },
+      "naive_boundary_invariants": {
+        "all_probability_and_gate_fields_empty": true,
+        "all_raw_and_adapted_chunk_hashes_differ": true,
+        "all_repair_strength_one": true,
+        "all_repaired": true,
+        "boundary_rows": 2866,
+        "contiguous_within_episode": true,
+        "trial_outcomes_and_lengths_propagated": true,
+        "valid": true
+      },
+      "pairing_audit": {
+        "equal_fields": [
+          "seed",
+          "env_seed",
+          "renderer_offscreen_samples",
+          "initial_state_hash",
+          "initial_obs_hash",
+          "plan0_raw_obs_hash",
+          "plan0_model_obs_hash",
+          "plan0_policy_image_hash",
+          "plan0_policy_proprio_hash",
+          "plan0_model_input_hash",
+          "plan0_raw_chunk_hash",
+          "replan",
+          "obs_jitter"
+        ],
+        "methods": [
+          "none",
+          "naive_b5",
+          "btr"
+        ],
+        "mismatch_counts": {
+          "env_seed": 0,
+          "initial_obs_hash": 0,
+          "initial_state_hash": 0,
+          "obs_jitter": 0,
+          "plan0_model_input_hash": 0,
+          "plan0_model_obs_hash": 0,
+          "plan0_policy_image_hash": 0,
+          "plan0_policy_proprio_hash": 0,
+          "plan0_raw_chunk_hash": 0,
+          "plan0_raw_obs_hash": 0,
+          "renderer_offscreen_samples": 0,
+          "replan": 0,
+          "seed": 0
+        },
+        "paired_trial_keys": 160,
+        "valid": true
+      },
+      "pairwise": {
+        "naive_b5_vs_btr": {
+          "destroyed": 2,
+          "destroyed_trials": [
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 1
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 1
+            }
+          ],
+          "exact_mcnemar_pvalue": 0.109375,
+          "first": "naive_b5",
+          "four_cells": {
+            "first_failure_second_failure": 3,
+            "first_failure_second_success": 8,
+            "first_success_second_failure": 2,
+            "first_success_second_success": 147
+          },
+          "net_gain": 6,
+          "pairs": 160,
+          "rescued": 8,
+          "rescued_trials": [
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 7
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 18
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_object",
+              "task": 8,
+              "trial": 2
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_object",
+              "task": 9,
+              "trial": 4
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 9
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 14
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 19
+            }
+          ],
+          "second": "btr"
+        },
+        "none_vs_btr": {
+          "destroyed": 1,
+          "destroyed_trials": [
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 16
+            }
+          ],
+          "exact_mcnemar_pvalue": 0.125,
+          "first": "none",
+          "four_cells": {
+            "first_failure_second_failure": 4,
+            "first_failure_second_success": 6,
+            "first_success_second_failure": 1,
+            "first_success_second_success": 149
+          },
+          "net_gain": 5,
+          "pairs": 160,
+          "rescued": 6,
+          "rescued_trials": [
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 13
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 16
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 3
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 17
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 2
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 9
+            }
+          ],
+          "second": "btr"
+        },
+        "none_vs_naive_b5": {
+          "destroyed": 8,
+          "destroyed_trials": [
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 7
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 18
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 16
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_object",
+              "task": 8,
+              "trial": 2
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_object",
+              "task": 9,
+              "trial": 4
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 14
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 19
+            }
+          ],
+          "exact_mcnemar_pvalue": 1.0,
+          "first": "none",
+          "four_cells": {
+            "first_failure_second_failure": 3,
+            "first_failure_second_success": 7,
+            "first_success_second_failure": 8,
+            "first_success_second_success": 142
+          },
+          "net_gain": -1,
+          "pairs": 160,
+          "rescued": 7,
+          "rescued_trials": [
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 1
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 13
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 16
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 1
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 3
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 17
+            },
+            {
+              "condition": "clean",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 2
+            }
+          ],
+          "second": "naive_b5"
+        }
+      },
+      "shards": [
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/libero10_object/per_boundary_r10_a0.0_o0_i0.0.csv",
+            "sha256": "c61b17024cac18e18b98ab08cb562c32cb66cb16b273ba8216fd0960f54fe5b3",
+            "size": 975220
+          },
+          "boundary_rows": 1870,
+          "condition": "clean",
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/libero10_object/provenance.json",
+            "sha256": "8d89dcf1d502d78ac4ee792ee92873222e8aa1b0b6b1d2fad8632e0315353afe",
+            "size": 11326
+          },
+          "shard_id": "clean:libero10_object",
+          "successes": 76,
+          "suites": [
+            "libero_10",
+            "libero_object"
+          ],
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/libero10_object/per_trial_r10_a0.0_o0_i0.0.csv",
+            "sha256": "1dccd19c30f0fc64d8cb6ad08a28315d97240b0fadcc7b1b51ff0985c58eeec8",
+            "size": 51688
+          },
+          "trial_rows": 80
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/goal_spatial/per_boundary_r10_a0.0_o0_i0.0.csv",
+            "sha256": "ce09f906f4d3e8774ebf9a7a3deb6b4a7532f461c32781f3c676d5a210af0e8f",
+            "size": 520754
+          },
+          "boundary_rows": 996,
+          "condition": "clean",
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/goal_spatial/provenance.json",
+            "sha256": "1bb89689a70120f4a5373ad08d2dc1876485b783022efd66ec0bf5e6bd8f2807",
+            "size": 11332
+          },
+          "shard_id": "clean:goal_spatial",
+          "successes": 73,
+          "suites": [
+            "libero_goal",
+            "libero_spatial"
+          ],
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/clean/goal_spatial/per_trial_r10_a0.0_o0_i0.0.csv",
+            "sha256": "667040dadd4f042d0f6075d9bc321efad07ad7b48cbc406c6606b919095957a3",
+            "size": 51808
+          },
+          "trial_rows": 80
+        }
+      ],
+      "success": {
+        "overall": {
+          "btr": {
+            "episodes": 160,
+            "success_rate": 0.96875,
+            "successes": 155
+          },
+          "naive_b5": {
+            "episodes": 160,
+            "success_rate": 0.93125,
+            "successes": 149
+          },
+          "none": {
+            "episodes": 160,
+            "success_rate": 0.9375,
+            "successes": 150
+          }
+        },
+        "per_suite": {
+          "libero_10": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.975,
+              "successes": 39
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.925,
+              "successes": 37
+            }
+          },
+          "libero_goal": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            }
+          },
+          "libero_object": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            }
+          },
+          "libero_spatial": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.875,
+              "successes": 35
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.875,
+              "successes": 35
+            }
+          }
+        },
+        "per_task": {
+          "libero_10:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            }
+          },
+          "libero_10:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            }
+          },
+          "libero_goal:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_goal:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            }
+          },
+          "libero_object:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_object:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_spatial:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            }
+          },
+          "libero_spatial:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.75,
+              "successes": 15
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.8,
+              "successes": 16
+            }
+          }
+        }
+      },
+      "trial_rows": 480
+    },
+    "stress": {
+      "boundary_rows": 21644,
+      "boundary_summary": {
+        "btr": {
+          "boundaries": 6853,
+          "episodes_with_repair": 160,
+          "gripper_safety_preserves": 630,
+          "repair_rate": 0.3877134101853203,
+          "repairs": 2657
+        },
+        "naive_b5": {
+          "boundaries": 7411,
+          "episodes_with_repair": 160,
+          "gripper_safety_preserves": 0,
+          "repair_rate": 1.0,
+          "repairs": 7411
+        },
+        "none": {
+          "boundaries": 7380,
+          "episodes_with_repair": 0,
+          "gripper_safety_preserves": 0,
+          "repair_rate": 0.0,
+          "repairs": 0
+        }
+      },
+      "derived_boundary_artifact": {
+        "path": "results/workshop_btr/task_heldout_naive_addendum_v1/derived/stress/paired_per_boundary.csv",
+        "sha256": "d32c37c1dcf6938d4ad0f30a3808cf5bf0daa978db9b6dd25cdfc77303467cba",
+        "size": 11969321
+      },
+      "derived_trial_artifact": {
+        "path": "results/workshop_btr/task_heldout_naive_addendum_v1/derived/stress/paired_per_trial.csv",
+        "sha256": "03d80cee3b233fbb21194dc0c5eb8ff46e960d18be37c0c19098d78ee1c3738a",
+        "size": 307127
+      },
+      "naive_boundary_invariants": {
+        "all_probability_and_gate_fields_empty": true,
+        "all_raw_and_adapted_chunk_hashes_differ": true,
+        "all_repair_strength_one": true,
+        "all_repaired": true,
+        "boundary_rows": 7411,
+        "contiguous_within_episode": true,
+        "trial_outcomes_and_lengths_propagated": true,
+        "valid": true
+      },
+      "pairing_audit": {
+        "equal_fields": [
+          "seed",
+          "env_seed",
+          "renderer_offscreen_samples",
+          "initial_state_hash",
+          "initial_obs_hash",
+          "plan0_raw_obs_hash",
+          "plan0_model_obs_hash",
+          "plan0_policy_image_hash",
+          "plan0_policy_proprio_hash",
+          "plan0_model_input_hash",
+          "plan0_raw_chunk_hash",
+          "replan",
+          "obs_jitter"
+        ],
+        "methods": [
+          "none",
+          "naive_b5",
+          "btr"
+        ],
+        "mismatch_counts": {
+          "env_seed": 0,
+          "initial_obs_hash": 0,
+          "initial_state_hash": 0,
+          "obs_jitter": 0,
+          "plan0_model_input_hash": 0,
+          "plan0_model_obs_hash": 0,
+          "plan0_policy_image_hash": 0,
+          "plan0_policy_proprio_hash": 0,
+          "plan0_raw_chunk_hash": 0,
+          "plan0_raw_obs_hash": 0,
+          "renderer_offscreen_samples": 0,
+          "replan": 0,
+          "seed": 0
+        },
+        "paired_trial_keys": 160,
+        "valid": true
+      },
+      "pairwise": {
+        "naive_b5_vs_btr": {
+          "destroyed": 8,
+          "destroyed_trials": [
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 6
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 7
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 9
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 12
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 15
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 0
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 14
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_object",
+              "task": 9,
+              "trial": 8
+            }
+          ],
+          "exact_mcnemar_pvalue": 0.28627872467041016,
+          "first": "naive_b5",
+          "four_cells": {
+            "first_failure_second_failure": 12,
+            "first_failure_second_success": 14,
+            "first_success_second_failure": 8,
+            "first_success_second_success": 126
+          },
+          "net_gain": 6,
+          "pairs": 160,
+          "rescued": 14,
+          "rescued_trials": [
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 3
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 17
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 19
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 3
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 16
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 18
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 0
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 4
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 11
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 13
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 16
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 19
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 6
+            }
+          ],
+          "second": "btr"
+        },
+        "none_vs_btr": {
+          "destroyed": 4,
+          "destroyed_trials": [
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 6
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 0
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_object",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 14
+            }
+          ],
+          "exact_mcnemar_pvalue": 0.049041748046875,
+          "first": "none",
+          "four_cells": {
+            "first_failure_second_failure": 16,
+            "first_failure_second_success": 13,
+            "first_success_second_failure": 4,
+            "first_success_second_success": 127
+          },
+          "net_gain": 9,
+          "pairs": 160,
+          "rescued": 13,
+          "rescued_trials": [
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 2
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 4
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 19
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 6
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 7
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 16
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 1
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 5
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 10
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 14
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 15
+            }
+          ],
+          "second": "btr"
+        },
+        "none_vs_naive_b5": {
+          "destroyed": 13,
+          "destroyed_trials": [
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 3
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 17
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 3
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 18
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 0
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 4
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 11
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 13
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 16
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 19
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 6
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 9,
+              "trial": 14
+            }
+          ],
+          "exact_mcnemar_pvalue": 0.711071103811264,
+          "first": "none",
+          "four_cells": {
+            "first_failure_second_failure": 13,
+            "first_failure_second_success": 16,
+            "first_success_second_failure": 13,
+            "first_success_second_success": 118
+          },
+          "net_gain": 3,
+          "pairs": 160,
+          "rescued": 16,
+          "rescued_trials": [
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 2
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 4
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 7
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 9
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 12
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 8,
+              "trial": 15
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 6
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 7
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 8
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_10",
+              "task": 9,
+              "trial": 14
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 1
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 5
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 10
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_goal",
+              "task": 9,
+              "trial": 14
+            },
+            {
+              "condition": "stress",
+              "suite": "libero_spatial",
+              "task": 8,
+              "trial": 15
+            }
+          ],
+          "second": "naive_b5"
+        }
+      },
+      "shards": [
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/libero10_object/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "386b83acbc0f4d1a7a2b068500bb9ba70861cca4b14025ae9dee6e4d6d3bb14e",
+            "size": 2556700
+          },
+          "boundary_rows": 4911,
+          "condition": "stress",
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/libero10_object/provenance.json",
+            "sha256": "92e65718104c2e04aa397dd7f29d0230fa912dbe51845b00c0fcbabeb4e60b6e",
+            "size": 11325
+          },
+          "shard_id": "stress:libero10_object",
+          "successes": 65,
+          "suites": [
+            "libero_10",
+            "libero_object"
+          ],
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/libero10_object/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "a0c164b70f2c72bb210c84dc12b60153513ab9b8139455ba4d8d2b0c71e1b185",
+            "size": 51608
+          },
+          "trial_rows": 80
+        },
+        {
+          "boundary_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/goal_spatial/per_boundary_r5_a0.0_o8_i0.0.csv",
+            "sha256": "25926679a15fcc7d5849c01b440de618ea53228acd81d29529dc34266f511c8b",
+            "size": 1307135
+          },
+          "boundary_rows": 2500,
+          "condition": "stress",
+          "provenance_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/goal_spatial/provenance.json",
+            "sha256": "cd3275f09044928e3a381da0640ac4129f463d7bf70832df4d367187f4749b76",
+            "size": 11331
+          },
+          "shard_id": "stress:goal_spatial",
+          "successes": 69,
+          "suites": [
+            "libero_goal",
+            "libero_spatial"
+          ],
+          "trial_artifact": {
+            "path": "results/workshop_btr/task_heldout_naive_addendum_v1/raw/stress/goal_spatial/per_trial_r5_a0.0_o8_i0.0.csv",
+            "sha256": "6fdfcdcb802346730acdd5024b451b5da628535f8b8fdf8020bb175f2ea87606",
+            "size": 51728
+          },
+          "trial_rows": 80
+        }
+      ],
+      "success": {
+        "overall": {
+          "btr": {
+            "episodes": 160,
+            "success_rate": 0.875,
+            "successes": 140
+          },
+          "naive_b5": {
+            "episodes": 160,
+            "success_rate": 0.8375,
+            "successes": 134
+          },
+          "none": {
+            "episodes": 160,
+            "success_rate": 0.81875,
+            "successes": 131
+          }
+        },
+        "per_suite": {
+          "libero_10": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.6,
+              "successes": 24
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.625,
+              "successes": 25
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.45,
+              "successes": 18
+            }
+          },
+          "libero_goal": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.975,
+              "successes": 39
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.875,
+              "successes": 35
+            }
+          },
+          "libero_object": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.975,
+              "successes": 39
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 1.0,
+              "successes": 40
+            }
+          },
+          "libero_spatial": {
+            "btr": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            },
+            "naive_b5": {
+              "episodes": 40,
+              "success_rate": 0.775,
+              "successes": 31
+            },
+            "none": {
+              "episodes": 40,
+              "success_rate": 0.95,
+              "successes": 38
+            }
+          }
+        },
+        "per_task": {
+          "libero_10:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.3,
+              "successes": 6
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.4,
+              "successes": 8
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.15,
+              "successes": 3
+            }
+          },
+          "libero_10:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.85,
+              "successes": 17
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.75,
+              "successes": 15
+            }
+          },
+          "libero_goal:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_goal:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.75,
+              "successes": 15
+            }
+          },
+          "libero_object:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_object:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          },
+          "libero_spatial:8": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.65,
+              "successes": 13
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            }
+          },
+          "libero_spatial:9": {
+            "btr": {
+              "episodes": 20,
+              "success_rate": 0.95,
+              "successes": 19
+            },
+            "naive_b5": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "successes": 18
+            },
+            "none": {
+              "episodes": 20,
+              "success_rate": 1.0,
+              "successes": 20
+            }
+          }
+        }
+      },
+      "trial_rows": 480
+    }
+  },
+  "created_at": "2026-07-26T15:06:15.598227+00:00",
+  "deployment": {
+    "btr_blend_steps": 5,
+    "btr_checkpoint": {
+      "path": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+      "sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+      "size": 189125
+    },
+    "btr_gate_threshold": 0.55,
+    "gripper_dimension_blended": false,
+    "naive_blend_steps": 5,
+    "naive_uses_btr_checkpoint": false,
+    "naive_uses_threshold": false,
+    "policy_checkpoint": {
+      "path": "checkpoints/fastwam_release/libero_uncond_2cam224.pt",
+      "sha256": "1000437cfcf55c000094f79a2600634c502bcb5b492476b94bf8509883a49579"
+    }
+  },
+  "format": "fastwam.task-heldout-threeway-naive-addendum-summary.v1",
+  "methods": [
+    "none",
+    "naive_b5",
+    "btr"
+  ],
+  "parent_protocol_manifest": {
+    "path": "results/workshop_btr/task_heldout_evaluation_v1/protocol_manifest.json",
+    "sha256": "b264aea29f9c3331e1a4220ab7935567481da437a3d268001cc889897b3e1651",
+    "size": 11200
+  },
+  "parent_summary": {
+    "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/comparison_summary.json",
+    "sha256": "1030b91bb5e5f29d9dc1c9c6f1b864bdde156f59527db08896d789ed91313783",
+    "size": 40703
+  },
+  "protocol_manifest": {
+    "path": "results/workshop_btr/task_heldout_naive_addendum_v1/protocol_manifest.json",
+    "sha256": "811f39b144f5aa3311bea141be87318b8667e45544562533a024ab08c03a2e93",
+    "size": 4100
+  },
+  "scientific_status": {
+    "development_tasks": [
+      6,
+      7
+    ],
+    "historically_untouched_benchmark": false,
+    "historically_untouched_reason": "Tasks 8-9 are model-held-out but their outcomes were observed in earlier local experiments, so this is not an untouched benchmark chosen before all prior experimentation.",
+    "new_naive_rollouts": 320,
+    "paired_metadata_hash_audit_passed": true,
+    "reused_btr_rollouts": 320,
+    "reused_fastwam_rollouts": 320,
+    "same_three_method_trial_keys": true,
+    "single_btr_checkpoint_and_threshold": true,
+    "strict_model_task_held_out": true,
+    "task_caps": null,
+    "test_tasks": [
+      8,
+      9
+    ],
+    "train_tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "source_receipts": [
+    {
+      "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/clean/paired_per_trial.csv",
+      "sha256": "27d096146be3ccc96359e66f5ccfb865ad6fbe553f340a6666d8fcb4327f1371",
+      "size": 204686
+    },
+    {
+      "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/clean/paired_per_boundary.csv",
+      "sha256": "4f4c5c9041cfc5aad93d7813b67be71eb182222c19bfdca12a5000ce03fb65b9",
+      "size": 3137278
+    },
+    {
+      "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/stress/paired_per_trial.csv",
+      "sha256": "e4541c95fd5c54148e2dcd55dfa233fdb03ae2a4381ebd38f628037c533114bc",
+      "size": 204367
+    },
+    {
+      "path": "results/workshop_btr/task_heldout_evaluation_v1/derived/stress/paired_per_boundary.csv",
+      "sha256": "2df84d8c317b232b805cc915458c745c3cf360ae1384e0664758df8f05408cda",
+      "size": 8106136
+    }
+  ],
+  "valid": true
+}

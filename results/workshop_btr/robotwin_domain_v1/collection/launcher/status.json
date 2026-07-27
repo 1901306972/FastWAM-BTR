@@ -1,0 +1,22 @@
+{
+  "completed": [
+    "rotate_qrcode",
+    "pick_diverse_bottles",
+    "place_object_stand",
+    "move_can_pot",
+    "place_object_basket",
+    "place_mouse_pad",
+    "scan_object",
+    "place_dual_shoes",
+    "put_bottles_dustbin",
+    "place_bread_basket",
+    "move_stapler_pad",
+    "place_can_basket",
+    "handover_block",
+    "stack_bowls_three"
+  ],
+  "failures": [],
+  "pending": [],
+  "running": {},
+  "updated_at": "2026-07-26T17:50:35+08:00"
+}

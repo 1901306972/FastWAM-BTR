@@ -1,0 +1,390 @@
+{
+  "builder": "experiments/robotwin/btr_domain/build_dataset_v1.py",
+  "builder_sha256": "a607688f7860f54f40cd947351ec769ef2e3dbeac43d721c320fa961d21f50cc",
+  "feature_space": "aloha_tcp_libero",
+  "inputs": [
+    {
+      "boundaries": 174,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/rotate_qrcode/per_boundary.csv",
+      "boundary_csv_sha256": "f31be61a7da5913fd69fcbede73781ecc743e7673adff119412a5614f845523c",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 7,
+      "task": "rotate_qrcode",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/rotate_qrcode/per_trial.csv",
+      "trial_csv_sha256": "971b2861473e2d69712d5e638f845ef6ed3a345662451a732237a43ea59c5d32"
+    },
+    {
+      "boundaries": 176,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/pick_diverse_bottles/per_boundary.csv",
+      "boundary_csv_sha256": "8f1a653b3fdf51a52145ac411ac5f361cfdc2735874536570fadafd2d86ba66e",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 6,
+      "task": "pick_diverse_bottles",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/pick_diverse_bottles/per_trial.csv",
+      "trial_csv_sha256": "6ce6fb2c326551eff31ccdcb0dcfbe20496452d22e4d22327cb61160eb9458d1"
+    },
+    {
+      "boundaries": 268,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_object_basket/per_boundary.csv",
+      "boundary_csv_sha256": "72de45c381fd5ad60654a0636d7a7361ff34356719e1b54476eabf1c6e0f314d",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 8,
+      "task": "place_object_basket",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_object_basket/per_trial.csv",
+      "trial_csv_sha256": "b22629ebc2fa3a98d0283b1060bbc596efafd19a208f08edc8c36e66c0ebe5ab"
+    },
+    {
+      "boundaries": 140,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/move_can_pot/per_boundary.csv",
+      "boundary_csv_sha256": "73b114c09d99392620331bdf4d26a27e916f31bb281c1a32f62a293a235da559",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 9,
+      "task": "move_can_pot",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/move_can_pot/per_trial.csv",
+      "trial_csv_sha256": "192f1ccbbd6bd7a19fe2dabbf5758f0683e8c86af75305d193b9541f771f375d"
+    },
+    {
+      "boundaries": 100,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_object_stand/per_boundary.csv",
+      "boundary_csv_sha256": "93dbc141790d0a32d0218608922fcacd91aa2018b16d2398688419a09d0f721c",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 10,
+      "task": "place_object_stand",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_object_stand/per_trial.csv",
+      "trial_csv_sha256": "3e1e138f8cc25cb2a24ee8f66da6f955b73ca3f415f67b52b7b90f197e97f90c"
+    },
+    {
+      "boundaries": 592,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/put_bottles_dustbin/per_boundary.csv",
+      "boundary_csv_sha256": "2be8733437f890b4ef2a0f2d2c6fcdd530ceacf8205b14d46ad2fa8b0bf31542",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 9,
+      "task": "put_bottles_dustbin",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/put_bottles_dustbin/per_trial.csv",
+      "trial_csv_sha256": "ccb203a482aae0f4c3236a7781bcbb97014960a62313a05c34ef80b3c02961cf"
+    },
+    {
+      "boundaries": 168,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/scan_object/per_boundary.csv",
+      "boundary_csv_sha256": "6df1f95a11d6a59c684b1a124a8716260af8140c6bb0c3627a45b3532da9776f",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 9,
+      "task": "scan_object",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/scan_object/per_trial.csv",
+      "trial_csv_sha256": "1a8cadcb0b77d81847f12257a17eeb9a32c700e346336f2ab37175c54cc10ccb"
+    },
+    {
+      "boundaries": 180,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_mouse_pad/per_boundary.csv",
+      "boundary_csv_sha256": "6bd55a7d08030644e51315bc335a3a0dcc46de2516540e300cb0d8f9fed2846c",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 7,
+      "task": "place_mouse_pad",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_mouse_pad/per_trial.csv",
+      "trial_csv_sha256": "2b7eebb1bf7e7e1925111ea604280947befda4c2b08ab35db01ce8557013ddcd"
+    },
+    {
+      "boundaries": 214,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_dual_shoes/per_boundary.csv",
+      "boundary_csv_sha256": "a24e588c33bbd297f0ebd4c27e906cb63dd5c902107061e3d621e58b82bc05ba",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 9,
+      "task": "place_dual_shoes",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_dual_shoes/per_trial.csv",
+      "trial_csv_sha256": "fca8508b859843fff0a22e3e0fb3baa176b9e85bae0aaa2990224222d807de53"
+    },
+    {
+      "boundaries": 174,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_bread_basket/per_boundary.csv",
+      "boundary_csv_sha256": "1652722f92c062c00010333b03c2fbb3b62f5ab2741b0261d4ef83778ad0f3ee",
+      "episodes": 10,
+      "kind": "new",
+      "split": "train",
+      "successes": 10,
+      "task": "place_bread_basket",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_bread_basket/per_trial.csv",
+      "trial_csv_sha256": "2b686b71d15091f87fcea65db8f55661fac8c27637183ee747b4a2aae3c0fa81"
+    },
+    {
+      "boundaries": 80,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/anchor_source/none/click_alarmclock/per_boundary.csv",
+      "boundary_csv_sha256": "288ef6060802bcb98f03a6fe7f594dde2e09e1e791a33eca4517e461efa20777",
+      "episodes": 20,
+      "kind": "anchor",
+      "split": "train",
+      "successes": 20,
+      "task": "click_alarmclock",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/anchor_source/none/click_alarmclock/per_trial.csv",
+      "trial_csv_sha256": "58db8901f878e4cc5399aefa00160d8c329730d207bc62ceb4537ac561b6f9ad"
+    },
+    {
+      "boundaries": 160,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/anchor_source/none/beat_block_hammer/per_boundary.csv",
+      "boundary_csv_sha256": "549af621331f401a1a08ae708f05cdeffb6febf1c1e592a427c11bc966a8f928",
+      "episodes": 20,
+      "kind": "anchor",
+      "split": "train",
+      "successes": 20,
+      "task": "beat_block_hammer",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/anchor_source/none/beat_block_hammer/per_trial.csv",
+      "trial_csv_sha256": "90d131042e516c4005fcd349854ab78e3ef97ac638696bddc4c4957c2efb8e88"
+    },
+    {
+      "boundaries": 80,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/anchor_source/none/click_bell/per_boundary.csv",
+      "boundary_csv_sha256": "720e19617be63d99dd94d76d3bcc0a05d122c1b79a9abd924f01e4f3af932404",
+      "episodes": 20,
+      "kind": "anchor",
+      "split": "train",
+      "successes": 20,
+      "task": "click_bell",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/anchor_source/none/click_bell/per_trial.csv",
+      "trial_csv_sha256": "98459e83a11b7dd4e6e0bbfc6dbdc97119217066e62e437a29cdecd6593f85af"
+    },
+    {
+      "boundaries": 272,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_can_basket/per_boundary.csv",
+      "boundary_csv_sha256": "2ea134729fbde8ada0a1419828c23d30ca25591e88646c48a202136a836613ac",
+      "episodes": 10,
+      "kind": "new",
+      "split": "development",
+      "successes": 8,
+      "task": "place_can_basket",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/place_can_basket/per_trial.csv",
+      "trial_csv_sha256": "29e0495b1e37ea246a1af7ac4660159018b9aced1db1568ca11dc65a55817efc"
+    },
+    {
+      "boundaries": 158,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/move_stapler_pad/per_boundary.csv",
+      "boundary_csv_sha256": "49a8e6881059e8925bcb4640d57912892954ea31232668d69d7d5c836c12654c",
+      "episodes": 10,
+      "kind": "new",
+      "split": "development",
+      "successes": 8,
+      "task": "move_stapler_pad",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/move_stapler_pad/per_trial.csv",
+      "trial_csv_sha256": "79444c6e7019b15e90b3d71a0dc9214841a0f6ccca76a0c461392585572156dd"
+    },
+    {
+      "boundaries": 488,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/stack_bowls_three/per_boundary.csv",
+      "boundary_csv_sha256": "6986c251f6a4952fdbedbabc5291f01c8fe5ca99b651d21d3958c0fe690893c3",
+      "episodes": 10,
+      "kind": "new",
+      "split": "development",
+      "successes": 8,
+      "task": "stack_bowls_three",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/stack_bowls_three/per_trial.csv",
+      "trial_csv_sha256": "25cf504f5320fd03778324459288e8d1f0150654b42ba7f07f1419f9ee910f62"
+    },
+    {
+      "boundaries": 360,
+      "boundary_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/handover_block/per_boundary.csv",
+      "boundary_csv_sha256": "3ec849f32cc311a11554e765e5254e6daa83a7f1ab3b4de72db9f2cdcfeaed56",
+      "episodes": 10,
+      "kind": "new",
+      "split": "development",
+      "successes": 7,
+      "task": "handover_block",
+      "trial_csv": "results/workshop_btr/robotwin_domain_v1/collection/raw/handover_block/per_trial.csv",
+      "trial_csv_sha256": "98bc0e0c840edbcba6856dc292cc2f6337dfbe63e5148f5c509bb8f8c3e2a694"
+    }
+  ],
+  "label_policy": {
+    "harmful_initialization": "Every arm boundary in a failed baseline episode starts harmful=1; successful-episode boundaries start harmful=0.",
+    "intentional_initialization": "Every boundary starts intentional=0.",
+    "randomized_source_mapping": "RoboTwin demo_randomized rows use the v3d stress_outcome branch only during label repair; the emitted source field is task-specific for macro-task development metrics.",
+    "repair": "Apply build_v3d_dataset.apply_v3d_label_repair once in the TCP-aligned feature space."
+  },
+  "leakage_audit": {
+    "duplicate_boundary_ids": 0,
+    "held_out_test_tasks_present": [],
+    "train_development_task_overlap": []
+  },
+  "outputs": {
+    "development": {
+      "path": "results/workshop_btr/robotwin_domain_v1/dataset/development.csv",
+      "sha256": "e334796bb5e40dba61f65298739a76889054c54dd5be108dd2ba4a50e9b86487"
+    },
+    "train": {
+      "path": "results/workshop_btr/robotwin_domain_v1/dataset/train.csv",
+      "sha256": "e6aafbaff17d9c11a9aa3b4cedbb59cabbe936afde872cc5d270ed3034c34259"
+    }
+  },
+  "partition": {
+    "development_tasks": [
+      "place_can_basket",
+      "move_stapler_pad",
+      "stack_bowls_three",
+      "handover_block"
+    ],
+    "held_out_test_tasks": [
+      "open_microwave",
+      "hanging_mug",
+      "turn_switch"
+    ],
+    "selection_rule": "The held-out test tasks are the three lowest randomized Fast-WAM baseline tasks. Development uses the next four. Training uses the next ten, plus three high-success action-diversity anchors fixed before collection.",
+    "train_anchor_tasks": [
+      "click_alarmclock",
+      "beat_block_hammer",
+      "click_bell"
+    ],
+    "train_new_tasks": [
+      "rotate_qrcode",
+      "pick_diverse_bottles",
+      "place_object_basket",
+      "move_can_pot",
+      "place_object_stand",
+      "put_bottles_dustbin",
+      "scan_object",
+      "place_mouse_pad",
+      "place_dual_shoes",
+      "place_bread_basket"
+    ]
+  },
+  "protocol": "experiments/robotwin/btr_domain/protocol_v1.json",
+  "protocol_sha256": "3346950ef6fbf66db8163c2f90733b9aa33d1bcc098adcf73bf2fb47bfb73d7d",
+  "reports": {
+    "development": {
+      "boundaries": 1278,
+      "boundaries_per_task": {
+        "handover_block": 360,
+        "move_stapler_pad": 158,
+        "place_can_basket": 272,
+        "stack_bowls_three": 488
+      },
+      "episodes": 40,
+      "episodes_per_task": {
+        "handover_block": 10,
+        "move_stapler_pad": 10,
+        "place_can_basket": 10,
+        "stack_bowls_three": 10
+      },
+      "failed_episodes": 9,
+      "harmful": 560,
+      "intentional": 20,
+      "label_regions": {
+        "benign": 698,
+        "harmful": 560,
+        "intentional": 20
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 3,
+        "big_jump_large_conflict_stress": 17,
+        "gripper_transition": 4,
+        "harmful_labels_cleared": 14,
+        "intentional_labels_added": 20,
+        "mid_jump_conflict_kept_harmful": 82
+      },
+      "raw_row_positive_rates": {
+        "harmful": 0.4381846635367762,
+        "intentional": 0.01564945226917058
+      },
+      "success_episodes": 31,
+      "task_episode_balanced_positive_rates": {
+        "harmful": 0.2194026827031753,
+        "intentional": 0.012209108283615672
+      },
+      "tasks": [
+        "handover_block",
+        "move_stapler_pad",
+        "place_can_basket",
+        "stack_bowls_three"
+      ]
+    },
+    "train": {
+      "boundaries": 2506,
+      "boundaries_per_task": {
+        "beat_block_hammer": 160,
+        "click_alarmclock": 80,
+        "click_bell": 80,
+        "move_can_pot": 140,
+        "pick_diverse_bottles": 176,
+        "place_bread_basket": 174,
+        "place_dual_shoes": 214,
+        "place_mouse_pad": 180,
+        "place_object_basket": 268,
+        "place_object_stand": 100,
+        "put_bottles_dustbin": 592,
+        "rotate_qrcode": 174,
+        "scan_object": 168
+      },
+      "episodes": 160,
+      "episodes_per_task": {
+        "beat_block_hammer": 20,
+        "click_alarmclock": 20,
+        "click_bell": 20,
+        "move_can_pot": 10,
+        "pick_diverse_bottles": 10,
+        "place_bread_basket": 10,
+        "place_dual_shoes": 10,
+        "place_mouse_pad": 10,
+        "place_object_basket": 10,
+        "place_object_stand": 10,
+        "put_bottles_dustbin": 10,
+        "rotate_qrcode": 10,
+        "scan_object": 10
+      },
+      "failed_episodes": 16,
+      "harmful": 693,
+      "intentional": 16,
+      "label_regions": {
+        "benign": 1797,
+        "harmful": 693,
+        "intentional": 16
+      },
+      "label_repair_counts": {
+        "big_jump_aligned": 6,
+        "big_jump_large_conflict_stress": 10,
+        "gripper_transition": 5,
+        "harmful_labels_cleared": 3,
+        "intentional_labels_added": 16,
+        "mid_jump_conflict_kept_harmful": 75
+      },
+      "raw_row_positive_rates": {
+        "harmful": 0.276536312849162,
+        "intentional": 0.006384676775738229
+      },
+      "success_episodes": 144,
+      "task_episode_balanced_positive_rates": {
+        "harmful": 0.12243589743589743,
+        "intentional": 0.007402085094392787
+      },
+      "tasks": [
+        "beat_block_hammer",
+        "click_alarmclock",
+        "click_bell",
+        "move_can_pot",
+        "pick_diverse_bottles",
+        "place_bread_basket",
+        "place_dual_shoes",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_stand",
+        "put_bottles_dustbin",
+        "rotate_qrcode",
+        "scan_object"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "valid": true
+}

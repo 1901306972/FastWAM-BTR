@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "balanced_accuracy": 0.5532804417031436,
+      "best_balanced_threshold": 0.53,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_11/btr_robotwin.pt",
+      "checkpoint_sha256": "5565f60ddce36fe02929f104b38813ba47b43aacb783c54904fe6e08e766ffd4",
+      "macro_task_auc_gate": 0.5517331155835365,
+      "seed": 11,
+      "trigger_rate": 0.39906103286384975
+    },
+    {
+      "balanced_accuracy": 0.5563345602865102,
+      "best_balanced_threshold": 0.55,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+      "checkpoint_sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862",
+      "macro_task_auc_gate": 0.5577606081230155,
+      "seed": 23,
+      "trigger_rate": 0.41705790297339596
+    },
+    {
+      "balanced_accuracy": 0.5488310783923598,
+      "best_balanced_threshold": 0.59,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_37/btr_robotwin.pt",
+      "checkpoint_sha256": "22c9c06487c270f47523c884736fc699328c60c436c4dbc187b5948a0118f6de",
+      "macro_task_auc_gate": 0.5514616738902913,
+      "seed": 37,
+      "trigger_rate": 0.3129890453834116
+    },
+    {
+      "balanced_accuracy": 0.5550636689216076,
+      "best_balanced_threshold": 0.53,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_53/btr_robotwin.pt",
+      "checkpoint_sha256": "f5ce6b9f4ac4d80982938f5cb571d3871528358c2c378fcab3c50a92e075775e",
+      "macro_task_auc_gate": 0.5520797964670026,
+      "seed": 53,
+      "trigger_rate": 0.33098591549295775
+    },
+    {
+      "balanced_accuracy": 0.552850179068842,
+      "best_balanced_threshold": 0.54,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_71/btr_robotwin.pt",
+      "checkpoint_sha256": "2707337d98c142bfcb739b2bd61cec01b00b6c5581fcf1fef0e2facc9fbcdc76",
+      "macro_task_auc_gate": 0.5530165392426765,
+      "seed": 71,
+      "trigger_rate": 0.3513302034428795
+    }
+  ],
+  "dataset_audit": "results/workshop_btr/robotwin_domain_v1/dataset/dataset_audit.json",
+  "dataset_audit_sha256": "3ea5041f3d5b73773c1c9348f3b628a95b60f10a32eb91122e4c418e7989400c",
+  "held_out_outcomes_used_for_selection": false,
+  "protocol": "experiments/robotwin/btr_domain/protocol_v2.json",
+  "protocol_sha256": "6034adb38fc3fa3610e1e552c195c2d3360cdf95fb4c0a76e4ebdcaffc15cadc",
+  "schema_version": 2,
+  "selected": {
+    "balanced_accuracy": 0.5563345602865102,
+    "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+    "checkpoint_sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862",
+    "fn": 291,
+    "fp": 264,
+    "macro_task_auc_gate": 0.5577606081230155,
+    "precision": 0.5046904315196998,
+    "recall": 0.48035714285714287,
+    "seed": 23,
+    "selected_gate_threshold": 0.55,
+    "specificity": 0.6323119777158774,
+    "tn": 454,
+    "tp": 269,
+    "training_metrics": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/training_metrics.json",
+    "training_metrics_sha256": "136c6f54a39dd8e914f73b1c6566f7c41deffe6d16d5df31db1e03d04223bd9f",
+    "trigger_rate": 0.41705790297339596
+  },
+  "selection_locked_before_held_out_test": true,
+  "selection_rule": {
+    "balanced_accuracy_definition": "0.5 * (recall + specificity)",
+    "checkpoint": "Retain the seed with the highest development macro-task gate AUC from the frozen five-seed training run.",
+    "threshold": "For the selected checkpoint, maximize overall boundary balanced accuracy on the external task-disjoint development CSV over 0.05 through 0.90 in increments of 0.01; ties prefer lower trigger rate and then higher threshold."
+  },
+  "valid": true
+}

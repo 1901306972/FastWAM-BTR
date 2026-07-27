@@ -1,0 +1,62 @@
+{
+  "overall": {
+    "baseline_failure_btr_failure": 22,
+    "baseline_failure_btr_success": 8,
+    "baseline_success": 30,
+    "baseline_success_btr_failure": 5,
+    "baseline_success_btr_success": 25,
+    "btr_success": 33,
+    "delta": 3,
+    "exact_mcnemar_pvalue": 0.5810546875,
+    "n": 60,
+    "repair_boundaries": 999,
+    "trials_with_repair": 60
+  },
+  "per_task": [
+    {
+      "baseline_failure_btr_failure": 8,
+      "baseline_failure_btr_success": 4,
+      "baseline_success": 8,
+      "baseline_success_btr_failure": 2,
+      "baseline_success_btr_success": 6,
+      "btr_success": 10,
+      "delta": 2,
+      "exact_mcnemar_pvalue": 0.6875,
+      "n": 20,
+      "repair_boundaries": 429,
+      "task": "open_microwave",
+      "trials_with_repair": 20
+    },
+    {
+      "baseline_failure_btr_failure": 7,
+      "baseline_failure_btr_success": 4,
+      "baseline_success": 9,
+      "baseline_success_btr_failure": 3,
+      "baseline_success_btr_success": 6,
+      "btr_success": 10,
+      "delta": 1,
+      "exact_mcnemar_pvalue": 1.0,
+      "n": 20,
+      "repair_boundaries": 429,
+      "task": "hanging_mug",
+      "trials_with_repair": 20
+    },
+    {
+      "baseline_failure_btr_failure": 7,
+      "baseline_failure_btr_success": 0,
+      "baseline_success": 13,
+      "baseline_success_btr_failure": 0,
+      "baseline_success_btr_success": 13,
+      "btr_success": 13,
+      "delta": 0,
+      "exact_mcnemar_pvalue": 1.0,
+      "n": 20,
+      "repair_boundaries": 141,
+      "task": "turn_switch",
+      "trials_with_repair": 20
+    }
+  ],
+  "schema_version": 1,
+  "strict_pairing_verified": true,
+  "valid": true
+}

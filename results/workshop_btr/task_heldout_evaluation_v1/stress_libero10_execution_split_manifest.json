@@ -1,0 +1,113 @@
+{
+  "acceptance": {
+    "duplicate_task_trial_rows": 0,
+    "expected_unique_task_trial_rows": 40,
+    "merge_rule": "Concatenate the four predeclared key-disjoint shards and sort by task then trial; never select duplicate rows by outcome.",
+    "missing_task_trial_rows": 0,
+    "selection_is_outcome_blind": true
+  },
+  "base_protocol": {
+    "path": "results/workshop_btr/task_heldout_evaluation_v1/protocol_manifest.json",
+    "sha256": "b264aea29f9c3331e1a4220ab7935567481da437a3d268001cc889897b3e1651"
+  },
+  "created_on": "2026-07-25",
+  "environment": {
+    "base_seed": 20280101,
+    "fresh_environment_per_trial": true,
+    "observation_jitter": 8,
+    "offscreen_samples": 2,
+    "renderer": "egl",
+    "replan": 5,
+    "suite": "libero_10"
+  },
+  "manifest_id": "task_heldout_stress_libero10_execution_split_v1",
+  "method": {
+    "blend_steps": 5,
+    "checkpoint": "results/workshop_btr/task_heldout_training_v1/coherent_source_episode/seed_37/btr_v3d.pt",
+    "checkpoint_sha256": "9de3d3feeb264e6d90da783ae5f751ff4c478c87e1b548f6cb5115f6da9f6cbf",
+    "gate_threshold": 0.55,
+    "gripper_safety_threshold": 0.3,
+    "name": "btr"
+  },
+  "purpose": "Parallelize the already-locked stress LIBERO-10 cohort without changing the model, threshold, seeds, or outcomes selected.",
+  "runtime": {
+    "stress_eval_path": "experiments/libero/btr_v3d/stress_eval.py",
+    "stress_eval_sha256": "1deff1e25f12125b456652065c6fd28472096561bb515f53ae2f2634af0822b7"
+  },
+  "schema_version": 1,
+  "shards": [
+    {
+      "id": "task8_trials0_4_existing_main",
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw/stress/libero_10",
+      "physical_gpu": 0,
+      "task": 8,
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "task8_trials5_12",
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials5_12",
+      "physical_gpu": 3,
+      "task": 8,
+      "trial_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "task8_trials13_19",
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task8_trials13_19",
+      "physical_gpu": 4,
+      "task": 8,
+      "trial_ids": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "task9_trials0_19",
+      "output_directory": "results/workshop_btr/task_heldout_evaluation_v1/raw_shards/stress/libero_10_task9_trials0_19",
+      "physical_gpu": 1,
+      "task": 9,
+      "trial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    }
+  ],
+  "status": "frozen_before_split_execution"
+}

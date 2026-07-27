@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-25T23:57:53+08:00",
+  "task": "turn_switch",
+  "task_config": "demo_randomized",
+  "instruction_type": "unseen",
+  "evaluator_base_seed": 0,
+  "accepted_seed_start": 100000,
+  "trial_count": 20,
+  "trials": [
+    {
+      "trial": 0,
+      "accepted_env_seed": 100000,
+      "episode_info": {
+        "{A}": "056_switch/base6",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "96da042706aeedc64ac3d24f2231f690ff4bca9787f19548a91bb387ded9d359",
+      "initial_observation_sha256": "d3172522888b52800c60425359b29cc0160965787dbe5b393e426df70c5a9ba2",
+      "instruction": "Move and click the the hand-sized square electrical switch",
+      "instruction_sha256": "8f277bc92227be2101ef03c78a0a70795764bbcdfa4eca675e92242e042b3e8f"
+    },
+    {
+      "trial": 1,
+      "accepted_env_seed": 100001,
+      "episode_info": {
+        "{A}": "056_switch/base6",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "96da042706aeedc64ac3d24f2231f690ff4bca9787f19548a91bb387ded9d359",
+      "initial_observation_sha256": "56964451859a1882276e3e73acc97e28783ab7ce3129f4e471c39735ac3b6bc3",
+      "instruction": "Press the flat square gray switch using the left arm",
+      "instruction_sha256": "7ef1955fe1c57b05e291ef88fa21cc260b50246468a90322829eff44fc3c2d60"
+    },
+    {
+      "trial": 2,
+      "accepted_env_seed": 100002,
+      "episode_info": {
+        "{A}": "056_switch/base6",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "96da042706aeedc64ac3d24f2231f690ff4bca9787f19548a91bb387ded9d359",
+      "initial_observation_sha256": "4b2ef1425377b8ff6c0f9bb6e376a0f3e3b4a600323e6d1cb0041a08260c9cd9",
+      "instruction": "Click the flat square gray switch using the left arm",
+      "instruction_sha256": "c38161ffa58d2c7acbff15d01da2e7da5af0104e97927be672c4b63f9b211092"
+    },
+    {
+      "trial": 3,
+      "accepted_env_seed": 100003,
+      "episode_info": {
+        "{A}": "056_switch/base6",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "6cd64e6e8593d8468598550fbc5d81f4d28c191dcc1e792751e1e022278a58a8",
+      "initial_observation_sha256": "15b3661aa6201467e79dbf77857851704ba78b5888e8e1a0be96672494c7233f",
+      "instruction": "Click the flat square gray switch using the right arm",
+      "instruction_sha256": "c9015d73117bfa594514cf5ed6531fab313d96809af93a0f9020bb6d20e27bd5"
+    },
+    {
+      "trial": 4,
+      "accepted_env_seed": 100005,
+      "episode_info": {
+        "{A}": "056_switch/base4",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "c14cbe0a13ac7da1d716d04dd1d453faeaee3857bd5c66164795504ca1e6e801",
+      "initial_observation_sha256": "5fd9c41ca5916fb161b71ce9e7b4df57ccf6529bba2074f311f4fac20e02f1c8",
+      "instruction": "Press the curved toggle switch using the right arm",
+      "instruction_sha256": "b38a340cca605480efd084885128ebdcc54646f11058c0b055327e6fff4ea3d6"
+    },
+    {
+      "trial": 5,
+      "accepted_env_seed": 100006,
+      "episode_info": {
+        "{A}": "056_switch/base1",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "6fe862e62829e1b45c9ba9629890a7514382fba60c818469702c18c3d9810476",
+      "initial_observation_sha256": "3b9c53e525603b941b1e864a71e1838a7ec21b3d63fdcacee48049a83e976cfa",
+      "instruction": "Use the left arm to press the small beige switch with angular sides",
+      "instruction_sha256": "9adaa76d190bde59f1025beca3be048bf5ac651da6b1a52a07945711cf42cf32"
+    },
+    {
+      "trial": 6,
+      "accepted_env_seed": 100007,
+      "episode_info": {
+        "{A}": "056_switch/base2",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "46beae779387775a5328d7e6ea408f927d9185e805e698c29e594477f4c7a080",
+      "initial_observation_sha256": "22963bd50a3c297be17d28fb095992afa709b4914ca048d75d945f1113fc871f",
+      "instruction": "Use the left arm to press the small flat switch tan top",
+      "instruction_sha256": "aafc6c44bce2afe867173ba595ecbf3e6b001209ad2ab4eab2139d1ebd59580c"
+    },
+    {
+      "trial": 7,
+      "accepted_env_seed": 100008,
+      "episode_info": {
+        "{A}": "056_switch/base3",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "f06b430fdc3959121178ae6adb505c3fc4a4293ece4abd1b1d9b228360f52b43",
+      "initial_observation_sha256": "d035fa038d9ddd6b0529187d3e2591167943dee06953e1f892633d06091d3dde",
+      "instruction": "Use the left arm to press the rectangular black switch",
+      "instruction_sha256": "ce1be959095ec83d8fb7eacc1d37a397e5223bd78842ef220c7400e9828889d5"
+    },
+    {
+      "trial": 8,
+      "accepted_env_seed": 100009,
+      "episode_info": {
+        "{A}": "056_switch/base2",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "435b7b699f4482c98f6763dbed46da46ecf430158144b6c1882b7fd066a00c3b",
+      "initial_observation_sha256": "a7dd18259db13013047822a6664900da2341f46f79c2d6ab96aa1de0046cfd9f",
+      "instruction": "Click the small flat switch tan top with the right arm",
+      "instruction_sha256": "00051f4efe237a31b2b39eb7b8bf60a1f5db76442d6e7cf3021a387cf53c4315"
+    },
+    {
+      "trial": 9,
+      "accepted_env_seed": 100010,
+      "episode_info": {
+        "{A}": "056_switch/base7",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "d196b38433bf4cc66df9f7032c6a68922123df3f03e63ddf0b0e54aa1cbe4a99",
+      "initial_observation_sha256": "590101dde08a5edcee749782e64802ac436e4fbf42ff8b15b290ff4039853677",
+      "instruction": "Click the gray switch medium size with the left arm.",
+      "instruction_sha256": "fe2ff3867229ede5cd74a47a212d2c0c7384f0701bf810593315d650d5f14267"
+    },
+    {
+      "trial": 10,
+      "accepted_env_seed": 100011,
+      "episode_info": {
+        "{A}": "056_switch/base1",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "ef5c2383819291d9e0d1bf016fb26c94b8c8bb31d9c1854d66049aeb40b867fd",
+      "initial_observation_sha256": "b562ec30e804bd51322d7ef4c7d2af5bee9f3b42d457fea63a3265772cbf99d7",
+      "instruction": "Use the right arm to press the rectangular button switch on beige base.",
+      "instruction_sha256": "4e96ea94490a9ea47bbfdb3a506629e305421c6997383e109686f8ddb3f01bc2"
+    },
+    {
+      "trial": 11,
+      "accepted_env_seed": 100013,
+      "episode_info": {
+        "{A}": "056_switch/base6",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "6cd64e6e8593d8468598550fbc5d81f4d28c191dcc1e792751e1e022278a58a8",
+      "initial_observation_sha256": "c0c62ec161f732632f91f13564b0947117e5fcba76a5d11bbd80cfe494af4b06",
+      "instruction": "Activate the switch at the flat square gray switch",
+      "instruction_sha256": "c5fc9e4c2c5904293fcca78f2c79c833803c9b31273b18406a09a78374353220"
+    },
+    {
+      "trial": 12,
+      "accepted_env_seed": 100016,
+      "episode_info": {
+        "{A}": "056_switch/base1",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "ef5c2383819291d9e0d1bf016fb26c94b8c8bb31d9c1854d66049aeb40b867fd",
+      "initial_observation_sha256": "811b6a5691d1b9e352ad35e258ff0251713087ab4531cbe932f63fc11cb52c8d",
+      "instruction": "Direct the right arm to click the beige switch with darker brown top",
+      "instruction_sha256": "7f0e7586617b67dbc59cfd1c46d7c93a404eb218db05e9491b09cddf63d029b0"
+    },
+    {
+      "trial": 13,
+      "accepted_env_seed": 100019,
+      "episode_info": {
+        "{A}": "056_switch/base3",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "f06b430fdc3959121178ae6adb505c3fc4a4293ece4abd1b1d9b228360f52b43",
+      "initial_observation_sha256": "d9f1a72610f317afcb633ae2787675b9e1d21a2903f15b33225143ed5c1ef855",
+      "instruction": "Click the matte black plastic switch with the left arm",
+      "instruction_sha256": "e24fb0d13e759d93d69aa2fcecaaca7a4038532c10bcd03492ff7c1af26e7379"
+    },
+    {
+      "trial": 14,
+      "accepted_env_seed": 100021,
+      "episode_info": {
+        "{A}": "056_switch/base4",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "6f5225c286fc490c46051e68fe8868dc59ba36523cc74de163c057e230f85a11",
+      "initial_observation_sha256": "3c66d0e72f534faf6922d6b575386a00f26af495b90dcd8edb802de29ddda809",
+      "instruction": "Direct the left arm to click the red toggle switch",
+      "instruction_sha256": "a66ce63a830e33da62f058df87adf1117ebca2d6ac8971016736dbdaf8993892"
+    },
+    {
+      "trial": 15,
+      "accepted_env_seed": 100023,
+      "episode_info": {
+        "{A}": "056_switch/base2",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "46beae779387775a5328d7e6ea408f927d9185e805e698c29e594477f4c7a080",
+      "initial_observation_sha256": "47aa0890cacc4c30303ae8d8958d020deb6538562b6824c5f3546ccfc5e35ba9",
+      "instruction": "Click the lightweight plastic switch angled edges with the left arm",
+      "instruction_sha256": "0dfc1219f39f036707bd41dee00ce996e34b5a69849a726aa7b7ceb7b2fb3622"
+    },
+    {
+      "trial": 16,
+      "accepted_env_seed": 100024,
+      "episode_info": {
+        "{A}": "056_switch/base3",
+        "{a}": "left"
+      },
+      "episode_info_sha256": "f06b430fdc3959121178ae6adb505c3fc4a4293ece4abd1b1d9b228360f52b43",
+      "initial_observation_sha256": "a8bdae825fd2d81bfa3509b5237f76ef7ca52087e87a268b511979b72674ea4e",
+      "instruction": "Click the rectangular black switch using the left arm",
+      "instruction_sha256": "7acebbaef016dee1d2f42fae33e4b7287fcdec78e7ba43ce9475de9cf7243e38"
+    },
+    {
+      "trial": 17,
+      "accepted_env_seed": 100025,
+      "episode_info": {
+        "{A}": "056_switch/base4",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "c14cbe0a13ac7da1d716d04dd1d453faeaee3857bd5c66164795504ca1e6e801",
+      "initial_observation_sha256": "fed8f9a0987289e3a749e81ab478a0efa218ffa01d3693cd29669ef115e1b59b",
+      "instruction": "Use the right arm to press the red ON OFF labeled toggle switch",
+      "instruction_sha256": "7ae9e41e2fa75704a7b1d974a28703b11e1d26192301cfd55e0c792ddd4264df"
+    },
+    {
+      "trial": 18,
+      "accepted_env_seed": 100026,
+      "episode_info": {
+        "{A}": "056_switch/base7",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "d701b3514ec571ba0687598d6b17e97c2e160af880c72062d4338849f7db382c",
+      "initial_observation_sha256": "92bbf1b1d4cd574251eacae1362d2f8a88a04f5d1466f30bf485eba735365b0b",
+      "instruction": "Use the right arm to press the gray switch.",
+      "instruction_sha256": "e59fb84dfed84d0169a3725d76cfe1cb5dc899aecb9585175668c45f816ab8b6"
+    },
+    {
+      "trial": 19,
+      "accepted_env_seed": 100027,
+      "episode_info": {
+        "{A}": "056_switch/base0",
+        "{a}": "right"
+      },
+      "episode_info_sha256": "de28c085624d817bdfe861db75f940f10558f8f891a9c87e268e957e9101b411",
+      "initial_observation_sha256": "4010230eff3b7b71f1836bead663b7300acdd74b0f39e092bf80f688b0390431",
+      "instruction": "Move and click the the smooth black switch with red lever",
+      "instruction_sha256": "2346e2029f0d4f9219b5450a036a584f25933413c2741695040ea1c50655f5f3"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "seed": 100004,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100012,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100014,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100015,
+      "reason": "UnStableError('Objects is unstable in seed(100015), unstable objects: 065_soy-sauce')"
+    },
+    {
+      "seed": 100017,
+      "reason": "expert_check_failed"
+    },
+    {
+      "seed": 100018,
+      "reason": "UnStableError('Objects is unstable in seed(100018), unstable objects: 114_bottle')"
+    },
+    {
+      "seed": 100020,
+      "reason": "UnStableError('Objects is unstable in seed(100020), unstable objects: 006_hamburg')"
+    },
+    {
+      "seed": 100022,
+      "reason": "UnStableError('Objects is unstable in seed(100022), unstable objects: 086_woodenblock')"
+    }
+  ]
+}

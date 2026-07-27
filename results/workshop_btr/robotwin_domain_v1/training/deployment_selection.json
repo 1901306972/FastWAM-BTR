@@ -1,0 +1,111 @@
+{
+  "candidates": [
+    {
+      "best_epoch": 9,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_11/btr_robotwin.pt",
+      "checkpoint_sha256": "5565f60ddce36fe02929f104b38813ba47b43aacb783c54904fe6e08e766ffd4",
+      "macro_task_auc_gate": 0.5517331155835365,
+      "macro_task_f1": 0.6075691164532724,
+      "overall_f1": 0.6121546961325967,
+      "overall_precision": 0.4432,
+      "overall_recall": 0.9892857142857143,
+      "overall_trigger_rate": 0.9780907668231612,
+      "seed": 11,
+      "selected_gate_threshold": 0.09
+    },
+    {
+      "best_epoch": 22,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+      "checkpoint_sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862",
+      "macro_task_auc_gate": 0.5577606081230155,
+      "macro_task_f1": 0.6083266816261264,
+      "overall_f1": 0.6133480419194706,
+      "overall_precision": 0.44373503591380686,
+      "overall_recall": 0.9928571428571429,
+      "overall_trigger_rate": 0.9804381846635368,
+      "seed": 23,
+      "selected_gate_threshold": 0.12
+    },
+    {
+      "best_epoch": 39,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_37/btr_robotwin.pt",
+      "checkpoint_sha256": "22c9c06487c270f47523c884736fc699328c60c436c4dbc187b5948a0118f6de",
+      "macro_task_auc_gate": 0.5514616738902913,
+      "macro_task_f1": 0.6085376938252691,
+      "overall_f1": 0.6136865342163355,
+      "overall_precision": 0.4440894568690096,
+      "overall_recall": 0.9928571428571429,
+      "overall_trigger_rate": 0.9796557120500783,
+      "seed": 37,
+      "selected_gate_threshold": 0.15
+    },
+    {
+      "best_epoch": 56,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_53/btr_robotwin.pt",
+      "checkpoint_sha256": "f5ce6b9f4ac4d80982938f5cb571d3871528358c2c378fcab3c50a92e075775e",
+      "macro_task_auc_gate": 0.5520797964670026,
+      "macro_task_f1": 0.6072934625055338,
+      "overall_f1": 0.6123348017621145,
+      "overall_precision": 0.4426751592356688,
+      "overall_recall": 0.9928571428571429,
+      "overall_trigger_rate": 0.9827856025039123,
+      "seed": 53,
+      "selected_gate_threshold": 0.11
+    },
+    {
+      "best_epoch": 76,
+      "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_71/btr_robotwin.pt",
+      "checkpoint_sha256": "2707337d98c142bfcb739b2bd61cec01b00b6c5581fcf1fef0e2facc9fbcdc76",
+      "macro_task_auc_gate": 0.5530165392426765,
+      "macro_task_f1": 0.6086005407867264,
+      "overall_f1": 0.6132596685082873,
+      "overall_precision": 0.444,
+      "overall_recall": 0.9910714285714286,
+      "overall_trigger_rate": 0.9780907668231612,
+      "seed": 71,
+      "selected_gate_threshold": 0.2
+    }
+  ],
+  "dataset_audit": "results/workshop_btr/robotwin_domain_v1/dataset/dataset_audit.json",
+  "dataset_audit_sha256": "3ea5041f3d5b73773c1c9348f3b628a95b60f10a32eb91122e4c418e7989400c",
+  "protocol": "experiments/robotwin/btr_domain/protocol_v1.json",
+  "protocol_sha256": "3346950ef6fbf66db8163c2f90733b9aa33d1bcc098adcf73bf2fb47bfb73d7d",
+  "schema_version": 1,
+  "selected": {
+    "best_epoch": 22,
+    "checkpoint": "results/workshop_btr/robotwin_domain_v1/training/task_episode_balanced/seed_23/btr_robotwin.pt",
+    "checkpoint_sha256": "eb4555f79c09c1c73526c04ba1229870ec14f8719349d9932426c00d3a08a862",
+    "macro_task_auc_gate": 0.5577606081230155,
+    "macro_task_f1": 0.6083266816261264,
+    "overall_f1": 0.6133480419194706,
+    "overall_precision": 0.44373503591380686,
+    "overall_recall": 0.9928571428571429,
+    "overall_trigger_rate": 0.9804381846635368,
+    "seed": 23,
+    "selected_gate_threshold": 0.12
+  },
+  "selection_locked_before_held_out_test": true,
+  "selection_rule": {
+    "architecture": "5-128-128-128-2",
+    "batch_size": 256,
+    "checkpoint_selection_metric": "macro_source_auc_gate",
+    "class_weight_basis": "effective_sampler",
+    "dropout": 0.1,
+    "epochs": 200,
+    "lr": 0.001,
+    "normalization_basis": "effective_sampler",
+    "sampling_mode": "suite_task_condition_episode_balanced",
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "threshold_selection_metric": "macro_source_f1",
+    "threshold_start": 0.05,
+    "threshold_step": 0.01,
+    "threshold_stop": 0.9
+  },
+  "valid": true
+}

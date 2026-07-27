@@ -1,0 +1,4 @@
+task,n,baseline_success,btr_success,delta,baseline_success_btr_success,baseline_success_btr_failure,baseline_failure_btr_success,baseline_failure_btr_failure,exact_mcnemar_pvalue,repair_boundaries,trials_with_repair
+open_microwave,20,8,10,2,6,2,4,8,0.6875,429,20
+hanging_mug,20,9,10,1,6,3,4,7,1.0,429,20
+turn_switch,20,13,13,0,13,0,0,7,1.0,141,20

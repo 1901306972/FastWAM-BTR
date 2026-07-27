@@ -1,0 +1,81 @@
+# @package _global_
+
+defaults:
+  - train
+  - override /task: robotwin_uncond_3cam_384_1e-4
+  - _self_
+
+ckpt: null
+gpu_id: 0
+
+model:
+  load_text_encoder: true
+  skip_dit_load_from_pretrain: true
+  action_dit_pretrained_path: null
+
+EVALUATION:
+  robotwin_root: third_party/RoboTwin
+  policy_name: fastwam_policy
+  task_name: null
+  task_config: demo_randomized
+  instruction_type: unseen
+  eval_num_episodes: 100
+  output_dir: ./evaluate_results/robotwin/${hydra:runtime.choices.task}/${now:%Y%m%d_%H%M%S}
+
+  # Action inference
+  action_horizon: null
+  replan_steps: 24
+  num_inference_steps: ${eval_num_inference_steps}
+  sigma_shift: null
+  text_cfg_scale: 1.0
+  negative_prompt: ""
+  rand_device: cpu
+  tiled: false
+  timing_enabled: false
+  skip_get_obs_within_replan: true
+  # Trial-local integer RGB translation applied only at Fast-WAM replans.
+  # Zero preserves the historical RoboTwin evaluation path.
+  observation_jitter_pixels: 0
+  # Video files do not affect RoboTwin success-rate calculation.  Disable them
+  # for large benchmark runs to avoid writing one MP4 per episode.
+  eval_video_log: false
+
+  # Runtime inputs
+  dataset_stats_path: null
+  device: cuda
+  # Keep the large T5 encoder off the inference GPU. Its prompt embeddings are
+  # cached by the RoboTwin policy after the first use.
+  text_encoder_device: cpu
+
+  # Boundary post-processing. `none` is the frozen Fast-WAM baseline. `btr`
+  # applies the frozen 7-D BTR independently to RoboTwin's left/right arms.
+  boundary_method: none
+  btr_checkpoint_path: null
+  btr_gate_thresh: 0.33
+  btr_gripper_safety_thresh: 0.3
+  # `aloha_tcp_libero` computes BTR features from FK-derived TCP deltas while
+  # leaving the deployed qpos control interface unchanged.
+  btr_feature_space: robotwin_joint
+  # `level` preserves historical behavior. `rising_edge` repairs once when an
+  # arm's gate crosses above the fixed threshold and rearms after it falls back.
+  btr_trigger_mode: level
+  # Optional canonical expert-approved trial cohort used for strict pairing.
+  accepted_seed_manifest_path: null
+
+MULTIRUN:
+  enabled: false
+  num_gpus: 8
+  max_tasks_per_gpu: 2
+  # Reuse valid per-phase result files when a long evaluation is restarted.
+  resume: true
+  # Large checkpoints are first materialized on CPU. Stagger extra workers so
+  # multi-GPU cold starts do not exhaust host RAM before models reach GPU.
+  startup_initial_gpus: 4
+  startup_stagger_seconds: 240
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null
